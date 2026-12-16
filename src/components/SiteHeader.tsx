@@ -43,7 +43,7 @@ function NavPill({ className, label }: { className: string; label: string }) {
                     onMouseEnter={() => setHovered(item.to)}
                     onFocus={() => setHovered(item.to)}
                     onBlur={() => setHovered(null)}
-                    className="relative isolate shrink-0 rounded-full px-4 py-2 text-sm font-medium text-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/25"
+                    className="relative isolate inline-flex min-h-11 shrink-0 items-center rounded-full px-4 py-2 text-sm transition-transform duration-150 active:scale-[0.97] md:min-h-0 font-medium text-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/25"
                 >
                     {highlighted === item.to && (
                         <motion.span
@@ -89,7 +89,7 @@ export function SiteHeader({ onContact, mobileNav = false }: SiteHeaderProps) {
                         to="/"
                         className="group flex items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-4"
                     >
-                        <span className="grid h-10 w-10 place-items-center rounded-full bg-black text-[13px] font-bold tracking-tight text-white transition-transform duration-500 group-hover:rotate-[-8deg]">
+                        <span className="grid h-10 w-10 place-items-center rounded-full bg-black text-[13px] font-bold tracking-tight text-white transition-transform duration-300 ease-out group-hover:rotate-[-8deg]">
                             ST
                         </span>
                         <span className="flex flex-col leading-none">

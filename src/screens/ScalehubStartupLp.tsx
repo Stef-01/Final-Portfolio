@@ -73,7 +73,7 @@ export const ScalehubStartupLp = (): JSX.Element => {
       </div>
 
       {/* Timeline Section — explicitly NOT a snap target (taller than viewport) */}
-      <Suspense fallback={<div className="h-screen w-full" aria-hidden="true" />}>
+      <Suspense fallback={<div className="h-svh w-full" aria-hidden="true" />}>
         <div className="relative z-10">
           <TimelineSection />
         </div>

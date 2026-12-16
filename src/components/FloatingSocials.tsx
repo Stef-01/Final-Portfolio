@@ -43,7 +43,7 @@ export const FloatingSocials: React.FC<FloatingSocialsProps> = ({ className = ""
                 rel="noopener noreferrer"
                 aria-label={label}
                 title={label}
-                className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/80 text-gray-500 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] backdrop-blur-sm transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-black hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
+                className="group inline-flex h-11 w-11 items-center md:h-10 md:w-10 justify-center rounded-full border border-black/10 bg-white/80 text-gray-500 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] backdrop-blur-sm transition-[translate,scale,border-color,color] duration-200 hover:-translate-y-0.5 active:scale-[0.95] hover:border-black hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
             >
                 <Icon className="h-4 w-4" strokeWidth={1.5} />
             </a>

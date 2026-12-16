@@ -1,221 +1,102 @@
-import { useState } from "react";
 import { motion } from "motion/react";
 import { Sparkles, Activity, Dna, Microscope, Stethoscope, Brain, Leaf, Bot } from "lucide-react";
 import { usePhoneLayout } from "../hooks/usePhoneLayout";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
-const PILL_COUNT = 8;
+const TOPICS = [
+    { text: "pharmacogenomics", icon: Dna, phone: [-68, -78], desk: [-120, -80] },
+    { text: "AI healthcare", icon: Brain, phone: [64, -78], desk: [100, -90] },
+    { text: "digital health", icon: Stethoscope, phone: [74, -4], desk: [140, -10] },
+    { text: "indigenous health", icon: Sparkles, phone: [-70, 52], desk: [-130, 60] },
+    { text: "health systems", icon: Activity, phone: [0, 22], desk: [0, 20] },
+    { text: "precision medicine", icon: Microscope, phone: [66, 84], desk: [110, 90] },
+    { text: "nutrition", icon: Leaf, phone: [-58, 90], desk: [130, 50] },
+    { text: "LLM CDS", icon: Bot, phone: [-14, -18], desk: [-90, -40] },
+] as const;
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
+const PILL_CLASS =
+    "absolute left-1/2 top-1/2 flex items-center gap-1.5 whitespace-nowrap rounded-full border border-black/10 bg-white px-3 py-1.5 text-[12px] font-medium text-gray-900 shadow-[0_8px_24px_-14px_rgba(0,0,0,0.3)] md:gap-2 md:px-4 md:py-2 md:text-sm";
 
 export function AboutSection() {
     const isPhoneLayout = usePhoneLayout();
-    // Stable per-mount initial rotations; lazy useState keeps Math.random out of the render path
-    const [initialRotations] = useState(() =>
-        Array.from({ length: PILL_COUNT }, () => Math.random() * 20 - 10),
-    );
-    const pills = isPhoneLayout ? [
-        { text: "pharmacogenomics", color: "bg-[#818CF8]", rotate: -10, x: -68, y: -78, delay: 0.1, icon: Dna },
-        { text: "AI healthcare", color: "bg-[#4ADE80]", rotate: 6, x: 64, y: -78, delay: 0.2, icon: Brain },
-        { text: "digital health", color: "bg-[#22D3EE]", rotate: 4, x: 74, y: -4, delay: 0.3, icon: Stethoscope },
-        { text: "indigenous health", color: "bg-[#E879F9]", rotate: -8, x: -70, y: 52, delay: 0.4, icon: Sparkles },
-        { text: "health systems", color: "bg-[#FBBF24]", rotate: -4, x: 0, y: 22, delay: 0.5, icon: Activity },
-        { text: "precision medicine", color: "bg-[#FB7185]", rotate: 8, x: 66, y: 84, delay: 0.6, icon: Microscope },
-        { text: "nutrition", color: "bg-[#A3E635]", rotate: 10, x: -58, y: 90, delay: 0.7, icon: Leaf },
-        { text: "LLM CDS", color: "bg-[#C084FC]", rotate: -6, x: -14, y: -18, delay: 0.8, icon: Bot },
-    ] : [
-        { text: "pharmacogenomics", color: "bg-[#818CF8]", rotate: -15, x: -120, y: -80, delay: 0.1, icon: Dna },
-        { text: "AI healthcare", color: "bg-[#4ADE80]", rotate: 5, x: 100, y: -90, delay: 0.2, icon: Brain },
-        { text: "digital health", color: "bg-[#22D3EE]", rotate: 8, x: 140, y: -10, delay: 0.3, icon: Stethoscope },
-        { text: "indigenous health", color: "bg-[#E879F9]", rotate: -12, x: -130, y: 60, delay: 0.4, icon: Sparkles },
-        { text: "health systems", color: "bg-[#FBBF24]", rotate: -5, x: 0, y: 20, delay: 0.5, icon: Activity },
-        { text: "precision medicine", color: "bg-[#FB7185]", rotate: 10, x: 110, y: 90, delay: 0.6, icon: Microscope },
-        { text: "nutrition", color: "bg-[#A3E635]", rotate: 15, x: 130, y: 50, delay: 0.7, icon: Leaf },
-        { text: "LLM CDS", color: "bg-[#C084FC]", rotate: -8, x: -90, y: -40, delay: 0.8, icon: Bot },
-    ];
+    const reduceMotion = usePrefersReducedMotion();
 
     return (
         <section className="relative flex flex-col items-center justify-center overflow-hidden px-4 py-16 md:min-h-[100svh] md:px-8 md:py-8">
-
-            <div className="max-w-[1200px] w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center">
-
-                {/* Left Column: Browser Window Animation */}
-                <motion.div
-                    initial={{ opacity: 0, x: -50 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.8 }}
-                    className="relative"
-                >
-                    {/* Browser Window Container - Updated Design */}
-                    <div className="bg-white rounded-2xl border-[3px] border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] aspect-[4/3] relative overflow-hidden z-10">
-                        {/* Window Header - Minimal */}
-                        <div className="h-14 border-b-[3px] border-black flex items-center px-6 gap-3 bg-white z-20 relative">
-                            <div className="w-4 h-4 rounded-full bg-[#FF5F57] border-2 border-black"></div>
-                            <div className="w-4 h-4 rounded-full bg-[#FEBC2E] border-2 border-black"></div>
-                            <div className="w-4 h-4 rounded-full bg-[#28C840] border-2 border-black"></div>
-                        </div>
-
-                        {/* Window Content Area */}
-                        <div className="absolute inset-0 top-14 bg-[#FAFAFA] flex items-center justify-center">
-                            {/* Pills Container */}
-                            <div className="relative w-full h-full flex items-center justify-center">
-                                {/* The Bow - Multi-stage animation */}
-                                <motion.div
-                                    className="absolute z-50 pointer-events-none origin-center"
-                                    initial={{ opacity: 1, scale: 1, rotate: 0 }}
-                                    whileInView={{
-                                        opacity: [1, 1, 0], // Stay visible during shake/stretch, then vanish
-                                        scale: [1, 1.2, 1.5], // Stretch up
-                                        rotate: [0, -10, 10, -10, 10, 0], // Shake
-                                    }}
-                                    viewport={{ once: true }}
-                                    transition={{
-                                        duration: 1.5, // Slower sequence
-                                        times: [0, 0.8, 1], // Timing for keyframes
-                                        ease: "easeInOut"
-                                    }}
+            <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-10 md:gap-16 lg:grid-cols-2">
+                {/* Research topics spread out from one point: one authored moment, no frame around it. */}
+                <div className="relative aspect-[4/3]" role="list" aria-label="Research topics">
+                    {TOPICS.map((topic, index) => {
+                        const [x, y] = isPhoneLayout ? topic.phone : topic.desk;
+                        const Icon = topic.icon;
+                        const pill = (
+                            <>
+                                <Icon className="h-3.5 w-3.5 text-gray-500 md:h-4 md:w-4" strokeWidth={1.75} aria-hidden="true" />
+                                {topic.text}
+                            </>
+                        );
+                        // Reduced motion: no spread, the pills simply sit where the current layout puts them.
+                        if (reduceMotion) {
+                            return (
+                                <div
+                                    key={topic.text}
+                                    role="listitem"
+                                    className={PILL_CLASS}
+                                    style={{ translate: `calc(-50% + ${x}px) calc(-50% + ${y}px)` }}
                                 >
-                                    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        {/* Left bow loop */}
-                                        <ellipse cx="30" cy="45" rx="18" ry="22" fill="#FF6B9D" stroke="black" strokeWidth="3" />
-                                        <ellipse cx="30" cy="45" rx="12" ry="16" fill="#FFB3D9" stroke="black" strokeWidth="2" />
+                                    {pill}
+                                </div>
+                            );
+                        }
+                        return (
+                            <motion.div
+                                key={topic.text}
+                                role="listitem"
+                                className={PILL_CLASS}
+                                style={{ translate: "-50% -50%" }}
+                                initial={{ x: 0, y: 0, scale: 0.9, opacity: 0 }}
+                                whileInView={{ x, y, scale: 1, opacity: 1 }}
+                                viewport={{ once: true, margin: "-80px" }}
+                                transition={{ type: "spring", stiffness: 140, damping: 20, delay: 0.1 + index * 0.05 }}
+                            >
+                                {pill}
+                            </motion.div>
+                        );
+                    })}
+                </div>
 
-                                        {/* Right bow loop */}
-                                        <ellipse cx="70" cy="45" rx="18" ry="22" fill="#FF6B9D" stroke="black" strokeWidth="3" />
-                                        <ellipse cx="70" cy="45" rx="12" ry="16" fill="#FFB3D9" stroke="black" strokeWidth="2" />
-
-                                        {/* Center knot - purple band */}
-                                        <ellipse cx="50" cy="48" rx="16" ry="12" fill="#9C27B0" stroke="black" strokeWidth="3" />
-
-                                        {/* Center knot - pink circle */}
-                                        <circle cx="50" cy="45" r="10" fill="#FF1744" stroke="black" strokeWidth="3" />
-
-                                        {/* Left ribbon tail */}
-                                        <path d="M 35 60 Q 30 75, 25 85 L 20 95 Q 18 98, 22 98 L 30 85 Q 35 75, 38 65 Z"
-                                            fill="#FF6B9D" stroke="black" strokeWidth="3" />
-
-                                        {/* Right ribbon tail */}
-                                        <path d="M 65 60 Q 70 75, 75 85 L 80 95 Q 82 98, 78 98 L 70 85 Q 65 75, 62 65 Z"
-                                            fill="#FF6B9D" stroke="black" strokeWidth="3" />
-
-                                        {/* Yellow accent dots */}
-                                        <circle cx="22" cy="42" r="4" fill="#FFD700" stroke="black" strokeWidth="2" />
-                                        <circle cx="78" cy="42" r="4" fill="#FFD700" stroke="black" strokeWidth="2" />
-                                    </svg>
-                                </motion.div>
-
-                                {pills.map((pill, index) => (
-                                    <motion.div
-                                        key={pill.text}
-                                        className={`absolute px-3 md:px-6 py-2 md:py-3 rounded-full border-[3px] border-black text-white font-['Clash_Grotesk',_sans-serif] font-medium text-[11px] md:text-base whitespace-nowrap shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] ${pill.color} flex items-center gap-1.5 md:gap-2`}
-                                        initial={{
-                                            x: 0,
-                                            y: 0,
-                                            rotate: initialRotations[index],
-                                            scale: 0.5,
-                                            opacity: 1,
-                                            zIndex: 10
-                                        }}
-                                        whileInView={{
-                                            x: pill.x,
-                                            y: pill.y,
-                                            rotate: pill.rotate,
-                                            scale: 1,
-                                            opacity: 1,
-                                            zIndex: 1,
-                                            transition: {
-                                                type: "spring",
-                                                stiffness: 60,
-                                                damping: 12,
-                                                delay: 1.2 + pill.delay, // Wait for bow
-                                                duration: 0.8
-                                            }
-                                        }}
-                                        viewport={{ once: true, margin: "-100px" }}
-                                        whileHover={{
-                                            scale: 1.1,
-                                            zIndex: 50,
-                                            transition: { duration: 0.2 }
-                                        }}
-                                    >
-                                        <pill.icon className="w-3.5 h-3.5 md:w-4 md:h-4" strokeWidth={2.5} />
-                                        {pill.text}
-                                    </motion.div>
-                                ))}
-
-                                {/* Center decorative dot */}
-                                <div className="w-3 h-3 bg-gray-300 rounded-full absolute border-2 border-black"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Cord Element - Improved */}
-                    <div className="absolute -bottom-6 md:-bottom-8 -right-4 md:-right-8 z-0 scale-75 md:scale-100">
-                        <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            {/* Cord cable with gradient */}
-                            <defs>
-                                <linearGradient id="cordGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stopColor="#333" />
-                                    <stop offset="100%" stopColor="#666" />
-                                </linearGradient>
-                            </defs>
-                            <path d="M20 20 Q 50 15, 70 40 T 100 100" stroke="url(#cordGradient)" strokeWidth="5" fill="none" strokeLinecap="round" />
-                            {/* Plug */}
-                            <g transform="translate(95, 95)">
-                                <rect x="-8" y="-12" width="16" height="24" rx="3" fill="#222" stroke="black" strokeWidth="2" />
-                                <rect x="-6" y="-8" width="4" height="3" fill="#FFD700" />
-                                <rect x="2" y="-8" width="4" height="3" fill="#FFD700" />
-                                <rect x="-6" y="5" width="12" height="2" fill="#444" />
-                            </g>
-                        </svg>
-                    </div>
-
-                </motion.div>
-
-                {/* Right Column: Text Content */}
-                <div className="space-y-12">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
+                <div className="space-y-10 md:space-y-12">
+                    <motion.p
+                        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
+                        transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
+                        className="font-['Clash_Grotesk',_sans-serif] text-lg leading-relaxed text-gray-700 md:text-2xl"
                     >
-                        <p className="font-['Clash_Grotesk',_sans-serif] text-lg md:text-2xl text-gray-700 leading-relaxed">
-                            I work across three worlds that rarely talk to each other: Stanford labs, Australian government, and the clinics that see patients.
-                        </p>
-                    </motion.div>
+                        I work across three worlds that rarely talk to each other: Stanford labs, Australian government, and the clinics that see patients.
+                    </motion.p>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
+                    <motion.p
+                        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.4 }}
+                        transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT }}
+                        className="font-['Clash_Grotesk',_sans-serif] text-lg font-medium leading-relaxed text-gray-900 md:text-2xl"
                     >
-                        <p className="font-['Clash_Grotesk',_sans-serif] font-medium text-lg md:text-2xl text-gray-900 leading-relaxed">
-                            My focus is health technology reaching the people systems leave out: remote Indigenous clinics, low-resource hospitals, and patients on medications no one has reconciled.
-                        </p>
-                    </motion.div>
+                        My focus is health technology reaching the people systems leave out: remote Indigenous clinics, low-resource hospitals, and patients on medications no one has reconciled.
+                    </motion.p>
 
-                    {/* Signature Element */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
-                        whileInView={{ opacity: 1, scale: 1, rotate: -5 }}
+                    <motion.p
+                        initial={reduceMotion ? false : { opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.6 }}
-                        className="w-fit"
+                        transition={{ duration: 0.5, delay: 0.3, ease: EASE_OUT }}
+                        className="font-['Playfair_Display',_serif] text-2xl font-bold italic text-gray-900"
                     >
-                        <div className="bg-[#FEF08A] px-6 py-3 rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transform -rotate-2">
-                            <span className="font-['Playfair_Display',_serif] italic text-2xl font-bold">Stefan T.</span>
-                        </div>
-                        {/* Arrow pointing to signature */}
-                        <svg className="absolute hidden md:block -left-16 top-1/2 w-12 h-12 text-black transform -translate-y-1/2" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="3">
-                            <path d="M10,50 Q50,20 90,50" markerEnd="url(#arrowhead)" />
-                            <defs>
-                                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-                                    <polygon points="0 0, 10 3.5, 0 7" fill="currentColor" />
-                                </marker>
-                            </defs>
-                        </svg>
-                    </motion.div>
-
+                        Stefan T.
+                    </motion.p>
                 </div>
             </div>
         </section>

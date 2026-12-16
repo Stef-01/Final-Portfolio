@@ -51,7 +51,7 @@ const PublicationCard = ({
         <img
           src={publication.image}
           alt={publication.imageAlt}
-          className="h-full min-h-64 w-full object-cover transition-transform duration-700 hover:scale-[1.025]"
+          className="h-full min-h-64 w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.025]"
           loading="lazy"
           decoding="async"
           sizes="(max-width: 768px) 100vw, 42vw"
@@ -182,7 +182,7 @@ export function PublicationsSection() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search publications"
-                className="h-12 w-full rounded-full bg-paper pl-12 pr-4 text-base text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-black/15"
+                className="h-12 w-full rounded-full bg-paper pl-12 pr-4 text-[16px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-black/15"
               />
             </label>
 

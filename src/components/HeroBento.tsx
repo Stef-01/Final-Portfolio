@@ -257,14 +257,14 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                         {...rise(0.4)}
                         href="#work"
                         onClick={scrollToWork}
-                        className="group relative isolate block aspect-square w-full overflow-hidden rounded-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2 lg:aspect-auto lg:min-h-[140px] lg:flex-[1.15]"
+                        className="group relative isolate block aspect-square w-full overflow-hidden rounded-[28px] transition-[scale] duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2 lg:aspect-auto lg:min-h-[140px] lg:flex-[1.15]"
                     >
                         <img
                             src={pgxClinicImage}
                             alt=""
                             loading="eager"
                             decoding="async"
-                            className="absolute inset-0 -z-10 h-full w-full object-cover object-[68%_30%] transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                            className="absolute inset-0 -z-10 h-full w-full object-cover object-[68%_30%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                         />
                         <div
                             aria-hidden="true"
@@ -276,7 +276,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                                     Selected work
                                 </h2>
                             </div>
-                            <span className="grid h-10 w-10 place-items-center self-end rounded-full bg-gray-900 text-white transition-[transform,background-color] duration-500 group-hover:-rotate-45 group-hover:bg-gray-800">
+                            <span className="grid h-10 w-10 place-items-center self-end rounded-full bg-gray-900 text-white transition-[rotate,background-color] duration-300 ease-out group-hover:-rotate-45 group-hover:bg-gray-800">
                                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
                             </span>
                         </div>
@@ -322,7 +322,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`Open: ${activeFeature.title} ${activeFeature.highlight}`}
-                                className="group grid h-10 w-10 place-items-center rounded-full bg-sand text-gray-900 transition-colors duration-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-oxblood-deep"
+                                className="group grid h-10 w-10 place-items-center rounded-full bg-sand text-gray-900 transition-[scale,background-color] duration-200 hover:bg-white active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-oxblood-deep"
                             >
                                 <ArrowUpRight
                                     className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

@@ -55,7 +55,7 @@ export const WorkCard: React.FC<WorkCardProps> = ({
                         {description}
                     </p>
                 </div>
-                <span className="mt-8 grid h-11 w-11 place-items-center rounded-full bg-gray-900 text-white transition-transform duration-500 group-hover:-rotate-45">
+                <span className="mt-8 grid h-11 w-11 place-items-center rounded-full bg-gray-900 text-white transition-transform duration-300 ease-out group-hover:-rotate-45">
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
             </div>
@@ -77,7 +77,7 @@ export const WorkCard: React.FC<WorkCardProps> = ({
                     alt={title}
                     fallbackInitial={title.charAt(0)}
                     wrapperClassName="w-full h-full"
-                    className={`h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.04] ${imageFit === "contain" ? "object-contain" : "object-cover"}`}
+                    className={`h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${imageFit === "contain" ? "object-contain" : "object-cover"}`}
                     loading="lazy"
                     decoding="async"
                     sizes="(max-width: 768px) 92vw, 900px"

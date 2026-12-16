@@ -147,6 +147,20 @@
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Phone basics: no grey tap flash (every control has its own :active press),
+   no font inflation in landscape, no double-tap zoom delay on controls. */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+a,
+button,
+[role="button"] {
+  touch-action: manipulation;
+}
+
 ::selection {
   background: var(--color-sand);
   color: #111827;

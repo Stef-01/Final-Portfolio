@@ -293,7 +293,7 @@ const ProjectDetailInner = ({ id }: { id: string | undefined }): JSX.Element => 
                                         fallbackInitial={project.title.charAt(0)}
                                         accent={project.accent}
                                         wrapperClassName="h-full w-full"
-                                        className={`h-full w-full transition-transform duration-700 ${item.fit === "contain" ? "object-contain" : "object-cover hover:scale-105"}`}
+                                        className={`h-full w-full transition-transform duration-500 ease-out ${item.fit === "contain" ? "object-contain" : "object-cover hover:scale-[1.03]"}`}
                                         loading="lazy"
                                         decoding="async"
                                         sizes="(max-width: 768px) 92vw, (max-width: 1280px) 46vw, 30vw"

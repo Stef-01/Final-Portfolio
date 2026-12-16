@@ -44,7 +44,7 @@ const Education = lazy(() =>
 );
 
 const LoadingFallback = () => (
-  <div className="min-h-screen flex items-center justify-center bg-paper">
+  <div className="min-h-svh flex items-center justify-center bg-paper">
     <div className="animate-pulse flex flex-col items-center">
       <div className="h-12 w-12 bg-black/5 rounded-full mb-4"></div>
       <div className="h-4 w-32 bg-black/5 rounded-full"></div>

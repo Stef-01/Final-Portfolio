@@ -287,8 +287,8 @@ export function StakeholderEcosystem() {
                   role="button"
                   tabIndex={0}
                   aria-label={n.label.join(" ") + (roles ? `: ${roles.map((r) => r.title).join(", ")}` : "")}
-                  onMouseEnter={() => setActive(n.id)}
-                  onMouseLeave={() => setActive(null)}
+                  onPointerEnter={(e) => { if (e.pointerType === "mouse") setActive(n.id); }}
+                  onPointerLeave={(e) => { if (e.pointerType === "mouse") setActive(null); }}
                   onFocus={() => setActive(n.id)}
                   onBlur={() => setActive(null)}
                   onClick={(e) => {
@@ -347,7 +347,8 @@ const CSS = `
 .se-node .se-ring { fill: none; stroke: transparent; stroke-width: 2.5; transition: stroke .18s; transform-box: fill-box; transform-origin: center; }
 .se-node .se-emoji { font-size: 30px; transition: transform .18s; transform-box: fill-box; transform-origin: center; }
 .se-node .se-lab { font: 600 12px ui-sans-serif, system-ui, sans-serif; fill: #374151; }
-.se-node:hover, .se-node.se-active { filter: grayscale(0); }
+.se-node.se-active { filter: grayscale(0); }
+@media (hover: hover) and (pointer: fine) { .se-node:hover { filter: grayscale(0); } }
 .se-node:focus-visible .se-disc { stroke: #8e2c36; stroke-width: 1.5; }
 .se-node.se-active .se-disc, .se-node.se-active .se-emoji { transform: scale(1.1); }
 .se-node.se-active .se-ring { stroke: #8e2c36; }

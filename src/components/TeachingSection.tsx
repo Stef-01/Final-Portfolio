@@ -152,7 +152,7 @@ export function TeachingSection(): JSX.Element {
                       fallbackInitial="T"
                       accent="#8e2c36"
                       wrapperClassName="h-full w-full"
-                      className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.03]"
                       loading="lazy"
                       decoding="async"
                       sizes="(max-width: 768px) 92vw, (max-width: 1280px) 45vw, 30vw"
