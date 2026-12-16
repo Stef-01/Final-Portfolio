@@ -247,17 +247,38 @@ export const industryRoles: Role[] = [
 
 export const educationRoles: Role[] = [
   {
-    id: "shcg-teaching-faculty",
-    title: "Teaching Faculty",
+    id: "shcg-faculty-lead",
+    title: "Faculty Lead",
     organization: "Stanford Health Consulting Group · NOURISH project",
     period: "Sep – Dec 2026",
     location: "USA",
     summary:
-      "Teaching faculty for the Stanford Health Consulting Group course, on the NOURISH project.",
-    deliverables: [],
+      "Faculty lead for the NOURISH project in the Stanford Health Consulting Group course, guiding a student consulting team on bringing NOURISH into Stanford Health Care's clinical workflow and food menu.",
+    deliverables: [
+      "Weekly coaching of the student consulting team",
+      "Stakeholder context, background materials, and access to resources",
+      "Final presentation on clinical and food-service integration",
+    ],
     tags: ["Teaching", "Health Consulting", "NOURISH"],
     accent: "bg-emerald-500",
     link: "/project/nourish-meal-explorer",
+    featured: true,
+  },
+  {
+    id: "chpr-thesis-mentor",
+    title: "Student Thesis Mentor",
+    organization: "Stanford CHPR Master's Program · NOURISH CGM study",
+    period: "Nov 2026 – present",
+    location: "USA",
+    summary:
+      "Mentoring Stanford Community Health and Prevention Research (CHPR) master's students whose theses build on the NOURISH continuous glucose monitoring (CGM) study.",
+    deliverables: [
+      "Thesis project scoping and written research plans",
+      "Guidance on CGM study methods and data",
+      "Thesis review and feedback",
+    ],
+    tags: ["Thesis Mentoring", "CGM Research", "Precision Nutrition"],
+    accent: "bg-teal-500",
   },
   {
     id: "tlia-entrepreneurship-bootcamp",
