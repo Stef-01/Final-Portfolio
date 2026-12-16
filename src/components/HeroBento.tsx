@@ -144,7 +144,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
         <section
             className="relative flex w-full flex-col gap-3 bg-paper px-3 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:gap-4 md:px-5 md:pb-5 md:pt-4 lg:h-[100svh] lg:min-h-[640px]"
         >
-            <SiteHeader onContact={onContact} />
+            <SiteHeader onContact={onContact} mobileNav />
 
             {/* Bento */}
             <div className="flex min-h-0 flex-1 flex-col gap-3 md:gap-4 lg:flex-row">

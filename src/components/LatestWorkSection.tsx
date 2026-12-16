@@ -11,7 +11,7 @@ export const LatestWorkSection = () => {
     return (
         <section className="relative overflow-hidden px-3 md:px-5" id="work">
             <div className="max-w-7xl mx-auto relative z-10">
-                <div className="flex min-h-[100svh] snap-start snap-always flex-col items-center justify-center py-16 text-center md:py-20">
+                <div className="flex snap-start snap-always flex-col items-center justify-center pb-8 pt-16 text-center md:min-h-[100svh] md:py-20">
                         <h2 className="t-h1 font-bold leading-none tracking-[-0.04em] text-gray-900">
                             <RevealText
                                 text={[
@@ -29,7 +29,7 @@ export const LatestWorkSection = () => {
                         {projects.map((project, index) => (
                             <div
                                 key={project.id}
-                                className="box-border flex h-[100svh] items-center snap-start snap-always py-4 md:py-6"
+                                className="box-border flex items-center snap-start snap-always py-2 md:h-[100svh] md:py-6"
                             >
                                 <motion.div
                                     initial={{ opacity: 0, y: prefersReducedMotion ? 12 : 30 }}

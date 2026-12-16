@@ -33,7 +33,7 @@ export const FloatingSocials: React.FC<FloatingSocialsProps> = ({ className = ""
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.6, ease: EASE_OUT }}
-        className={`fixed bottom-6 right-6 z-40 flex flex-col gap-2 ${className}`}
+        className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 z-40 md:bottom-6 md:right-6 flex flex-col gap-2 ${className}`}
     >
         {socials.map(({ href, label, icon: Icon }) => (
             <a

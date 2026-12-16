@@ -28,7 +28,7 @@ export function Education(): JSX.Element {
     <PageShell>
       <PageIntro
         title="Teaching research, clinical nutrition, and venture design"
-        description="Research-methods teaching at ANU, clinician-residency curriculum for Stanford Medicine NOURISH PFEME, and the TLIA entrepreneurship bootcamp."
+        description="Faculty lead for a Stanford Health Consulting Group project, thesis mentoring for Stanford CHPR students, research-methods teaching at ANU, clinician-residency curriculum for NOURISH PFEME, and the TLIA entrepreneurship bootcamp."
         stats={educationStats}
       />
 
