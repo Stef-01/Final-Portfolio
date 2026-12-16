@@ -9,7 +9,7 @@ import { ContactModal } from "../components/ContactModal";
 import { ContactSection } from "../components/ContactSection";
 import { FloatingSocials } from "../components/FloatingSocials";
 import { useMagneticScroll } from "../hooks/useMagneticScroll";
-import { useWindowWidth } from "../hooks/useWindowWidth";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 
 // Lazy load heavy components
 const TimelineSection = lazy(() =>
@@ -26,10 +26,12 @@ export const ScalehubStartupLp = (): JSX.Element => {
   const footerRef = useRef<HTMLDivElement>(null);
   const [heroInView, setHeroInView] = useState(true);
   const [footerInView, setFooterInView] = useState(false);
-  // Below lg the bento stacks taller than the viewport; as a snap target the
-  // magnet would yank readers past the cards, so it only snaps side-by-side.
-  const heroSnaps = useWindowWidth() >= 1024;
-  useMagneticScroll();
+  // Magnetic snapping is for wide screens with a mouse or trackpad. On phones
+  // and tablets it fights momentum scrolling and drags readers past content
+  // taller than the screen, so touch and narrow screens scroll freely.
+  const snapScroll = useMediaQuery("(min-width: 1024px) and (pointer: fine)");
+  const heroSnaps = snapScroll;
+  useMagneticScroll(snapScroll);
 
   useEffect(() => {
     const hero = heroRef.current;

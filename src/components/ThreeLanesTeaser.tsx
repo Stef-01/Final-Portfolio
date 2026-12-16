@@ -19,7 +19,7 @@ const lanes: Lane[] = [
 
 export function ThreeLanesTeaser() {
   return (
-    <section className="flex min-h-[100svh] w-full items-center px-3 py-16 md:px-5">
+    <section className="flex w-full items-center px-3 py-10 md:min-h-[100svh] md:px-5 md:py-16">
       <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
         {lanes.map((lane, index) => (
           <motion.div
@@ -31,7 +31,7 @@ export function ThreeLanesTeaser() {
           >
             <Link
               to={lane.to}
-              className="group flex aspect-[4/5] flex-col justify-between rounded-[28px] bg-white p-5 transition-colors duration-300 hover:bg-sand focus-visible:bg-sand focus-visible:outline-none md:aspect-[3/4] md:p-6"
+              className="group flex aspect-square flex-col justify-between rounded-[28px] bg-white p-5 transition-colors duration-300 hover:bg-sand focus-visible:bg-sand focus-visible:outline-none md:aspect-[3/4] md:p-6"
             >
               <div className="flex items-start justify-between">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">

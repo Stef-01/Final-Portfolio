@@ -1,35 +1,14 @@
-import { useEffect, useState } from "react";
+import { useMediaQuery } from "./useMediaQuery";
 
-function detectPhoneLayout() {
-    if (typeof window === "undefined") {
-        return false;
-    }
-
-    const width = window.innerWidth;
-    const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
-    const portrait = window.matchMedia("(orientation: portrait)").matches;
-    const mobileUa = /iPhone|Android.+Mobile|Mobile/i.test(navigator.userAgent);
-
-    return portrait && width <= 768 && (coarsePointer || mobileUa);
-}
-
+/**
+ * True below Tailwind's md breakpoint (768px), the same line the CSS uses.
+ *
+ * This used to also require a touch pointer, portrait orientation, and a
+ * mobile user agent. That left phones in landscape, small tablets, and
+ * narrow desktop windows on the desktop layouts, which scale a 3,800px
+ * canvas down until the text can't be read. Width alone is what decides
+ * whether those layouts fit.
+ */
 export function usePhoneLayout() {
-    const [isPhoneLayout, setIsPhoneLayout] = useState(() => detectPhoneLayout());
-
-    useEffect(() => {
-        const updateLayout = () => {
-            setIsPhoneLayout(detectPhoneLayout());
-        };
-
-        updateLayout();
-        window.addEventListener("resize", updateLayout);
-        screen.orientation?.addEventListener("change", updateLayout);
-
-        return () => {
-            window.removeEventListener("resize", updateLayout);
-            screen.orientation?.removeEventListener("change", updateLayout);
-        };
-    }, []);
-
-    return isPhoneLayout;
+    return useMediaQuery("(max-width: 767.98px)");
 }
