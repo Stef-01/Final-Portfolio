@@ -3,15 +3,17 @@ import { Sparkles, Activity, Dna, Microscope, Stethoscope, Brain, Leaf, Bot } fr
 import { usePhoneLayout } from "../hooks/usePhoneLayout";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
+// Final resting spots (px from the centre), set out in rows so no two pills touch:
+// four rows of two on a phone (fits a 320px screen), a looser cloud on desktop.
 const TOPICS = [
-    { text: "pharmacogenomics", icon: Dna, phone: [-68, -78], desk: [-120, -80] },
-    { text: "AI healthcare", icon: Brain, phone: [64, -78], desk: [100, -90] },
-    { text: "digital health", icon: Stethoscope, phone: [74, -4], desk: [140, -10] },
-    { text: "indigenous health", icon: Sparkles, phone: [-70, 52], desk: [-130, 60] },
-    { text: "health systems", icon: Activity, phone: [0, 22], desk: [0, 20] },
-    { text: "precision medicine", icon: Microscope, phone: [66, 84], desk: [110, 90] },
-    { text: "nutrition", icon: Leaf, phone: [-58, 90], desk: [130, 50] },
-    { text: "LLM CDS", icon: Bot, phone: [-14, -18], desk: [-90, -40] },
+    { text: "pharmacogenomics", icon: Dna, phone: [-72, -84], desk: [-95, -105] },
+    { text: "AI healthcare", icon: Brain, phone: [70, -84], desk: [95, -105] },
+    { text: "LLM CDS", icon: Bot, phone: [-90, -28], desk: [-150, -35] },
+    { text: "digital health", icon: Stethoscope, phone: [40, -28], desk: [0, -35] },
+    { text: "indigenous health", icon: Sparkles, phone: [-70, 28], desk: [-90, 35] },
+    { text: "health systems", icon: Activity, phone: [75, 28], desk: [160, -35] },
+    { text: "precision medicine", icon: Microscope, phone: [-60, 84], desk: [100, 35] },
+    { text: "nutrition", icon: Leaf, phone: [75, 84], desk: [0, 105] },
 ] as const;
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
