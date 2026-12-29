@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import { PageIntro, PageShell } from "../components/PageShell";
 import { RolesGrid } from "../components/RolesGrid";
 import { VentureOrbit } from "../components/VentureOrbit";
@@ -12,23 +11,17 @@ const stats = [
 
 export function Industry() {
   return (
-    <PageShell>
+    <PageShell title="Industry">
       <PageIntro
         title="Ventures I've founded, built, and advised"
         description="I founded Casa, and I led GenieRX to 2nd in the US at Harvard HSIL. I've also worked with Coethia, on the Adcem Fidson dialysis joint venture in Nigeria, on Stanford Medicine's HFTE with Microsoft, and on a Stanford XR project."
         stats={stats}
       />
 
-      <section className="w-full px-4 py-20 md:px-8">
+      {/* The map repeats the cards below, so phones go straight to the cards. */}
+      <section className="hidden px-8 pt-24 md:block">
         <div className="mx-auto max-w-6xl">
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6 }}
-          >
-            <VentureOrbit />
-          </motion.div>
+          <VentureOrbit />
         </div>
       </section>
 

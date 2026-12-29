@@ -1,337 +1,293 @@
 import React from "react";
-import { useParams } from "react-router-dom";
-import { ExternalLink } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects } from "../types/project";
+import type { Project, ProjectMedia, ProjectSection } from "../types/project";
 import { PageShell } from "../components/PageShell";
 import { NotFound } from "../components/NotFound";
 import { ImageWithFallback } from "../components/ImageWithFallback";
 import { ProjectPopout } from "../components/ProjectPopout";
+import { RevealText } from "../components/RevealText";
+import { Tags } from "../components/Tags";
+import { fitLongestWord } from "../lib/fitLongestWord";
 
-// Inner component is keyed by `id` from the wrapper below, so its state
-// resets cleanly on URL change without a setState-in-effect anti-pattern.
-const ProjectDetailInner = ({ id }: { id: string | undefined }): JSX.Element => {
-    const project = projects.find((p) => p.id === id);
+const aspectClass: Record<NonNullable<ProjectMedia["aspect"]>, string> = {
+    "16/9": "aspect-video",
+    "8/5": "aspect-[8/5]",
+    "9/16": "aspect-[9/16]",
+    "4/3": "aspect-[4/3]",
+};
 
-    if (!project) {
-        return <NotFound />;
-    }
+const Figure = ({ media, sizes }: { media: ProjectMedia; sizes: string }) => (
+    <figure>
+        <div className={`picture-edge ${aspectClass[media.aspect ?? "4/3"]} overflow-hidden rounded-[20px] bg-white`}>
+            <ImageWithFallback
+                src={media.src}
+                alt={media.alt}
+                wrapperClassName="h-full w-full"
+                className={`h-full w-full ${media.fit === "contain" ? "object-contain" : "object-cover"}`}
+                loading="lazy"
+                decoding="async"
+                sizes={sizes}
+            />
+        </div>
+        <figcaption className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-gray-600">
+            {media.caption}
+        </figcaption>
+    </figure>
+);
+
+/** Text beside its picture. Sections without one put the heading in that column. */
+const StorySection = ({ section }: { section: ProjectSection }) => {
+    const heading = <h2 className="t-h2 font-bold text-gray-900">{section.title}</h2>;
+    const body = section.body.map((paragraph) => (
+        <p key={paragraph} className="max-w-[62ch] text-lg leading-relaxed text-gray-700">
+            {paragraph}
+        </p>
+    ));
 
     return (
-        <PageShell>
-            <main className="mx-auto max-w-7xl px-3 pt-8 md:px-5 md:pt-12">
-                <div className="rounded-[28px] bg-white p-6 md:p-10">
-                    <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-end">
-                        <div>
-                            <div className="mb-6 flex flex-wrap gap-2">
-                                {project.tags.map((tag) => (
-                                    <span
-                                        key={tag}
-                                        className="rounded-full bg-paper px-3 py-1 text-sm font-medium text-gray-600"
-                                    >
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
-                            <h1 className="max-w-4xl t-h1 font-bold leading-[1] tracking-[-0.035em] text-gray-900">
-                                {project.title}
-                            </h1>
-                            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-gray-700 md:text-2xl">
-                                {project.subtitle}
-                            </p>
-                            <p className="mt-6 max-w-3xl text-base leading-relaxed text-gray-600 md:text-lg">
-                                {project.description}
-                            </p>
-                        </div>
-
-                        <div className="grid gap-4">
-                            <p className="text-sm font-medium text-gray-500">
-                                At a glance
-                            </p>
-                            <div className="grid gap-4 sm:grid-cols-2">
-                                <div>
-                                    <p className="text-sm font-medium text-gray-500">Role</p>
-                                    <p className="mt-2 text-sm font-medium leading-relaxed text-gray-900">{project.role}</p>
-                                </div>
-                                <div>
-                                    <p className="text-sm font-medium text-gray-500">When</p>
-                                    <p className="mt-2 text-sm font-medium leading-relaxed text-gray-900">{project.duration}</p>
-                                </div>
-                                <div>
-                                    <p className="text-sm font-medium text-gray-500">Context</p>
-                                    <p className="mt-2 text-sm font-medium leading-relaxed text-gray-900">{project.client}</p>
-                                </div>
-                                <div>
-                                    <p className="text-sm font-medium text-gray-500">Result</p>
-                                    <p className="mt-2 text-sm font-medium leading-relaxed text-gray-900">{project.outcome}</p>
-                                </div>
-                            </div>
-                            {project.links && project.links.length > 0 && (
-                                <div className="flex flex-wrap gap-2 border-t border-black/10 pt-4">
-                                    {project.links.map((link) => (
-                                        <a
-                                            key={link.url}
-                                            href={link.url}
-                                            target="_blank"
-                                            rel="noreferrer"
-                                            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
-                                        >
-                                            {link.label}
-                                            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                                        </a>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
+        <section className="grid gap-6 lg:grid-cols-2 lg:gap-14">
+            {section.media ? (
+                <>
+                    <div className="space-y-4">
+                        {heading}
+                        {body}
                     </div>
-                </div>
+                    <Figure media={section.media} sizes="(max-width: 1024px) 92vw, 560px" />
+                </>
+            ) : (
+                <>
+                    {heading}
+                    <div className="space-y-4">{body}</div>
+                </>
+            )}
+        </section>
+    );
+};
 
-                <div className="mt-10 flex flex-wrap gap-x-10 gap-y-3">
-                    {project.stats.map((stat) => (
-                        <div key={stat.label}>
-                            <p className="text-lg font-semibold text-gray-900">{stat.value}</p>
-                            <p className="mt-1 text-sm text-gray-500">{stat.label}</p>
+const Fact = ({ label, children }: { label: string; children: React.ReactNode }) => (
+    <div className="border-t border-gray-300 py-4">
+        <dt className="text-[15px] text-gray-600">{label}</dt>
+        <dd className="mt-1 max-w-[48ch] font-medium leading-snug text-gray-900">{children}</dd>
+    </div>
+);
+
+const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
+    const next = projects[(projects.indexOf(project) + 1) % projects.length];
+    const heroShape = project.heroAspect ? aspectClass[project.heroAspect] : "aspect-[4/3] md:aspect-[2/1]";
+
+    return (
+        <PageShell title={project.title}>
+            <header className="px-4 pt-14 md:px-8 md:pt-24">
+                <div className="mx-auto max-w-6xl">
+                    <h1
+                        className="t-display max-w-4xl font-bold text-gray-900"
+                        style={fitLongestWord(project.title, "2rem")}
+                    >
+                        <RevealText text={project.title} delay={0.05} />
+                    </h1>
+                    <p className="mt-6 max-w-[44ch] text-xl leading-snug text-gray-700 md:text-2xl">
+                        {project.subtitle}
+                    </p>
+                    <Tags tags={project.tags} className="mt-6" />
+                    {project.links && project.links.length > 0 && (
+                        <div className="mt-7 flex flex-wrap gap-2.5">
+                            {project.links.map((link) => (
+                                <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="btn btn-ink">
+                                    {link.label}
+                                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                                </a>
+                            ))}
                         </div>
-                    ))}
+                    )}
                 </div>
+            </header>
 
-                {project.caseStudy && (
-                    <section className="mt-10 grid gap-6 rounded-[28px] bg-white p-6 md:grid-cols-[0.34fr_0.66fr] md:p-8">
-                        <p className="text-sm font-medium text-gray-500">The question</p>
-                        <div>
-                            <h2 className="t-h2 font-bold leading-tight tracking-[-0.03em] text-gray-900">
-                                {project.caseStudy.question}
-                            </h2>
-                            <p className="mt-5 max-w-3xl text-base leading-relaxed text-gray-600 md:text-lg">
-                                {project.caseStudy.framing}
-                            </p>
-                        </div>
-                    </section>
-                )}
-
-                <div className="mt-14 overflow-hidden rounded-[28px] bg-gray-900">
+            <div className="mt-10 px-3 md:mt-14 md:px-5">
+                <div className="picture-edge mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-white">
                     <ImageWithFallback
                         src={project.image}
-                        alt={project.title}
-                        fallbackInitial={project.title.charAt(0)}
-                        accent={project.accent}
-                        wrapperClassName={project.heroAspect === "16/9" ? "aspect-video w-full" : project.heroAspect === "8/5" ? "aspect-[8/5] w-full" : "h-[280px] w-full md:h-[620px]"}
-                        className={`${project.heroAspect === "16/9" ? "aspect-video" : project.heroAspect === "8/5" ? "aspect-[8/5]" : "h-[280px] md:h-[620px]"} w-full ${project.heroFit === "contain" ? "object-contain opacity-100" : "object-cover opacity-90"}`}
+                        alt={`${project.title}, main image`}
+                        wrapperClassName={`w-full ${heroShape}`}
+                        className={`w-full ${heroShape} ${project.heroFit === "contain" ? "object-contain" : "object-cover"}`}
                         loading="eager"
                         decoding="async"
-                        sizes="100vw"
+                        sizes="(max-width: 1280px) 96vw, 1280px"
                     />
                 </div>
+            </div>
 
-                {project.video && (
-                    <section className="mt-16 overflow-hidden rounded-[28px] bg-gray-900">
-                        <div className="grid gap-0 xl:grid-cols-[0.28fr_0.72fr]">
-                            <div className="flex flex-col justify-between p-6 text-white md:p-8">
-                                <div>
-                                    <p className="text-sm font-medium text-white/60">
-                                        Full demo
-                                    </p>
-                                    <h2 className="mt-3 t-h2 font-bold tracking-tight">
-                                        {project.video.title}
-                                    </h2>
-                                    <p className="mt-5 text-base leading-relaxed text-white/70 md:text-lg">
-                                        {project.video.caption}
-                                    </p>
-                                </div>
-                                <a
-                                    href={project.video.src}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="mt-8 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-2 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
-                                >
-                                    Open the video file
-                                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                                </a>
-                            </div>
-                            <div className="bg-black">
-                                <video
-                                    className="aspect-video h-full w-full bg-black object-contain"
-                                    controls
-                                    playsInline
-                                    preload="metadata"
-                                    poster={project.video.poster}
-                                    aria-label={project.video.title}
-                                >
-                                    <source src={project.video.src} type="video/mp4" />
-                                    Your browser can't play this video here. Use the link to open the file.
-                                </video>
-                            </div>
-                        </div>
-                    </section>
-                )}
-
-                <section className="mt-16 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-                    <div className="self-start rounded-[28px] bg-white p-6 md:p-8 lg:sticky lg:top-28">
-                        <p className="text-sm font-medium text-gray-500">What mattered most</p>
-                        <div className="mt-6 grid gap-6">
-                            {project.highlights.map((highlight) => (
-                                <div key={highlight.title}>
-                                    <h3 className="text-xl font-bold tracking-[-0.03em] text-gray-900 md:text-2xl">{highlight.title}</h3>
-                                    <p className="mt-3 text-base leading-relaxed text-gray-600">{highlight.text}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="rounded-[28px] bg-white p-6 md:p-8">
-                        <p className="text-sm font-medium text-gray-500">Methods and tools</p>
-                        <div className="mt-5 flex flex-wrap gap-2">
-                            {project.tools.map((tool) => (
-                                <span key={tool} className="rounded-full bg-paper px-3 py-2 text-sm font-medium text-gray-700">
-                                    {tool}
-                                </span>
-                            ))}
-                        </div>
-
-                        <div className="mt-8 space-y-8">
-                            {project.sections.map((section) => (
-                                <div key={section.title}>
-                                    <h2 className="text-2xl font-bold tracking-[-0.03em] text-gray-900 md:text-3xl">{section.title}</h2>
-                                    <div className="mt-4 space-y-4">
-                                        {section.body.map((paragraph) => (
-                                            <p key={paragraph} className="text-base leading-relaxed text-gray-600 md:text-lg">
-                                                {paragraph}
-                                            </p>
-                                        ))}
-                                    </div>
-                                    {section.media && (
-                                        <figure className="mt-6 overflow-hidden rounded-[20px] bg-paper">
-                                            <div className={`${section.media.aspect === "16/9" ? "aspect-video" : section.media.aspect === "8/5" ? "aspect-[8/5]" : section.media.aspect === "9/16" ? "aspect-[9/16]" : "aspect-[4/3]"} overflow-hidden`}>
-                                                <ImageWithFallback
-                                                    src={section.media.src}
-                                                    alt={section.media.alt}
-                                                    fallbackInitial={project.title.charAt(0)}
-                                                    accent={project.accent}
-                                                    wrapperClassName="h-full w-full"
-                                                    className={`h-full w-full ${section.media.fit === "contain" ? "object-contain" : "object-cover"}`}
-                                                    loading="lazy"
-                                                    decoding="async"
-                                                    sizes="(max-width: 1024px) 92vw, 54vw"
-                                                />
-                                            </div>
-                                            <figcaption className="bg-white px-5 py-4 text-sm leading-relaxed text-gray-600">
-                                                {section.media.caption}
-                                            </figcaption>
-                                        </figure>
-                                    )}
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                {project.caseStudy && (
-                    <section className="mt-16 rounded-[28px] bg-white p-6 md:p-8">
-                        <div className="grid gap-8 lg:grid-cols-[0.36fr_0.64fr]">
-                            <div className="self-start lg:sticky lg:top-28">
-                                <p className="text-sm font-medium text-gray-500">
-                                    {project.caseStudy.processEyebrow}
-                                </p>
-                                <h2 className="mt-3 t-h2 font-bold tracking-[-0.03em] text-gray-900">
-                                    {project.caseStudy.processHeading}
-                                </h2>
-                                <p className="mt-5 text-base leading-relaxed text-gray-600 md:text-lg">
-                                    {project.caseStudy.processSummary}
-                                </p>
-                            </div>
-
-                            <ol className="grid gap-10">
-                                {project.caseStudy.steps.map((step, index) => (
-                                    <li key={`${step.phase}-${step.title}`} className="grid gap-5 md:grid-cols-[72px_1fr]">
-                                        <div>
-                                            <span className="flex h-12 w-12 items-center justify-center rounded-full text-sm font-bold text-white" style={{ backgroundColor: project.accent }}>
-                                                {String(index + 1).padStart(2, "0")}
-                                            </span>
-                                        </div>
-                                        <div>
-                                            <p className="text-sm font-medium text-gray-500">
-                                                {step.phase}
-                                            </p>
-                                            <h3 className="mt-2 text-xl font-bold tracking-[-0.03em] text-gray-900 md:text-2xl">{step.title}</h3>
-                                            <div className="mt-5 grid gap-4 md:grid-cols-2">
-                                                <div>
-                                                    <p className="text-sm font-medium text-gray-500">Why</p>
-                                                    <p className="mt-2 text-sm leading-relaxed text-gray-600 md:text-base">{step.rationale}</p>
-                                                </div>
-                                                <div>
-                                                    <p className="text-sm font-medium text-gray-500">The work</p>
-                                                    <p className="mt-2 text-sm leading-relaxed text-gray-600 md:text-base">{step.execution}</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </li>
-                                ))}
-                            </ol>
-                        </div>
-                    </section>
-                )}
-
-                {project.media.length > 0 && (
-                <section className="mt-16">
-                    <div className="mb-8">
-                        {project.mediaEyebrow && (
-                            <p className="text-sm font-medium text-gray-500">
-                                {project.mediaEyebrow}
+            <div className="px-4 md:px-8">
+                <div className="mx-auto max-w-6xl">
+                    <section className="grid gap-10 pt-12 md:pt-20 lg:grid-cols-2 lg:gap-14" aria-label="About the project">
+                        <div>
+                            <p className="max-w-[60ch] text-lg leading-relaxed text-gray-700 md:text-xl md:leading-relaxed">
+                                {project.description}
                             </p>
-                        )}
-                        <h2 className="mt-3 t-h2 font-bold tracking-[-0.03em] text-gray-900">
-                            {project.mediaHeading ?? "Screens and slides"}
-                        </h2>
-                    </div>
+                            <Tags tags={project.tools} className="mt-7" />
+                        </div>
+                        <dl>
+                            <Fact label="My role">{project.role}</Fact>
+                            <Fact label="When">{project.duration}</Fact>
+                            <Fact label="With">{project.client}</Fact>
+                            <Fact label="Result">{project.outcome}</Fact>
+                            {project.stats.map((stat) => (
+                                <Fact key={stat.label} label={stat.label}>
+                                    {stat.value}
+                                </Fact>
+                            ))}
+                        </dl>
+                    </section>
+                </div>
+            </div>
 
-                    <div className={`grid gap-6 md:grid-cols-2 ${project.mediaLayout === "editorial" ? "" : "xl:grid-cols-3"}`}>
-                        {project.media.map((item) => (
-                            <figure key={item.caption} className="overflow-hidden rounded-[28px] bg-white">
-                                <div className={`${item.aspect === "16/9" ? "aspect-video" : item.aspect === "8/5" ? "aspect-[8/5]" : item.aspect === "9/16" ? "aspect-[9/16]" : "aspect-[4/3]"} overflow-hidden bg-paper`}>
-                                    <ImageWithFallback
-                                        src={item.src}
-                                        alt={item.alt}
-                                        fallbackInitial={project.title.charAt(0)}
-                                        accent={project.accent}
-                                        wrapperClassName="h-full w-full"
-                                        className={`h-full w-full transition-transform duration-500 ease-out ${item.fit === "contain" ? "object-contain" : "object-cover hover:scale-[1.03]"}`}
-                                        loading="lazy"
-                                        decoding="async"
-                                        sizes="(max-width: 768px) 92vw, (max-width: 1280px) 46vw, 30vw"
-                                    />
-                                </div>
-                                <figcaption className="p-5">
-                                    <p className="text-base leading-relaxed text-gray-600">{item.caption}</p>
-                                </figcaption>
-                            </figure>
-                        ))}
+            {project.caseStudy && (
+                <section className="mt-16 px-3 md:mt-24 md:px-5">
+                    <div className="mx-auto max-w-7xl rounded-[28px] bg-sand px-5 py-10 md:px-14 md:py-16">
+                        <h2 className="t-h1 max-w-[24ch] font-bold text-gray-900">
+                            {project.caseStudy.question}
+                        </h2>
+                        <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-gray-800">
+                            {project.caseStudy.framing}
+                        </p>
                     </div>
                 </section>
-                )}
-
-            </main>
-
-            {project.popout && (
-                <ProjectPopout
-                    title={project.title}
-                    eyebrow={project.popout.eyebrow}
-                    heading={project.popout.heading}
-                    description={project.popout.description}
-                    ctaLabel={project.popout.ctaLabel}
-                    collapsedLabel={project.popout.collapsedLabel}
-                    accessibleLabel={project.popout.accessibleLabel}
-                    url={project.popout.url}
-                    image={project.media[1]?.src ?? project.image}
-                    accent={project.accent}
-                />
             )}
 
+            {project.video && (
+                <section className="mt-4 px-3 md:mt-6 md:px-5">
+                    <div className="on-ink mx-auto grid max-w-7xl overflow-hidden rounded-[28px] bg-gray-900 xl:grid-cols-[0.3fr_0.7fr]">
+                        <div className="flex flex-col items-start justify-between gap-8 p-6 text-white md:p-10">
+                            <div>
+                                <h2 className="t-h2 font-bold">{project.video.title}</h2>
+                                <p className="mt-4 max-w-[56ch] leading-relaxed text-white/80">{project.video.caption}</p>
+                            </div>
+                            <a href={project.video.src} target="_blank" rel="noreferrer" className="btn btn-sand">
+                                Open the video file
+                                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                            </a>
+                        </div>
+                        <video
+                            className="aspect-video h-full w-full bg-black object-contain"
+                            controls
+                            playsInline
+                            preload="none"
+                            poster={project.video.poster}
+                            aria-label={project.video.title}
+                        >
+                            <source src={project.video.src} type="video/mp4" />
+                            Your browser can't play this video here. Use the link to open the file.
+                        </video>
+                    </div>
+                </section>
+            )}
+
+            <div className="px-4 md:px-8">
+                <div className="mx-auto max-w-6xl">
+                    <section className="pt-16 md:pt-28">
+                        <h2 className="t-h1 font-bold text-gray-900">What mattered most</h2>
+                        <ul className="mt-8 grid gap-x-10 gap-y-8 md:mt-10 md:grid-cols-[repeat(auto-fit,minmax(17rem,1fr))]">
+                            {project.highlights.map((highlight) => (
+                                <li key={highlight.title} className="border-t-2 border-gray-900 pt-4">
+                                    <h3 className="text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900">
+                                        {highlight.title}
+                                    </h3>
+                                    <p className="mt-2.5 max-w-[56ch] leading-relaxed text-gray-700">{highlight.text}</p>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+
+                    <div className="space-y-16 pt-20 md:space-y-24 md:pt-32">
+                        {project.sections.map((section) => (
+                            <StorySection key={section.title} section={section} />
+                        ))}
+                    </div>
+                </div>
+            </div>
+
+            {project.caseStudy && (
+                <section className="mt-20 px-3 md:mt-32 md:px-5">
+                    <div className="mx-auto grid max-w-7xl gap-12 rounded-[28px] bg-white px-5 py-10 md:px-14 md:py-16 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+                        <div className="self-start lg:sticky lg:top-10">
+                            <h2 className="t-h1 font-bold text-gray-900">
+                                {project.caseStudy.processHeading}
+                            </h2>
+                            <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-gray-700">
+                                {project.caseStudy.processSummary}
+                            </p>
+                        </div>
+
+                        <ol className="space-y-12">
+                            {project.caseStudy.steps.map((step, index) => (
+                                <li key={step.title} className="grid gap-4 sm:grid-cols-[3rem_1fr] sm:gap-6">
+                                    <span
+                                        aria-hidden="true"
+                                        className="grid h-10 w-10 place-items-center rounded-full bg-oxblood text-base font-bold tabular-nums text-white"
+                                    >
+                                        {index + 1}
+                                    </span>
+                                    <div>
+                                        <h3 className="text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900 sm:pt-1.5 md:text-2xl">
+                                            {step.title}
+                                        </h3>
+                                        <p className="mt-3 max-w-[62ch] leading-relaxed text-gray-700">{step.rationale}</p>
+                                        <p className="mt-3 max-w-[62ch] leading-relaxed text-gray-700">{step.execution}</p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                </section>
+            )}
+
+            {project.media.length > 0 && (
+                <section className="px-4 pt-20 md:px-8 md:pt-32">
+                    <div className="mx-auto max-w-6xl">
+                        <h2 className="t-h1 max-w-[22ch] font-bold text-gray-900">
+                            {project.mediaHeading ?? "Screens and slides"}
+                        </h2>
+                        <div className="mt-8 grid items-start gap-x-6 gap-y-10 md:mt-10 md:grid-cols-2 md:gap-x-8 md:gap-y-12">
+                            {project.media.map((item) => (
+                                <Figure key={item.caption} media={item} sizes="(max-width: 768px) 92vw, 560px" />
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
+
+            <div className="px-3 pt-20 md:px-5 md:pt-32">
+                <Link
+                    to={`/project/${next.id}`}
+                    className="group mx-auto flex max-w-7xl items-center justify-between gap-6 rounded-[28px] bg-white px-5 py-7 transition-colors duration-300 hover:bg-sand md:px-14 md:py-10"
+                >
+                    <span
+                        className="t-h1 min-w-0 font-bold text-gray-900"
+                        style={fitLongestWord(next.title, "8.5rem")}
+                    >
+                        <span className="font-medium text-gray-500 transition-colors duration-300 group-hover:text-gray-700">
+                            Next:
+                        </span>{" "}
+                        {next.title}
+                    </span>
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gray-900 text-white transition-transform duration-300 group-hover:translate-x-1">
+                        <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                </Link>
+            </div>
+
+            {project.popout && (
+                <ProjectPopout {...project.popout} image={project.media[1]?.src ?? project.image} />
+            )}
         </PageShell>
     );
 };
 
 export const ProjectDetail = (): JSX.Element => {
     const { id } = useParams<{ id: string }>();
-    // Keying by `id` remounts the inner component on URL change so its
-    // internal state (active module, scroll offset) resets cleanly.
-    return <ProjectDetailInner key={id ?? "_"} id={id} />;
+    const project = projects.find((p) => p.id === id);
+
+    // Keyed by id, so a project's own state starts fresh on the next one.
+    return project ? <ProjectPage key={project.id} project={project} /> : <NotFound />;
 };

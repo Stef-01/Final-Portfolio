@@ -7,7 +7,6 @@ export interface Role {
   summary: string;
   deliverables: string[];
   tags: string[];
-  accent: string;
   link?: string;
   featured?: boolean;
 }
@@ -27,7 +26,6 @@ export const researchRoles: Role[] = [
       "Ways to measure behavior change",
     ],
     tags: ["Precision Nutrition", "Behavior Change", "Community Health"],
-    accent: "bg-emerald-500",
     link: "/project/nourish-meal-explorer",
     featured: true,
   },
@@ -45,7 +43,6 @@ export const researchRoles: Role[] = [
       "Manuscript drafts",
     ],
     tags: ["Precision Oncology", "Clinical ML", "Annotation"],
-    accent: "bg-rose-500",
   },
   {
     id: "microsoft-hfte",
@@ -61,7 +58,6 @@ export const researchRoles: Role[] = [
       "Manuscript on how the device could disrupt current care",
     ],
     tags: ["Oculomics", "Health Systems", "Medical Devices"],
-    accent: "bg-cyan-500",
     link: "/project/healthcare-from-the-eye",
     featured: true,
   },
@@ -79,7 +75,6 @@ export const researchRoles: Role[] = [
       "PhD students mentored to first-author papers",
     ],
     tags: ["Indigenous Health", "Implementation", "Meta-analysis"],
-    accent: "bg-teal-500",
   },
   {
     id: "who-goarn",
@@ -95,7 +90,6 @@ export const researchRoles: Role[] = [
       "Review of surveillance analytics",
     ],
     tags: ["Global Health", "Surveillance", "ML"],
-    accent: "bg-slate-600",
   },
 ];
 
@@ -113,7 +107,6 @@ export const industryRoles: Role[] = [
       "Pitch decks for procurement",
     ],
     tags: ["Partnerships", "Strategy", "Product Design"],
-    accent: "bg-emerald-500",
     featured: true,
   },
   {
@@ -129,7 +122,6 @@ export const industryRoles: Role[] = [
       "A skill tree that grows as people cook",
     ],
     tags: ["Consumer AI", "Product", "Vision"],
-    accent: "bg-orange-500",
     link: "/project/casa",
     featured: true,
   },
@@ -146,7 +138,6 @@ export const industryRoles: Role[] = [
       "Supply-chain planning and audits",
     ],
     tags: ["Global Health", "Med Devices", "Implementation"],
-    accent: "bg-yellow-500",
     link: "/project/dialysis-device-gtm",
     featured: true,
   },
@@ -163,7 +154,6 @@ export const industryRoles: Role[] = [
       "Director through the Venture Incubation Program",
     ],
     tags: ["PGx", "Clinical AI", "Venture"],
-    accent: "bg-sky-500",
     link: "/project/pgx-llm-copilot",
     featured: true,
   },
@@ -180,7 +170,6 @@ export const industryRoles: Role[] = [
       "Recommendations for fewer readmissions",
     ],
     tags: ["Consulting", "Readmissions", "Health Systems"],
-    accent: "bg-blue-500",
   },
   {
     id: "aetherai-healthrex",
@@ -195,7 +184,6 @@ export const industryRoles: Role[] = [
       "Regulatory questions",
     ],
     tags: ["Clinical AI", "Commercial Strategy", "Consulting"],
-    accent: "bg-teal-500",
   },
   {
     id: "microsoft-hfte-industry",
@@ -210,7 +198,6 @@ export const industryRoles: Role[] = [
       "Manuscript on how the device could disrupt current care",
     ],
     tags: ["Oculomics", "Health Systems", "Medical Devices"],
-    accent: "bg-cyan-500",
     link: "/project/healthcare-from-the-eye",
   },
   {
@@ -226,7 +213,6 @@ export const industryRoles: Role[] = [
       "Overall finalist",
     ],
     tags: ["XR", "BCI", "Hackathon"],
-    accent: "bg-rose-500",
     link: "/project/neuragility-xr-prehab",
   },
   {
@@ -242,7 +228,6 @@ export const industryRoles: Role[] = [
       "Introductions to partners",
     ],
     tags: ["Advisory", "Early Stage", "Consumer"],
-    accent: "bg-teal-500",
   },
 ];
 
@@ -261,7 +246,6 @@ export const educationRoles: Role[] = [
       "A final presentation on fitting NOURISH into clinical care and food service",
     ],
     tags: ["Teaching", "Health Consulting", "NOURISH"],
-    accent: "bg-emerald-500",
     link: "/project/nourish-meal-explorer",
     featured: true,
   },
@@ -279,7 +263,6 @@ export const educationRoles: Role[] = [
       "Reading drafts and giving feedback",
     ],
     tags: ["Thesis Mentoring", "CGM Research", "Precision Nutrition"],
-    accent: "bg-teal-500",
   },
   {
     id: "nourish-pfeme-curriculum",
@@ -295,7 +278,6 @@ export const educationRoles: Role[] = [
       "Teaching-kitchen ideas adapted for clinical education",
     ],
     tags: ["Clinical Education", "Nutrition", "Curriculum Design"],
-    accent: "bg-emerald-500",
     link: "/project/nourish-meal-explorer",
     featured: true,
   },
@@ -313,7 +295,6 @@ export const educationRoles: Role[] = [
       "Slides and teaching materials for founders",
     ],
     tags: ["Entrepreneurship Education", "Design Thinking", "Venture Building"],
-    accent: "bg-emerald-500",
     featured: true,
   },
   {
@@ -330,7 +311,6 @@ export const educationRoles: Role[] = [
       "Mentoring toward first-author publication",
     ],
     tags: ["PhD Mentoring", "Meta-analysis", "Evidence Synthesis"],
-    accent: "bg-teal-500",
   },
 ];
 
@@ -350,7 +330,6 @@ export const policyRoles: Role[] = [
       "I studied what helps preventive chronic-disease health checks happen in Aboriginal and Torres Strait Islander primary care.",
     deliverables: [],
     tags: ["Implementation", "Indigenous Health", "Primary Care"],
-    accent: "bg-amber-500",
   },
   {
     id: "dss-ndis-outcomes",
@@ -362,7 +341,6 @@ export const policyRoles: Role[] = [
       "I wrote protocols for policymakers and researchers to work together and helped set up a disability research advisory unit. I also advised on turning research into practice, and sat on procurement panels.",
     deliverables: [],
     tags: ["NDIS", "Research Policy", "Knowledge Translation"],
-    accent: "bg-amber-500",
   },
   {
     id: "dss-ndis-financial",
@@ -374,7 +352,6 @@ export const policyRoles: Role[] = [
       "For the October 2022 NDIS budget, I coordinated the compliance of policy proposals with the Office of Best Practice Regulation. I also wrote ministerial briefs and new proposals.",
     deliverables: [],
     tags: ["NDIS", "Budget", "Ministerial Briefs"],
-    accent: "bg-orange-500",
   },
   {
     id: "dss-redress",
@@ -386,7 +363,6 @@ export const policyRoles: Role[] = [
       "I coordinated work between the Commonwealth, states, and territories to expand redress for survivors of institutional child sexual abuse, and wrote briefs for senior executives and Attorneys-General.",
     deliverables: [],
     tags: ["National Redress", "Intergovernmental", "Briefing"],
-    accent: "bg-amber-600",
   },
   {
     id: "parliamentary-library",
@@ -398,6 +374,5 @@ export const policyRoles: Role[] = [
       "I did research, social policy analysis, and briefings in the Library's Social Policy Division.",
     deliverables: [],
     tags: ["Parliamentary Research", "Social Policy", "Government"],
-    accent: "bg-yellow-500",
   },
 ];

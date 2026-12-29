@@ -1,251 +1,57 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Role } from "../types/roles";
-import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
-import { EASE_OUT } from "../lib/motion";
+import { Spine, SpineDot } from "./Spine";
+import { Tags } from "./Tags";
 
 interface RolesTimelineProps {
     roles: Role[];
     title: string;
-    intro?: string;
 }
 
-interface TimelineRowProps {
-    role: Role;
-    expanded: boolean;
-    pulse: boolean;
-    onEnter: () => void;
-}
+export const RolesTimeline = ({ roles, title }: RolesTimelineProps) => (
+    <section className="px-4 pt-20 md:px-8 md:pt-28">
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+            <h2 className="t-h1 self-start font-bold text-gray-900 lg:sticky lg:top-10">{title}</h2>
 
-const TimelineRow = ({ role, expanded, pulse, onEnter }: TimelineRowProps) => {
-    const isExternal = !!role.link && /^https?:\/\//.test(role.link);
-
-    return (
-        <li
-            id={`role-${role.id}`}
-            onMouseEnter={onEnter}
-            onFocus={onEnter}
-            onClick={onEnter}
-            className="relative cursor-pointer pl-14 md:cursor-default md:pl-20"
-        >
-            {/* Node — accent blue when expanded, hairline ring when not */}
-            {pulse && (
-                <span
-                    aria-hidden="true"
-                    className="absolute left-[14px] md:left-[18px] top-2.5 z-10 h-3 w-3 rounded-full bg-oxblood/40 animate-ping"
-                />
-            )}
-            <span
-                aria-hidden="true"
-                className={`absolute left-[14px] md:left-[18px] top-2.5 z-10 h-3 w-3 rounded-full transition-colors duration-300 ${
-                    expanded
-                        ? "bg-oxblood"
-                        : "bg-paper border border-black/30 group-hover:bg-oxblood"
-                }`}
-                style={{ boxShadow: "0 0 0 4px white" }}
-            />
-
-            <p
-                className={`text-sm font-medium transition-opacity duration-300 ${
-                    expanded ? "text-gray-500" : "text-gray-400"
-                }`}
-            >
-                {role.period}
-            </p>
-
-            {/* Title — dims when not expanded */}
-            <h3
-                className={`mt-1.5 text-2xl md:text-3xl font-bold tracking-tight leading-[1.1] transition-opacity duration-300 ${
-                    expanded ? "text-gray-900 opacity-100" : "text-gray-900 opacity-50"
-                }`}
-            >
-                {role.title}
-            </h3>
-
-            {/* Organization line, always visible but dimmed when collapsed */}
-            <p
-                className={`mt-1.5 text-sm md:text-[15px] transition-opacity duration-300 ${
-                    expanded ? "text-gray-500" : "text-gray-400"
-                }`}
-            >
-                {role.organization}
-                {role.location ? `, ${role.location}` : ""}
-            </p>
-
-            {/* Expanded body — summary, tags, actions */}
-            <AnimatePresence initial={false}>
-                {expanded && (
-                    <motion.div
-                        key="body"
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.35, ease: EASE_OUT }}
-                        className="overflow-hidden"
-                    >
-                        <div className="pt-4">
-                            <p className="max-w-2xl text-base leading-relaxed text-gray-700">
-                                {role.summary}
+            <Spine>
+                <ol className="space-y-12 md:space-y-16">
+                    {roles.map((role) => (
+                        <li key={role.id} id={`role-${role.id}`} className="relative scroll-mt-8 pl-9 md:pl-14">
+                            <SpineDot className="top-2" />
+                            <h3 className="text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-bold leading-[1.1] tracking-[-0.03em] text-gray-900">
+                                {role.title}
+                            </h3>
+                            <p className="mt-2 leading-snug text-gray-600">
+                                <span className="font-medium text-gray-900">{role.organization}</span>
+                                {role.location ? `, ${role.location}` : ""}
+                                <br />
+                                {role.period}
                             </p>
+                            <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-gray-700">{role.summary}</p>
 
-                            {role.tags?.length > 0 && (
-                                <div className="mt-4 flex flex-wrap gap-2">
-                                    {role.tags.slice(0, 4).map((tag) => (
-                                        <span
-                                            key={tag}
-                                            className="rounded-full bg-white px-3 py-1 text-xs font-medium text-gray-600"
-                                        >
-                                            {tag}
-                                        </span>
+                            {role.deliverables.length > 0 && (
+                                <ul className="mt-4 max-w-[62ch] list-disc space-y-1.5 pl-5 text-gray-600 marker:text-tan-deep">
+                                    {role.deliverables.map((item) => (
+                                        <li key={item} className="pl-1 leading-relaxed">
+                                            {item}
+                                        </li>
                                     ))}
-                                </div>
+                                </ul>
                             )}
 
-                            {/* Case-study link, when the role has one. */}
+                            <Tags tags={role.tags} className="mt-5" />
+
                             {role.link && (
-                                <div className="mt-6 flex flex-wrap gap-2.5">
-                                    {isExternal ? (
-                                        <a
-                                            href={role.link}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="group/action inline-flex items-center gap-2 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] duration-150 hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
-                                        >
-                                            Read the case study
-                                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/action:translate-x-0.5 group-hover/action:-translate-y-0.5" />
-                                        </a>
-                                    ) : (
-                                        <Link
-                                            to={role.link}
-                                            className="group/action inline-flex items-center gap-2 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] duration-150 hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
-                                        >
-                                            Read the case study
-                                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/action:translate-x-0.5 group-hover/action:-translate-y-0.5" />
-                                        </Link>
-                                    )}
-                                </div>
+                                <Link to={role.link} className="btn btn-ink mt-6">
+                                    Read the case study
+                                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                </Link>
                             )}
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </li>
-    );
-};
-
-export const RolesTimeline = ({ roles, title, intro }: RolesTimelineProps) => {
-    // The "expanded" row defaults to the most recent (first) role, then the
-    // scroll playhead drives it (with hover/tap as desktop overrides).
-    const [hoveredId, setHoveredId] = useState<string | null>(roles[0]?.id ?? null);
-    const prefersReducedMotion = usePrefersReducedMotion();
-
-    // Scroll progress through the list drives the spine fill + comet.
-    const containerRef = useRef<HTMLDivElement>(null);
-    const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
-    const recompute = useRef<() => void>(() => {});
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start 55%", "end 45%"],
-    });
-    const spineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-
-    // Active role = the last row whose top has crossed a ~42% viewport playhead.
-    // Monotonic with scroll, so it never jitters as rows expand. Touch-friendly:
-    // this replaces the old hover-only model on mobile.
-    useEffect(() => {
-        if (prefersReducedMotion) return;
-        let raf = 0;
-        const compute = () => {
-            raf = 0;
-            const playY = window.innerHeight * 0.42;
-            let best = 0;
-            rowRefs.current.forEach((el, index) => {
-                if (el && el.getBoundingClientRect().top - 8 <= playY) best = index;
-            });
-            setHoveredId(roles[best]?.id ?? null);
-        };
-        recompute.current = compute;
-        const onScroll = () => {
-            if (!raf) raf = requestAnimationFrame(compute);
-        };
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll, { passive: true });
-        compute();
-        return () => {
-            window.removeEventListener("scroll", onScroll);
-            window.removeEventListener("resize", onScroll);
-            if (raf) cancelAnimationFrame(raf);
-        };
-    }, [roles, prefersReducedMotion]);
-
-    return (
-        <section className="w-full px-4 pt-20 pb-12 md:px-8 md:pb-16">
-            <div className="mx-auto max-w-5xl">
-                <div className="mb-12 max-w-3xl">
-                    <h2 className="t-h2 font-bold tracking-[-0.03em] text-gray-900">
-                        {title}
-                    </h2>
-                    {intro && (
-                        <p className="mt-4 text-base md:text-xl leading-relaxed text-gray-600">
-                            {intro}
-                        </p>
-                    )}
-                </div>
-
-                <div className="relative" ref={containerRef}>
-                    {/* Vertical spine — hairline track that runs the full list */}
-                    <div
-                        aria-hidden="true"
-                        className="absolute left-[19px] md:left-[23px] top-0 bottom-0 w-px bg-black/12"
-                    />
-
-                    {/* Self-drawing accent fill + scroll comet */}
-                    {prefersReducedMotion ? (
-                        <div
-                            aria-hidden="true"
-                            className="absolute left-[19px] md:left-[23px] top-0 bottom-0 w-px bg-oxblood"
-                        />
-                    ) : (
-                        <>
-                            <motion.div
-                                aria-hidden="true"
-                                className="absolute left-[19px] md:left-[23px] top-0 w-px bg-oxblood"
-                                style={{ height: spineHeight }}
-                            />
-                            <motion.div
-                                aria-hidden="true"
-                                className="absolute left-[14px] md:left-[18px] z-20 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-oxblood"
-                                style={{ top: spineHeight }}
-                            />
-                        </>
-                    )}
-
-                    <ol
-                        className="relative flex flex-col gap-12 md:gap-16"
-                        // Re-anchor to the scroll playhead once the cursor leaves.
-                        onMouseLeave={() => recompute.current()}
-                    >
-                        {roles.map((role, index) => (
-                            <div
-                                key={role.id}
-                                ref={(el) => {
-                                    rowRefs.current[index] = el;
-                                }}
-                                className="group"
-                            >
-                                <TimelineRow
-                                    role={role}
-                                    expanded={hoveredId === role.id}
-                                    pulse={hoveredId === role.id && !prefersReducedMotion}
-                                    onEnter={() => setHoveredId(role.id)}
-                                />
-                            </div>
-                        ))}
-                    </ol>
-                </div>
-            </div>
-        </section>
-    );
-};
+                        </li>
+                    ))}
+                </ol>
+            </Spine>
+        </div>
+    </section>
+);

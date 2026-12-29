@@ -1,10 +1,8 @@
-import React, { useState } from "react";
-import { ExternalLink, MousePointerClick, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, X } from "lucide-react";
 import { ImageWithFallback } from "./ImageWithFallback";
 
 interface ProjectPopoutProps {
-    title: string;
-    eyebrow: string;
     heading: string;
     description: string;
     ctaLabel: string;
@@ -12,12 +10,14 @@ interface ProjectPopoutProps {
     accessibleLabel: string;
     url: string;
     image: string;
-    accent: string;
 }
 
+/**
+ * Link to the project's live version. Wide screens get a small card in the
+ * corner that can be closed. Everywhere else it is one button at the bottom, so
+ * it never covers the reading, and it steps aside once the footer arrives.
+ */
 export const ProjectPopout = ({
-    title,
-    eyebrow,
     heading,
     description,
     ctaLabel,
@@ -25,87 +25,66 @@ export const ProjectPopout = ({
     accessibleLabel,
     url,
     image,
-    accent,
-}: ProjectPopoutProps): JSX.Element => {
-    const [isOpen, setIsOpen] = useState(true);
+}: ProjectPopoutProps): JSX.Element | null => {
+    const [isCardOpen, setIsCardOpen] = useState(true);
+    const [footerInView, setFooterInView] = useState(false);
 
-    if (!isOpen) {
-        return (
-            <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] md:bottom-6 md:right-6">
-                <button
-                    type="button"
-                    onClick={() => setIsOpen(true)}
-                    aria-expanded="false"
-                    aria-label={`Open ${accessibleLabel}`}
-                    className="group inline-flex items-center gap-3 rounded-full bg-white px-4 py-3 text-sm font-semibold text-gray-900 shadow-xl transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2 motion-reduce:transition-none"
-                >
-                    <span
-                        className="flex h-8 w-8 items-center justify-center rounded-full text-white"
-                        style={{ backgroundColor: accent }}
-                    >
-                        <MousePointerClick className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    {collapsedLabel}
-                    <ExternalLink
-                        className="h-4 w-4 text-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-                        aria-hidden="true"
-                    />
-                </button>
-            </div>
-        );
-    }
+    useEffect(() => {
+        const footer = document.querySelector("footer");
+        if (!footer) return;
+        const observer = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting));
+        observer.observe(footer);
+        return () => observer.disconnect();
+    }, []);
+
+    if (footerInView) return null;
 
     return (
         <aside
             aria-label={accessibleLabel}
             data-testid="project-popout"
-            className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 right-4 z-[60] overflow-hidden rounded-[28px] bg-white shadow-xl sm:left-auto sm:w-[390px] md:bottom-6 md:right-6"
+            className="pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-4 xl:bottom-6 xl:justify-end xl:px-6"
         >
-            <div className="sm:grid sm:grid-cols-[108px_1fr]">
-                <div className="relative hidden min-h-[174px] overflow-hidden bg-paper sm:block">
-                    <ImageWithFallback
-                        src={image}
-                        alt=""
-                        fallbackInitial={title.charAt(0)}
-                        wrapperClassName="h-full w-full"
-                        className="h-full w-full object-cover"
-                        loading="eager"
-                        decoding="async"
-                        sizes="108px"
-                    />
-                </div>
+            <a
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                className={`btn btn-ink pointer-events-auto shadow-[0_12px_32px_-12px_rgb(29_25_23/0.6)] ${isCardOpen ? "xl:hidden" : ""}`}
+            >
+                {collapsedLabel}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
 
-                <div className="relative p-5 pr-12">
+            {isCardOpen && (
+                <div className="pointer-events-auto relative hidden w-[22rem] rounded-[28px] bg-white p-3 shadow-[0_24px_60px_-24px_rgb(29_25_23/0.45)] xl:block">
+                    <div className="aspect-[2/1] overflow-hidden rounded-[20px] bg-paper">
+                        <ImageWithFallback
+                            src={image}
+                            alt=""
+                            wrapperClassName="h-full w-full"
+                            className="h-full w-full object-cover object-top"
+                            decoding="async"
+                            sizes="330px"
+                        />
+                    </div>
                     <button
                         type="button"
-                        onClick={() => setIsOpen(false)}
-                        aria-label={`Dismiss ${accessibleLabel}`}
-                        className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-paper hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 motion-reduce:transition-none"
+                        onClick={() => setIsCardOpen(false)}
+                        aria-label="Make this smaller"
+                        className="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-white text-gray-900 transition-colors hover:bg-sand"
                     >
                         <X className="h-4 w-4" aria-hidden="true" />
                     </button>
-
-                    <p className="text-sm font-medium text-gray-500">
-                        {eyebrow}
-                    </p>
-                    <h2 className="mt-2 text-xl font-semibold tracking-[-0.02em] text-gray-900">
-                        {heading}
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                        {description}
-                    </p>
-                    <a
-                        href={url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:ring-offset-2 motion-reduce:transition-none"
-                        style={{ backgroundColor: accent }}
-                    >
-                        {ctaLabel}
-                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                    <div className="px-3 pb-3 pt-4">
+                        <h2 className="text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900">{heading}</h2>
+                        <p className="mt-1.5 text-[15px] leading-relaxed text-gray-600">{description}</p>
+                        <a href={url} target="_blank" rel="noreferrer" className="btn btn-ink mt-4">
+                            {ctaLabel}
+                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                    </div>
                 </div>
-            </div>
+            )}
         </aside>
     );
 };

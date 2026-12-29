@@ -22,13 +22,13 @@ const stats = [
 
 const features = [
     {
-        kicker: "Healio · Press",
+        source: "Press, Healio",
         title: "AI copilot in development guides healthy cooking",
         highlight: "step-by-step.",
         href: "https://www.healio.com/news/primary-care/20260507/ai-copilot-in-development-guides-healthy-cooking-stepbystep",
     },
     {
-        kicker: "First author · 2025",
+        source: "First-author paper, 2025",
         title: "Clinician experiences at the frontier of pharmacogenomics and",
         highlight: "future directions.",
         href: "https://doi.org/10.3390/jpm15070294",
@@ -36,16 +36,17 @@ const features = [
 ];
 
 /** Auto-advances an index; pauses on hover/focus and when motion is reduced.
- *  Picking an item manually restarts the interval. */
+ *  Picking an item by hand stops it for good, so nobody has to chase it. */
 function useRotation(length: number, intervalMs: number, enabled: boolean) {
     const [index, setIndex] = useState(0);
     const [paused, setPaused] = useState(false);
+    const [picked, setPicked] = useState(false);
 
     useEffect(() => {
-        if (!enabled || paused || length < 2) return;
+        if (!enabled || paused || picked || length < 2) return;
         const id = window.setTimeout(() => setIndex((i) => (i + 1) % length), intervalMs);
         return () => window.clearTimeout(id);
-    }, [enabled, paused, length, intervalMs, index]);
+    }, [enabled, paused, picked, length, intervalMs, index]);
 
     const pauseHandlers = {
         onMouseEnter: () => setPaused(true),
@@ -54,7 +55,12 @@ function useRotation(length: number, intervalMs: number, enabled: boolean) {
         onBlur: () => setPaused(false),
     };
 
-    return { index, setIndex, pauseHandlers };
+    const pick = (next: number) => {
+        setIndex(next);
+        setPicked(true);
+    };
+
+    return { index, pick, pauseHandlers };
 }
 
 function Dots({
@@ -74,7 +80,7 @@ function Dots({
     const off = tone === "dark" ? "bg-gray-900/30" : "bg-white/40";
 
     return (
-        <div className="flex items-center gap-1" role="group" aria-label={label}>
+        <div className="flex items-center" role="group" aria-label={label}>
             {Array.from({ length: count }, (_, i) => (
                 <button
                     key={i}
@@ -82,10 +88,10 @@ function Dots({
                     onClick={() => onSelect(i)}
                     aria-label={`Show ${i + 1} of ${count}`}
                     aria-current={i === active}
-                    className="group/dot grid h-6 place-items-center px-0.5 focus-visible:outline-none"
+                    className="group/dot grid h-11 min-w-8 place-items-center px-1.5"
                 >
                     <span
-                        className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 group-focus-visible/dot:ring-2 group-focus-visible/dot:ring-current ${
+                        className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ${
                             i === active ? `w-5 ${on}` : `w-1.5 ${off}`
                         }`}
                     />
@@ -236,16 +242,16 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                                 <span className="font-bold leading-none tracking-[-0.04em] tabular-nums text-[23cqw]">
                                     {activeStat.value}
                                 </span>
-                                <span className="mt-[4cqw] block min-h-[2.5em] max-w-[78cqw] font-medium leading-tight text-gray-800 text-[max(11px,6cqw)]">
+                                <span className="mt-[4cqw] block min-h-[2.5em] max-w-[78cqw] text-balance font-medium leading-tight text-gray-800 text-[max(14px,6.6cqw)]">
                                     {activeStat.label}
                                 </span>
                             </motion.div>
                         </AnimatePresence>
-                        <div className="mt-[3cqw]">
+                        <div className="mt-[1cqw]">
                             <Dots
                                 count={stats.length}
                                 active={stat.index}
-                                onSelect={stat.setIndex}
+                                onSelect={stat.pick}
                                 label="Highlights"
                                 tone="dark"
                             />
@@ -257,7 +263,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                         {...rise(0.4)}
                         href="#work"
                         onClick={scrollToWork}
-                        className="group relative isolate block aspect-square w-full overflow-hidden rounded-[28px] transition-[scale] duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2 lg:aspect-auto lg:min-h-[140px] lg:flex-[1.15]"
+                        className="group relative isolate block aspect-square w-full overflow-hidden rounded-[28px] transition-[scale] duration-150 active:scale-[0.99] lg:aspect-auto lg:min-h-[140px] lg:flex-[1.15]"
                     >
                         <img
                             src={pgxClinicImage}
@@ -268,7 +274,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                         />
                         <div
                             aria-hidden="true"
-                            className="absolute inset-0 -z-10 bg-gradient-to-b from-black/30 to-transparent"
+                            className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.72),rgb(0_0_0/0.55)_38%,transparent_80%)]"
                         />
                         <div className="flex h-full flex-col justify-between p-4 md:p-5">
                             <div>
@@ -276,7 +282,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                                     Selected projects
                                 </h2>
                             </div>
-                            <span className="grid h-10 w-10 place-items-center self-end rounded-full bg-gray-900 text-white transition-[rotate,background-color] duration-300 ease-out group-hover:-rotate-45 group-hover:bg-gray-800">
+                            <span className="grid h-11 w-11 place-items-center self-end rounded-full bg-gray-900 text-white transition-[rotate,background-color] duration-300 ease-out group-hover:-rotate-45 group-hover:bg-gray-800">
                                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
                             </span>
                         </div>
@@ -286,7 +292,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                     <motion.div
                         {...rise(0.5)}
                         {...feature.pauseHandlers}
-                        className="relative col-span-2 flex min-h-[210px] flex-col justify-between overflow-hidden rounded-[28px] p-5 bg-gradient-to-b from-oxblood to-oxblood-deep text-white md:col-span-1 md:aspect-square md:min-h-0 lg:aspect-auto lg:min-h-[180px] lg:flex-1"
+                        className="on-ink relative col-span-2 flex min-h-[210px] flex-col justify-between overflow-hidden rounded-[28px] p-5 bg-gradient-to-b from-oxblood to-oxblood-deep text-white md:col-span-1 md:aspect-square md:min-h-0 lg:aspect-auto lg:min-h-[180px] lg:flex-1"
                     >
                         <AnimatePresence mode="wait" initial={false}>
                             <motion.a
@@ -295,17 +301,15 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                                 href={activeFeature.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-4 focus-visible:ring-offset-oxblood-deep"
+                                className="group block rounded-lg"
                             >
-                                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">
-                                    {activeFeature.kicker}
-                                </p>
-                                <h2 className="mt-2 text-lg font-bold leading-[1.2] tracking-tight md:text-[1.15rem]">
+                                <h2 className="text-xl font-bold leading-[1.18] tracking-tight">
                                     {activeFeature.title}{" "}
-                                    <span className="font-['Playfair_Display',_serif] text-[1.12em] font-semibold italic whitespace-nowrap text-sand">
+                                    <span className="whitespace-nowrap">
                                         {activeFeature.highlight}
                                     </span>
                                 </h2>
+                                <p className="mt-2 text-sm text-white/80">{activeFeature.source}</p>
                             </motion.a>
                         </AnimatePresence>
 
@@ -313,7 +317,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                             <Dots
                                 count={features.length}
                                 active={feature.index}
-                                onSelect={feature.setIndex}
+                                onSelect={feature.pick}
                                 label="Featured"
                                 tone="light"
                             />
@@ -322,7 +326,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`Open: ${activeFeature.title} ${activeFeature.highlight}`}
-                                className="group grid h-10 w-10 place-items-center rounded-full bg-sand text-gray-900 transition-[scale,background-color] duration-200 hover:bg-white active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-oxblood-deep"
+                                className="group grid h-11 w-11 place-items-center rounded-full bg-sand text-gray-900 transition-[scale,background-color] duration-200 hover:bg-white active:scale-[0.95]"
                             >
                                 <ArrowUpRight
                                     className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

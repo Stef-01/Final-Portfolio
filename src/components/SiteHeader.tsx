@@ -1,7 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
 import { ContactModal } from "./ContactModal";
 import { EASE_OUT, SPRING } from "../lib/motion";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
@@ -21,7 +20,7 @@ const navItems = [
 interface SiteHeaderProps {
     /** Open a contact modal owned by the parent. Without it the header keeps its own. */
     onContact?: () => void;
-    /** Show the section links as a scrollable row on small screens. */
+    /** Show the section links as a row on small screens. */
     mobileNav?: boolean;
 }
 
@@ -43,7 +42,7 @@ function NavPill({ className, label }: { className: string; label: string }) {
                     onMouseEnter={() => setHovered(item.to)}
                     onFocus={() => setHovered(item.to)}
                     onBlur={() => setHovered(null)}
-                    className="relative isolate inline-flex min-h-11 shrink-0 items-center rounded-full px-4 py-2 text-sm transition-transform duration-150 active:scale-[0.97] md:min-h-0 font-medium text-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/25"
+                    className="relative isolate inline-flex min-h-11 flex-auto items-center justify-center rounded-full px-1.5 py-2 text-[13px] font-medium text-gray-800 transition-transform duration-150 active:scale-[0.97] min-[360px]:text-sm md:min-h-10 md:px-4 md:text-[15px]"
                 >
                     {highlighted === item.to && (
                         <motion.span
@@ -87,16 +86,16 @@ export function SiteHeader({ onContact, mobileNav = false }: SiteHeaderProps) {
                 <motion.div {...rise(0)}>
                     <Link
                         to="/"
-                        className="group flex items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-4"
+                        className="group flex items-center gap-2.5 rounded-full"
                     >
-                        <span className="grid h-10 w-10 place-items-center rounded-full bg-black text-[13px] font-bold tracking-tight text-white transition-transform duration-300 ease-out group-hover:rotate-[-8deg]">
+                        <span className="grid h-10 w-10 place-items-center rounded-full bg-gray-900 text-[13px] font-bold tracking-tight text-white transition-transform duration-300 ease-out group-hover:rotate-[-8deg]">
                             ST
                         </span>
                         <span className="flex flex-col leading-none">
-                            <span className="text-[15px] font-bold tracking-tight text-gray-900">
+                            <span className="text-base font-bold tracking-tight text-gray-900">
                                 Stefan Thottunkal
                             </span>
-                            <span className="mt-1 text-[11px] tracking-wide text-gray-600">
+                            <span className="mt-1 text-[13px] text-gray-600">
                                 Stanford · Australia
                             </span>
                         </span>
@@ -104,20 +103,12 @@ export function SiteHeader({ onContact, mobileNav = false }: SiteHeaderProps) {
                 </motion.div>
 
                 <motion.div {...rise(0.08)} className="hidden md:block">
-                    <NavPill label="Primary" className="flex items-center gap-0.5 rounded-full bg-sand p-1.5" />
+                    <NavPill label="Primary" className="flex items-center gap-0.5 rounded-full bg-sand p-1" />
                 </motion.div>
 
                 <motion.div {...rise(0.16)}>
-                    <button
-                        type="button"
-                        onClick={openContact}
-                        className="group inline-flex h-11 items-center gap-1.5 rounded-full bg-gray-900 pl-5 pr-4 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] duration-150 hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
-                    >
+                    <button type="button" onClick={openContact} className="btn btn-ink">
                         Contact
-                        <ArrowUpRight
-                            className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                            aria-hidden="true"
-                        />
                     </button>
                 </motion.div>
             </header>
@@ -126,7 +117,7 @@ export function SiteHeader({ onContact, mobileNav = false }: SiteHeaderProps) {
                 <motion.div {...rise(0.12)} className="mt-2 md:hidden">
                     <NavPill
                         label="Sections"
-                        className="flex gap-0.5 overflow-x-auto rounded-full bg-sand p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                        className="flex rounded-full bg-sand p-1"
                     />
                 </motion.div>
             )}

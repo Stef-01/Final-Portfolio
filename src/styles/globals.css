@@ -1,17 +1,13 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Base rem. Bumped from 14px for more comfortable body and label reading;
-     the heading tiers below use their own viewport-fluid px scale, so they
-     stay put and only body/UI text scales with this. */
-  --font-size: 15px;
   --background: #f6f6f1;
-  --foreground: #1a1a1a;
+  --foreground: #1d1917;
   --card: #ffffff;
   --card-foreground: #1a1a1a;
   --popover: #ffffff;
   --popover-foreground: #1a1a1a;
-  --primary: #1a1a1a;
+  --primary: #1d1917;
   --primary-foreground: #ffffff;
   --secondary: #f5f5f5;
   --secondary-foreground: #1a1a1a;
@@ -27,7 +23,7 @@
   --switch-background: #e0e0e0;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: #1a1a1a;
+  --ring: #8e2c36;
   --chart-1: #3b82f6;
   --chart-2: #10b981;
   --chart-3: #f59e0b;
@@ -129,6 +125,23 @@
 
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    caret-color: var(--color-oxblood);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
   }
 }
 
@@ -141,6 +154,22 @@
   --color-tan-deep: #ad906c;
   --color-oxblood: #8e2c36;
   --color-oxblood-deep: #5c1820;
+
+  /* Tailwind's gray is blue. On warm paper it reads cold, so the whole scale is
+     warmed here. 500 is the lightest step that passes AA for text on paper. */
+  --color-gray-50: #faf9f6;
+  --color-gray-100: #f1efe9;
+  --color-gray-200: #e4e0d7;
+  --color-gray-300: #cfc9bd;
+  --color-gray-400: #9c948a;
+  --color-gray-500: #736b62;
+  --color-gray-600: #57504a;
+  --color-gray-700: #433d38;
+  --color-gray-800: #2e2926;
+  --color-gray-900: #1d1917;
+  --color-gray-950: #120f0e;
+
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* Strong ease-out for every transition: fast start, soft landing. */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -163,7 +192,7 @@ button,
 
 ::selection {
   background: var(--color-sand);
-  color: #111827;
+  color: var(--color-gray-900);
 }
 
 /**
@@ -219,80 +248,115 @@ button,
   }
 }
 
-html {
-  font-size: var(--font-size);
-}
-
 /* Fluid heading scale. Sizes interpolate smoothly with the viewport instead
-   of snapping at the md breakpoint, and are authored in px so they are
-   independent of the rem base above. Pair with font-weight / tracking /
-   leading utilities per element. */
+   of snapping at the md breakpoint. The root stays at the browser default, so
+   a reader who asks for larger text gets it. */
 @layer components {
+  /* `--fit` is an optional ceiling, set by fitLongestWord() where a title may
+     hold one very long word that would otherwise run off a phone screen. */
   .t-display {
-    font-size: clamp(2.5rem, 1.5rem + 5.2vw, 4rem);
-    letter-spacing: -0.02em;
+    font-size: min(var(--fit, 4rem), clamp(2.5rem, 1.5rem + 5.2vw, 4rem));
+    line-height: 1;
+    letter-spacing: -0.03em;
   }
   .t-h1 {
-    font-size: clamp(2rem, 1.35rem + 3.1vw, 3.25rem);
-    letter-spacing: -0.02em;
+    font-size: min(var(--fit, 3.25rem), clamp(2rem, 1.35rem + 3.1vw, 3.25rem));
+    line-height: 1.04;
+    letter-spacing: -0.03em;
   }
   .t-h2 {
     font-size: clamp(1.65rem, 1.2rem + 2vw, 2.25rem);
-    letter-spacing: -0.015em;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .t-card {
+    font-size: min(var(--fit, 2rem), clamp(1.6rem, 1.2rem + 1vw, 2rem));
+    line-height: 1.05;
+    letter-spacing: -0.03em;
   }
 }
 
-/* Magnetic scroll-snap. The hard work — threshold-based auto-advance with
-   a 16% feather — is done in useMagneticScroll. CSS is set to `proximity`
-   (the gentlest native mode) so the browser only handles incidental cases
-   (keyboard arrows, anchor links) and does NOT fight the JS pager. */
-html.snap-page {
-  scroll-snap-type: y proximity;
-  scroll-padding-top: 0;
-}
+/* Every control on the site shares these two buttons. 44px tall, so they are
+   comfortable to tap. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+      background-color 200ms var(--ease-out),
+      color 200ms var(--ease-out),
+      scale 150ms var(--ease-out);
+  }
+  .btn:active {
+    scale: 0.97;
+  }
+  .btn-ink {
+    background: var(--color-gray-900);
+    color: #fff;
+  }
+  .btn-ink:hover {
+    background: var(--color-oxblood);
+  }
+  .btn-paper {
+    background: var(--color-paper);
+    color: var(--color-gray-900);
+  }
+  .btn-white {
+    background: #fff;
+    color: var(--color-gray-900);
+  }
+  .btn-sand {
+    background: var(--color-sand);
+    color: var(--color-gray-900);
+  }
+  .btn-paper:hover,
+  .btn-white:hover {
+    background: var(--color-sand);
+  }
+  .btn-sand:hover {
+    background: #fff;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  html.snap-page {
-    scroll-snap-type: none;
+  /* Hairline over a picture, so a pale slide still has an edge on paper. */
+  .picture-edge {
+    position: relative;
+  }
+  .picture-edge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(29 25 23 / 0.08);
+    pointer-events: none;
+  }
+
+  .text-link {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.28em;
+    transition: text-decoration-color 200ms var(--ease-out);
+  }
+  .text-link:hover {
+    text-decoration-color: currentColor;
   }
 }
 
-/* Animated amber border-beam for Policy initiative cards. A rotating conic
-   gradient is masked to the 1.5px border ring so only the edge lights up. */
-@property --beam-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
+/* One focus ring everywhere. `.on-ink` marks dark surfaces, where oxblood
+   would disappear. */
+:focus-visible {
+  outline: 2px solid var(--color-oxblood);
+  outline-offset: 3px;
 }
-
-@keyframes beam-spin {
-  to {
-    --beam-angle: 360deg;
-  }
-}
-
-.border-beam {
-  background: conic-gradient(
-    from var(--beam-angle),
-    transparent 0deg,
-    transparent 55deg,
-    rgba(245, 158, 11, 0.9) 90deg,
-    transparent 125deg,
-    transparent 360deg
-  );
-  padding: 1.5px;
-  animation: beam-spin 4s linear infinite;
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .border-beam {
-    animation: none;
-  }
+.on-ink :focus-visible {
+  outline-color: var(--color-sand);
 }
 
 /* Custom Scrollbar */
@@ -305,10 +369,38 @@ html.snap-page {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d4;
+  background: var(--color-gray-300);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a3a3a3;
+  background: var(--color-gray-400);
+}
+
+/* Contact dialog: rises from a slight blur over a dimmed page. */
+.contact-dialog {
+  box-shadow: 0 24px 60px -20px rgb(29 25 23 / 0.35);
+  animation: dialog-in 260ms var(--ease-out);
+}
+.contact-dialog::backdrop {
+  background: rgb(29 25 23 / 0.45);
+  animation: backdrop-in 200ms var(--ease-out);
+}
+@keyframes dialog-in {
+  from {
+    transform: translateY(12px) scale(0.98);
+    filter: blur(6px);
+    opacity: 0;
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-dialog,
+  .contact-dialog::backdrop {
+    animation: none;
+  }
 }

@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { motion } from "motion/react";
 import {
   ArrowUpRight,
   BarChart3,
@@ -33,10 +32,10 @@ const TalkRows = ({ talks }: { talks: Talk[] }) => (
   <>
     {talks.map((talk) => (
       <li key={talk.topic} className="grid gap-2 py-4 md:grid-cols-[140px_1fr]">
-        <span className="text-sm font-medium text-gray-500">{talk.date}</span>
+        <span className="text-sm font-medium text-gray-600">{talk.date}</span>
         <div>
           <p className="font-semibold leading-snug text-gray-900">{talk.topic}</p>
-          <p className="mt-1 text-sm text-gray-500">{talk.title}</p>
+          <p className="mt-1 text-sm text-gray-600">{talk.title}</p>
         </div>
       </li>
     ))}
@@ -52,14 +51,7 @@ const PublicationCard = ({
   copied: boolean;
   onCopy: (publication: Publication) => void;
 }) => (
-  <motion.li
-    layout
-    initial={{ opacity: 0, y: 18 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-80px" }}
-    transition={{ duration: 0.45 }}
-    className="overflow-hidden rounded-[28px] bg-white"
-  >
+  <li className="overflow-hidden rounded-[28px] bg-white">
     <article className="grid md:grid-cols-[0.42fr_0.58fr]">
       <div className="min-h-64 overflow-hidden bg-paper md:min-h-full">
         <img
@@ -73,25 +65,20 @@ const PublicationCard = ({
       </div>
 
       <div className="flex flex-col p-6 md:p-8">
-        <div className="flex flex-wrap items-center gap-2 text-sm font-medium">
-          <span className="text-oxblood">{publication.year}</span>
-          <span className="h-1 w-1 rounded-full bg-gray-300" />
-          <span className="text-gray-500">{publication.authorRole}</span>
-          <span className="h-1 w-1 rounded-full bg-gray-300" />
-          <span className="text-gray-500">{publication.topic}</span>
-        </div>
-
-        <h3 className="mt-4 text-xl font-bold leading-snug tracking-[-0.02em] text-gray-900 md:text-2xl">
+        <h3 className="text-xl font-bold leading-snug tracking-[-0.02em] text-gray-900 md:text-2xl">
           {publication.title}
         </h3>
+        <p className="mt-3 font-medium text-gray-900">
+          {publication.year}, {publication.authorRole.toLowerCase()}
+        </p>
 
-        <p className="mt-4 text-sm leading-relaxed text-gray-700 md:text-base">
+        <p className="mt-1 leading-relaxed text-gray-700">
           {publication.authors}
         </p>
-        <p className="mt-2 text-sm italic leading-relaxed text-gray-500 md:text-base">
+        <p className="mt-2 italic leading-relaxed text-gray-600">
           {publication.journal}
         </p>
-        <p className="mt-5 text-sm leading-relaxed text-gray-600 md:text-base">
+        <p className="mt-5 leading-relaxed text-gray-700">
           {publication.summary}
         </p>
 
@@ -100,7 +87,7 @@ const PublicationCard = ({
             href={publication.paperUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
+            className="btn btn-ink"
           >
             <FileText className="h-4 w-4" aria-hidden="true" />
             Open paper
@@ -112,7 +99,7 @@ const PublicationCard = ({
               href={publication.documentUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-sm font-semibold text-gray-900 transition-[color,background-color,transform] active:scale-[0.97] hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
+              className="btn btn-paper"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
               {publication.documentLabel ?? "View document"}
@@ -123,8 +110,8 @@ const PublicationCard = ({
             <button
               type="button"
               onClick={() => onCopy(publication)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-sm font-semibold text-gray-900 transition-[color,background-color,transform] active:scale-[0.97] hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
-              aria-label={`Copy DOI for ${publication.title}`}
+              className="btn btn-paper"
+              aria-label={`${copied ? "DOI copied" : "Copy DOI"} for ${publication.title}`}
             >
               {copied ? (
                 <Check className="h-4 w-4 text-oxblood" aria-hidden="true" />
@@ -139,7 +126,7 @@ const PublicationCard = ({
             href={googleScholarUrl}
             target="_blank"
             rel="noreferrer"
-            className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-gray-500 transition-[color,background-color,transform] active:scale-[0.97] hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center gap-2 px-2 text-[15px] font-medium text-gray-600 transition-colors hover:text-gray-900"
             aria-label={`${publication.citations} Google Scholar citations for ${publication.title}`}
           >
             <BarChart3 className="h-4 w-4" aria-hidden="true" />
@@ -148,7 +135,7 @@ const PublicationCard = ({
         </div>
       </div>
     </article>
-  </motion.li>
+  </li>
 );
 
 export function PublicationsSection() {
@@ -188,7 +175,7 @@ export function PublicationsSection() {
             <label className="relative block">
               <span className="sr-only">Search publications</span>
               <Search
-                className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400"
+                className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
                 aria-hidden="true"
               />
               <input
@@ -196,7 +183,7 @@ export function PublicationsSection() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search publications"
-                className="h-12 w-full rounded-full bg-paper pl-12 pr-4 text-[16px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-black/15"
+                className="h-12 w-full rounded-full bg-paper pl-12 pr-4 text-base text-gray-900 placeholder:text-gray-500"
               />
             </label>
 
@@ -209,7 +196,7 @@ export function PublicationsSection() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setActiveFilter(filter)}
-                    className={`min-h-12 rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2 ${
+                    className={`min-h-11 rounded-full px-4 py-2 text-[15px] font-semibold transition-colors ${
                       active
                         ? "bg-gray-900 text-white"
                         : "bg-paper text-gray-600 hover:bg-sand hover:text-gray-900"
@@ -222,13 +209,13 @@ export function PublicationsSection() {
             </div>
           </div>
 
-          <p className="mt-4 px-1 text-sm text-gray-500" aria-live="polite">
+          <p className="mt-4 px-1 text-sm text-gray-600" aria-live="polite">
             Showing {filteredPublications.length} of {publications.length} peer-reviewed publications
           </p>
         </div>
 
         {filteredPublications.length > 0 ? (
-          <motion.ul layout className="mt-6 grid gap-5">
+          <ul className="mt-6 grid gap-5">
             {filteredPublications.map((publication) => (
               <PublicationCard
                 key={publication.id}
@@ -237,7 +224,7 @@ export function PublicationsSection() {
                 onCopy={copyDoi}
               />
             ))}
-          </motion.ul>
+          </ul>
         ) : (
           <div className="mt-6 rounded-[28px] bg-white px-6 py-16 text-center">
             <p className="text-lg font-semibold text-gray-900">No publications match that search.</p>
@@ -247,55 +234,55 @@ export function PublicationsSection() {
                 setQuery("");
                 setActiveFilter("All publications");
               }}
-              className="mt-4 rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
+              className="btn btn-ink mt-5"
             >
               Clear search and filters
             </button>
           </div>
         )}
 
-        <div className="mt-20">
-          <div className="mb-8">
-            <h2 className="t-h2 font-bold tracking-[-0.03em] text-gray-900">
+        <div className="mt-14">
+          <div className="mb-6">
+            <h2 className="t-h2 font-bold text-gray-900">
               In progress, and talks
             </h2>
           </div>
 
           <div className="grid gap-4">
-            <details open className="group rounded-[28px] bg-white p-5 md:p-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-semibold text-gray-900">
+            <details open className="group rounded-[28px] bg-white px-5 py-3 md:px-8 md:py-4">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-xl font-semibold text-gray-900">
                 Manuscripts and studies
-                <ChevronDown className="h-5 w-5 text-gray-400 transition-transform group-open:rotate-180" />
+                <ChevronDown className="h-5 w-5 text-gray-500 transition-transform group-open:rotate-180" />
               </summary>
               <ul className="mt-3 divide-y divide-black/5">
                 {researchPipeline.map((item) => (
                   <li key={item.title} className="grid gap-2 py-4 md:grid-cols-[140px_1fr]">
-                    <span className="text-sm font-medium text-gray-500">
+                    <span className="text-sm font-medium text-gray-600">
                       {item.status}
                     </span>
                     <div>
                       <p className="font-semibold leading-snug text-gray-900">{item.title}</p>
-                      <p className="mt-1 text-sm text-gray-500">{item.venue}</p>
+                      <p className="mt-1 text-sm text-gray-600">{item.venue}</p>
                     </div>
                   </li>
                 ))}
               </ul>
             </details>
 
-            <details className="group rounded-[28px] bg-white p-5 md:p-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-semibold text-gray-900">
+            <details className="group rounded-[28px] bg-white px-5 py-3 md:px-8 md:py-4">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-xl font-semibold text-gray-900">
                 Conferences
-                <ChevronDown className="h-5 w-5 text-gray-400 transition-transform group-open:rotate-180" />
+                <ChevronDown className="h-5 w-5 text-gray-500 transition-transform group-open:rotate-180" />
               </summary>
               <ul className="mt-3 divide-y divide-black/5">
                 <TalkRows talks={conferenceTalks} />
               </ul>
             </details>
 
-            <details className="group rounded-[28px] bg-white p-5 md:p-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-semibold text-gray-900">
+            <details className="group rounded-[28px] bg-white px-5 py-3 md:px-8 md:py-4">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-xl font-semibold text-gray-900">
                 Invited talks and grand rounds
-                <ChevronDown className="h-5 w-5 text-gray-400 transition-transform group-open:rotate-180" />
+                <ChevronDown className="h-5 w-5 text-gray-500 transition-transform group-open:rotate-180" />
               </summary>
               <ul className="mt-3 divide-y divide-black/5">
                 <TalkRows talks={invitedTalks} />

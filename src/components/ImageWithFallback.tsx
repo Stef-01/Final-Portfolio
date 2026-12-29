@@ -1,12 +1,8 @@
 import React, { useState } from "react";
 
 interface ImageWithFallbackProps extends React.ImgHTMLAttributes<HTMLImageElement> {
-    /** Accepted for API compatibility; the fallback panel renders as a plain neutral block. */
-    fallbackInitial?: string;
     /** Tailwind classes for the wrapper element (controls width/height/border-radius). */
     wrapperClassName?: string;
-    /** Accepted for API compatibility; no longer used by the fallback rendering. */
-    accent?: string;
 }
 
 /**
@@ -47,9 +43,7 @@ function buildResponsiveUnsplash(src?: string): { src?: string; srcSet?: string 
 export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
     src,
     alt,
-    fallbackInitial,
     wrapperClassName = "",
-    accent,
     className = "",
     style,
     onError,
@@ -69,8 +63,7 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
             <div
                 className={`bg-paper ${wrapperClassName} ${className}`}
                 style={style}
-                role="img"
-                aria-label={typeof alt === "string" ? alt : undefined}
+                {...(alt ? { role: "img", "aria-label": alt } : { "aria-hidden": true })}
             />
         );
     }

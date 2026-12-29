@@ -1,174 +1,102 @@
-import React, { Suspense, lazy, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Suspense, lazy, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { DnaHelix } from "./DnaHelix";
 
-// The 3D model + renderer (~3.4 MB GLB) only loads once the section is reached.
+// The 3D model and its renderer only load once the section is on the page.
 const DnaModel = lazy(() => import("./DnaModel").then((m) => ({ default: m.DnaModel })));
 
-const categories = [
+const topics = [
   {
-    id: "precision-oncology",
-    label: "Precision oncology",
-    shortLabel: "Oncology",
-    targetId: "role-han-lab",
-    ctaLabel: "See this role",
-    blurb:
-      "I annotate tumor burden with the Han Lab at Stanford Medicine. The aim is to turn lung cancer scans into something a clinician can act on.",
+    title: "Precision oncology",
+    to: "/research#role-han-lab",
+    link: "See this role",
+    text: "I annotate tumor burden with the Han Lab at Stanford Medicine. The aim is to turn lung cancer scans into something a clinician can act on.",
   },
   {
-    id: "nourish-meal-explorer",
-    label: "Precision nutrition",
-    shortLabel: "Nutrition",
-    route: "/project/nourish-meal-explorer",
-    ctaLabel: "Read the case study",
-    blurb:
-      "NOURISH puts behavior-change design together with meal recommendations, so that eating well lasts.",
+    title: "Precision nutrition",
+    to: "/project/nourish-meal-explorer",
+    link: "Read the case study",
+    text: "NOURISH puts behavior-change design together with meal recommendations, so that eating well lasts.",
   },
   {
-    id: "pgx-llm-copilot",
-    label: "Pharmacogenomics",
-    shortLabel: "Pharmacogenomics",
-    route: "/project/pgx-llm-copilot",
-    ctaLabel: "Read the case study",
-    blurb:
-      "GenieRX takes pharmacogenomic evidence and CPIC guidelines and helps clinicians prescribe more safely while the patient is still in front of them.",
+    title: "Pharmacogenomics",
+    to: "/project/pgx-llm-copilot",
+    link: "Read the case study",
+    text: "GenieRX takes pharmacogenomic evidence and CPIC guidelines and helps clinicians prescribe more safely while the patient is still in front of them.",
   },
 ];
 
 export const PrecisionMedicineSection = () => {
   const [hovered, setHovered] = useState<number | null>(null);
-  const [selected, setSelected] = useState(0);
-  const navigate = useNavigate();
+  const [modelFailed, setModelFailed] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
 
-  const activeIndex = hovered ?? selected;
-  const active = categories[activeIndex];
-  const open = (index: number) => {
-    const category = categories[index];
-    setSelected(index);
-
-    if ("route" in category && category.route) {
-      navigate(category.route);
-      return;
-    }
-
-    if ("targetId" in category && category.targetId) {
-      document.getElementById(category.targetId)?.scrollIntoView({
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-        block: "start",
-      });
-    }
-  };
-
-  const fallbackHelix = (
+  const flatHelix = (
     <DnaHelix
       className="absolute inset-0 block h-full w-full"
       orientation="horizontal"
-      activeIndex={activeIndex}
-      segments={categories.length}
+      activeIndex={hovered ?? 0}
+      segments={topics.length}
       accent="#8e2c36"
     />
   );
 
   return (
-    <section className="w-full px-4 py-20 md:px-8">
+    <section className="px-4 pt-20 md:px-8 md:pt-28">
       <div className="mx-auto max-w-6xl">
-        <h2 className="max-w-3xl t-h2 font-bold tracking-[-0.03em] text-gray-900">
-          Precision medicine projects
-        </h2>
-      </div>
+        <h2 className="t-h1 font-bold text-gray-900">Precision medicine projects</h2>
 
-      {/* 3D helix stage */}
-      <div className="mx-auto mt-10 max-w-6xl">
-        <div className="relative">
-          <div className="relative aspect-[5/2] w-full">
-            {prefersReducedMotion ? (
-              fallbackHelix
-            ) : (
-              <Suspense fallback={fallbackHelix}>
-                <DnaModel
-                  className="absolute inset-0 h-full w-full"
-                  hovered={hovered}
-                  segments={categories.length}
-                  reducedMotion={false}
-                />
-              </Suspense>
-            )}
-
-            {/* Transparent hover zones drive category selection over the model */}
-            <div
-              className="absolute inset-0 z-10 grid grid-cols-3"
-              onMouseLeave={() => setHovered(null)}
-            >
-              {categories.map((category, index) => (
-                <button
-                  key={category.id}
-                  type="button"
-                  aria-label={`Open ${category.label}`}
-                  onMouseEnter={() => setHovered(index)}
-                  onFocus={() => {
-                    setHovered(index);
-                    setSelected(index);
-                  }}
-                  onBlur={() => setHovered(null)}
-                  onClick={() => open(index)}
-                  className="cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oxblood/40 focus-visible:ring-inset"
-                />
-              ))}
-            </div>
+        {/* The helix is split in three. Each third lights up with its project. */}
+        <div className="relative mt-6 aspect-[5/2] w-full" aria-hidden="true" onMouseLeave={() => setHovered(null)}>
+          {prefersReducedMotion || modelFailed ? (
+            flatHelix
+          ) : (
+            <Suspense fallback={flatHelix}>
+              <DnaModel
+                className="absolute inset-0 h-full w-full"
+                hovered={hovered}
+                segments={topics.length}
+                onError={() => setModelFailed(true)}
+              />
+            </Suspense>
+          )}
+          <div className="absolute inset-0 hidden grid-cols-3 md:grid">
+            {topics.map((topic, index) => (
+              <div key={topic.title} onMouseEnter={() => setHovered(index)} />
+            ))}
           </div>
         </div>
 
-        {/* Minimal segment ticks — keyboard-accessible, align under each band */}
-        <div className="mt-5 grid grid-cols-3">
-          {categories.map((category, index) => (
-            <button
-              key={category.id}
-              type="button"
+        <ul className="mt-8 grid gap-9 md:grid-cols-3 md:gap-10">
+          {topics.map((topic, index) => (
+            <li
+              key={topic.title}
               onMouseEnter={() => setHovered(index)}
               onMouseLeave={() => setHovered(null)}
-              onFocus={() => {
-                setHovered(index);
-                setSelected(index);
-              }}
+              onFocus={() => setHovered(index)}
               onBlur={() => setHovered(null)}
-              onClick={() => open(index)}
-              className={`px-1 text-center text-[11px] md:text-sm font-semibold tracking-tight transition-colors focus-visible:outline-none focus-visible:text-oxblood ${
-                activeIndex === index ? "text-oxblood" : "text-gray-400 hover:text-oxblood"
-              }`}
             >
-              {category.shortLabel}
-            </button>
+              <h3
+                className={`text-2xl font-bold leading-tight tracking-[-0.03em] transition-colors duration-300 ${
+                  hovered === index ? "text-oxblood" : "text-gray-900"
+                }`}
+              >
+                {topic.title}
+              </h3>
+              <p className="mt-2.5 max-w-[48ch] leading-relaxed text-gray-700">{topic.text}</p>
+              <Link
+                to={topic.to}
+                className="text-link mt-2 inline-flex min-h-11 items-center gap-1.5 font-semibold text-gray-900"
+              >
+                {topic.link}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only">: {topic.title}</span>
+              </Link>
+            </li>
           ))}
-        </div>
-      </div>
-
-      {/* Minimal active readout — text only, no card */}
-      <div className="mx-auto mt-12 max-w-2xl text-center">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active.id}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28 }}
-          >
-            <p className="text-base md:text-lg leading-relaxed text-gray-600">
-              {active.blurb}
-            </p>
-            <button
-              type="button"
-              onClick={() => open(activeIndex)}
-              className="group mt-5 inline-flex items-center gap-1.5 rounded text-sm font-semibold text-gray-900 underline decoration-gray-900/20 underline-offset-4 transition-colors hover:decoration-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:ring-offset-2"
-            >
-              {active.ctaLabel}
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
-          </motion.div>
-        </AnimatePresence>
+        </ul>
       </div>
     </section>
   );

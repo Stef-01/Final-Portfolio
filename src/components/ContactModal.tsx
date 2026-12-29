@@ -1,168 +1,115 @@
 import React, { useEffect, useRef, useState } from "react";
-import { X, Mail, Linkedin, Check } from "lucide-react";
-import { usePhoneLayout } from "../hooks/usePhoneLayout";
+import { createPortal } from "react-dom";
+import { ArrowUpRight, Check, Copy, Linkedin, Mail, X } from "lucide-react";
+import { EMAIL, LINKEDIN_URL } from "../lib/contact";
 
 interface ContactModalProps {
     isOpen: boolean;
     onClose: () => void;
 }
 
+/**
+ * Contact dialog. It uses the browser's own <dialog>, which sits above
+ * everything on the page, keeps focus inside, and closes on Escape. Focus goes
+ * back to the button that opened it.
+ */
 export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
-    const [emailCopied, setEmailCopied] = useState(false);
-    const isPhoneLayout = usePhoneLayout();
-    const closeButtonRef = useRef<HTMLButtonElement>(null);
-    const onCloseRef = useRef(onClose);
-    const copyTimerRef = useRef<ReturnType<typeof setTimeout>>();
-
-    // Keep the ref in sync without triggering effects
-    useEffect(() => {
-        onCloseRef.current = onClose;
-    });
-
-    // Clean up timers on unmount
-    useEffect(() => {
-        return () => {
-            if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-        };
-    }, []);
-
-    const email = "stefan01@stanford.edu";
-    const linkedinUrl = "https://www.linkedin.com/in/stefan-thottunkal-a391a2199?utm_source=share_via&utm_content=profile&utm_medium=member_ios";
+    const dialogRef = useRef<HTMLDialogElement>(null);
+    const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
     useEffect(() => {
-        if (!isOpen) {
-            return;
-        }
+        const dialog = dialogRef.current;
+        if (!isOpen || !dialog) return;
 
-        const previousOverflow = document.body.style.overflow;
-        const previouslyFocused = document.activeElement as HTMLElement | null;
-        const handleEscape = (event: KeyboardEvent) => {
-            if (event.key === "Escape") {
-                onCloseRef.current();
-            }
-        };
-
-        document.body.style.overflow = "hidden";
-        window.addEventListener("keydown", handleEscape);
-        closeButtonRef.current?.focus();
+        // Hiding the scrollbar would shift the page sideways, so its width is
+        // held open while the dialog is up.
+        const root = document.documentElement;
+        const opener = document.activeElement;
+        const gap = window.innerWidth - root.clientWidth;
+        root.style.overflow = "hidden";
+        root.style.paddingRight = gap ? `${gap}px` : "";
+        dialog.showModal();
 
         return () => {
-            document.body.style.overflow = previousOverflow;
-            window.removeEventListener("keydown", handleEscape);
-            previouslyFocused?.focus?.();
+            dialog.close();
+            root.style.overflow = "";
+            root.style.paddingRight = "";
+            if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
         };
     }, [isOpen]);
 
-    const fallbackCopy = () => {
-        const textArea = document.createElement("textarea");
-        textArea.value = email;
-        textArea.setAttribute("readonly", "");
-        textArea.style.position = "absolute";
-        textArea.style.left = "-9999px";
-        document.body.appendChild(textArea);
-        textArea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textArea);
-    };
+    useEffect(() => {
+        if (copyState === "idle") return;
+        const timer = window.setTimeout(() => setCopyState("idle"), 2500);
+        return () => window.clearTimeout(timer);
+    }, [copyState]);
 
-    const handleEmailClick = async () => {
+    const copyEmail = async () => {
         try {
-            if (navigator.clipboard?.writeText) {
-                await navigator.clipboard.writeText(email);
-            } else {
-                fallbackCopy();
-            }
-            setEmailCopied(true);
-            if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-            copyTimerRef.current = setTimeout(() => {
-                setEmailCopied(false);
-            }, 2000);
-        } catch (err) {
-            try {
-                fallbackCopy();
-                setEmailCopied(true);
-                if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-                copyTimerRef.current = setTimeout(() => {
-                    setEmailCopied(false);
-                }, 2000);
-            } catch (fallbackError) {
-                if (import.meta.env.DEV) {
-                    console.error("Failed to copy email:", err, fallbackError);
-                }
-            }
+            await navigator.clipboard.writeText(EMAIL);
+            setCopyState("copied");
+        } catch {
+            setCopyState("failed");
         }
     };
 
     if (!isOpen) return null;
 
-    return (
-        <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] bg-black/20"
-            onClick={onClose}
+    return createPortal(
+        <dialog
+            ref={dialogRef}
+            aria-labelledby="contact-title"
+            onCancel={(event) => {
+                event.preventDefault();
+                onClose();
+            }}
+            onClick={(event) => {
+                if (event.target === dialogRef.current) onClose();
+            }}
+            className="contact-dialog m-auto max-h-[calc(100dvh-1.5rem)] w-[min(30rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-[28px] bg-white p-0 text-gray-900"
         >
-            <div
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="contact-modal-title"
-                className={`relative w-full bg-white rounded-[28px] shadow-xl animate-in fade-in zoom-in-95 duration-200 ${isPhoneLayout ? "max-w-sm p-5" : "max-w-3xl p-8"}`}
-                onClick={(e) => e.stopPropagation()}
-            >
-                {/* Close button */}
-                <button
-                    ref={closeButtonRef}
-                    onClick={onClose}
-                    className={`absolute w-12 h-12 bg-paper rounded-full hover:bg-sand transition-colors flex items-center justify-center z-10 ${isPhoneLayout ? "top-3 right-3" : "-top-4 -right-4"}`}
-                    aria-label="Close"
-                >
-                    <X className="w-5 h-5" />
-                </button>
-
-                {/* Contact options */}
-                <div className={`mb-6 ${isPhoneLayout ? "flex flex-col items-center gap-4" : "flex items-center gap-8"}`}>
-                    {/* Email button */}
+            <div className="p-6 sm:p-8">
+                <div className="flex items-start justify-between gap-4">
+                    <h2 id="contact-title" className="t-h2 font-bold">
+                        Get in <span className="text-oxblood">touch.</span>
+                    </h2>
                     <button
-                        onClick={handleEmailClick}
-                        className="flex flex-col items-center gap-3 group"
+                        type="button"
+                        onClick={onClose}
+                        className="-mr-2 -mt-2 grid h-11 w-11 shrink-0 place-items-center rounded-full bg-paper transition-colors hover:bg-sand"
+                        aria-label="Close"
                     >
-                        <div className={`${isPhoneLayout ? "w-28 h-28" : "w-32 h-32"} bg-gray-900 text-white rounded-full hover:scale-105 transition-transform duration-300 flex flex-col items-center justify-center`}>
-                            {emailCopied ? (
-                                <>
-                                    <Check className="w-12 h-12 text-white mb-1" />
-                                    <span className="text-white font-semibold text-sm">Copied!</span>
-                                </>
-                            ) : (
-                                <>
-                                    <Mail className="w-12 h-12 text-white mb-1" />
-                                    <span className="text-white font-semibold text-sm">Email</span>
-                                </>
-                            )}
-                        </div>
+                        <X className="h-5 w-5" aria-hidden="true" />
                     </button>
+                </div>
 
-                    {/* Center text */}
-                    <div className="text-center px-4">
-                        <p id="contact-modal-title" className="text-2xl font-bold tracking-[-0.03em] text-gray-900 whitespace-nowrap">Get in<br /><span className="font-['Playfair_Display',_serif] font-semibold italic text-oxblood">touch.</span></p>
-                    </div>
+                <p className="mt-4 text-gray-600">Email is the best way to reach me.</p>
+                <p className="mt-1 break-all text-lg font-semibold">{EMAIL}</p>
 
-                    {/* LinkedIn link */}
-                    <a
-                        href={linkedinUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex flex-col items-center gap-3 group"
-                    >
-                        <div className={`${isPhoneLayout ? "w-28 h-28" : "w-32 h-32"} bg-gray-900 text-white rounded-full hover:scale-105 transition-transform duration-300 flex flex-col items-center justify-center`}>
-                            <Linkedin className="w-12 h-12 text-white mb-1" />
-                            <span className="text-white font-semibold text-sm">LinkedIn</span>
-                        </div>
+                <div className="mt-6 flex flex-wrap gap-2.5">
+                    <a href={`mailto:${EMAIL}`} className="btn btn-ink">
+                        <Mail className="h-4 w-4" aria-hidden="true" />
+                        Write an email
+                    </a>
+                    <button type="button" onClick={copyEmail} className="btn btn-paper">
+                        {copyState === "copied" ? (
+                            <Check className="h-4 w-4 text-oxblood" aria-hidden="true" />
+                        ) : (
+                            <Copy className="h-4 w-4" aria-hidden="true" />
+                        )}
+                        {copyState === "copied" ? "Copied" : "Copy the address"}
+                    </button>
+                    <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="btn btn-paper">
+                        <Linkedin className="h-4 w-4" aria-hidden="true" />
+                        LinkedIn
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
                 </div>
-
-                {/* Email display */}
-                <div className="bg-paper rounded-full px-6 py-4 text-center">
-                    <p className="text-base font-medium text-gray-900">{email}</p>
-                </div>
+                <p role="status" className="mt-3 text-sm text-gray-600 empty:hidden">
+                    {copyState === "failed" && "Your browser blocked copying. Select the address above and copy it from there."}
+                </p>
             </div>
-        </div>
+        </dialog>,
+        document.body,
     );
 };

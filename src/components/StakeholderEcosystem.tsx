@@ -1,5 +1,25 @@
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
+import type { LucideIcon } from "lucide-react";
+import {
+  Building2,
+  FlaskConical,
+  Globe,
+  GraduationCap,
+  HeartPulse,
+  Hospital,
+  Landmark,
+  Laptop,
+  Megaphone,
+  Network,
+  Pill,
+  Rocket,
+  Stethoscope,
+  TrendingUp,
+  Truck,
+  UserRound,
+  Wallet,
+} from "lucide-react";
 import { usePhoneLayout } from "../hooks/usePhoneLayout";
 
 /**
@@ -13,7 +33,7 @@ import { usePhoneLayout } from "../hooks/usePhoneLayout";
  * Desktop: an inline SVG node-graph (responsive via viewBox, keyboard
  * accessible, Esc clears the pinned selection).
  * Mobile (portrait phones): a stacked, zone-grouped list where the
- * role-bearing stakeholders show their role inline — no hover required.
+ * role-bearing stakeholders show their role inline, so nothing needs a hover.
  *
  * Zero external dependencies beyond the repo's usePhoneLayout hook.
  */
@@ -24,7 +44,7 @@ interface NodeDef {
   id: string;
   x: number;
   y: number;
-  emoji: string;
+  Icon: LucideIcon;
   label: string[];
   zone: Zone;
 }
@@ -36,23 +56,23 @@ interface RoleRef {
 }
 
 const NODES: NodeDef[] = [
-  { id: "investors", x: 168, y: 170, emoji: "📈", label: ["Investors", "and capital"], zone: "fin" },
-  { id: "regulators", x: 429, y: 170, emoji: "🏛️", label: ["Regulatory", "agencies"], zone: "fin" },
-  { id: "pubhealth", x: 690, y: 170, emoji: "🌍", label: ["Public health", "and NGOs"], zone: "fin" },
-  { id: "payers", x: 951, y: 170, emoji: "💰", label: ["Payers"], zone: "fin" },
-  { id: "distributor", x: 225, y: 400, emoji: "🚚", label: ["Distributors and", "wholesalers"], zone: "inn" },
-  { id: "pharma", x: 100, y: 510, emoji: "💊", label: ["Pharmaceuticals"], zone: "inn" },
-  { id: "biotech", x: 225, y: 510, emoji: "🧪", label: ["Biotech"], zone: "inn" },
-  { id: "meddev", x: 350, y: 510, emoji: "🩺", label: ["Medical", "devices"], zone: "inn" },
-  { id: "research", x: 100, y: 620, emoji: "🎓", label: ["Research and", "academia"], zone: "inn" },
-  { id: "tech", x: 225, y: 620, emoji: "🚀", label: ["Accelerators and", "incubators"], zone: "inn" },
-  { id: "healthit", x: 350, y: 620, emoji: "💻", label: ["Health IT and", "digital health"], zone: "inn" },
-  { id: "hospitals", x: 522, y: 400, emoji: "🏥", label: ["Hospitals"], zone: "care" },
-  { id: "physicians", x: 709, y: 400, emoji: "👨‍⚕️", label: ["Physicians"], zone: "care" },
-  { id: "primarycare", x: 522, y: 620, emoji: "🌐", label: ["Primary care", "networks"], zone: "care" },
-  { id: "employers", x: 950, y: 400, emoji: "🏢", label: ["Employers"], zone: "pat" },
-  { id: "patients", x: 950, y: 510, emoji: "🧓", label: ["Patients"], zone: "pat" },
-  { id: "advocacy", x: 950, y: 620, emoji: "📣", label: ["Patient", "advocacy"], zone: "pat" },
+  { id: "investors", x: 168, y: 170, Icon: TrendingUp, label: ["Investors", "and capital"], zone: "fin" },
+  { id: "regulators", x: 429, y: 170, Icon: Landmark, label: ["Regulatory", "agencies"], zone: "fin" },
+  { id: "pubhealth", x: 690, y: 170, Icon: Globe, label: ["Public health", "and NGOs"], zone: "fin" },
+  { id: "payers", x: 951, y: 170, Icon: Wallet, label: ["Payers"], zone: "fin" },
+  { id: "distributor", x: 225, y: 400, Icon: Truck, label: ["Distributors and", "wholesalers"], zone: "inn" },
+  { id: "pharma", x: 100, y: 510, Icon: Pill, label: ["Pharmaceuticals"], zone: "inn" },
+  { id: "biotech", x: 225, y: 510, Icon: FlaskConical, label: ["Biotech"], zone: "inn" },
+  { id: "meddev", x: 350, y: 510, Icon: Stethoscope, label: ["Medical", "devices"], zone: "inn" },
+  { id: "research", x: 100, y: 620, Icon: GraduationCap, label: ["Research and", "academia"], zone: "inn" },
+  { id: "tech", x: 225, y: 620, Icon: Rocket, label: ["Accelerators and", "incubators"], zone: "inn" },
+  { id: "healthit", x: 350, y: 620, Icon: Laptop, label: ["Health IT and", "digital health"], zone: "inn" },
+  { id: "hospitals", x: 522, y: 400, Icon: Hospital, label: ["Hospitals"], zone: "care" },
+  { id: "physicians", x: 709, y: 400, Icon: UserRound, label: ["Physicians"], zone: "care" },
+  { id: "primarycare", x: 522, y: 620, Icon: Network, label: ["Primary care", "networks"], zone: "care" },
+  { id: "employers", x: 950, y: 400, Icon: Building2, label: ["Employers"], zone: "pat" },
+  { id: "patients", x: 950, y: 510, Icon: HeartPulse, label: ["Patients"], zone: "pat" },
+  { id: "advocacy", x: 950, y: 620, Icon: Megaphone, label: ["Patient", "advocacy"], zone: "pat" },
 ];
 
 const EDGES: Array<[string, string]> = [
@@ -173,9 +193,7 @@ export function StakeholderEcosystem() {
                   const roles = ROLES[n.id];
                   return (
                     <li key={n.id} className="se-m-row">
-                      <span className="se-m-emoji" aria-hidden="true">
-                        {n.emoji}
-                      </span>
+                      <n.Icon className="se-m-icon" strokeWidth={1.6} aria-hidden="true" />
                       <div className="se-m-text">
                         <span className="se-m-name">{n.label.join(" ")}</span>
                         {roles && (
@@ -241,7 +259,7 @@ export function StakeholderEcosystem() {
           className={`se-map${current ? " se-dim" : ""}`}
           viewBox={`0 0 ${VB_W} ${VB_H}`}
           width="100%"
-          role="img"
+          role="group"
           aria-label="Map of the groups in a health system. Select a group to see what it connects to and any role I had there."
         >
           <title>Who is who in a health system</title>
@@ -249,12 +267,7 @@ export function StakeholderEcosystem() {
           <rect x={37} y={82} width={1045} height={160} rx={28} fill="#ffffff" />
           <rect x={37} y={254} width={375} height={456} rx={28} fill="#ffffff" />
           <rect x={428} y={254} width={375} height={456} rx={28} fill="#ffffff" />
-          <rect x={819} y={256} width={263} height={456} rx={28} fill="#ffffff" />
-
-          <text className="se-h" x={560} y={112} textAnchor="middle">Funding, oversight, and public health</text>
-          <text className="se-h" x={224} y={284} textAnchor="middle">Innovation and supply</text>
-          <text className="se-h" x={616} y={284} textAnchor="middle">Care delivery</text>
-          <text className="se-h" x={950} y={286} textAnchor="middle">Patients and community</text>
+          <rect x={819} y={254} width={263} height={456} rx={28} fill="#ffffff" />
 
           <g>
             {EDGES.map(([a, b], i) => {
@@ -273,6 +286,12 @@ export function StakeholderEcosystem() {
               );
             })}
           </g>
+
+          {/* After the lines, so their white outline breaks any line behind them. */}
+          <text className="se-h" x={560} y={112} textAnchor="middle">Funding, oversight, and public health</text>
+          <text className="se-h" x={224} y={284} textAnchor="middle">Innovation and supply</text>
+          <text className="se-h" x={616} y={284} textAnchor="middle">Care delivery</text>
+          <text className="se-h" x={950} y={284} textAnchor="middle">Patients and community</text>
 
           <g>
             {NODES.map((n) => {
@@ -304,12 +323,10 @@ export function StakeholderEcosystem() {
                 >
                   <circle className="se-ring" cx={n.x} cy={n.y} r={33} />
                   <circle className="se-disc" cx={n.x} cy={n.y} r={28} />
-                  <text className="se-emoji" x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central">
-                    {n.emoji}
-                  </text>
-                  <text className="se-lab" x={n.x} y={n.y + 46} textAnchor="middle">
+                  <n.Icon className="se-icon" x={n.x - 13} y={n.y - 13} width={26} height={26} strokeWidth={1.6} aria-hidden="true" />
+                  <text className="se-lab" x={n.x} y={n.y + 48} textAnchor="middle">
                     {n.label.map((ln, i) => (
-                      <tspan key={i} x={n.x} dy={i === 0 ? 0 : 14}>
+                      <tspan key={i} x={n.x} dy={i === 0 ? 0 : 16}>
                         {ln}
                       </tspan>
                     ))}
@@ -340,55 +357,53 @@ export function StakeholderEcosystem() {
 
 const CSS = `
 .se-wrap { width: 100%; }
-.se-stage { position: relative; width: 100%; max-width: 960px; margin: 0 auto; }
+.se-stage { position: relative; width: 100%; max-width: 1100px; margin: 0 auto; }
 .se-map { display: block; width: 100%; height: auto; }
-.se-node { cursor: pointer; outline: none; filter: grayscale(0.85); transition: filter .18s, opacity .18s; }
+.se-node { cursor: pointer; outline: none; transition: opacity .18s; }
 .se-node .se-disc { fill: #f6f6f1; transition: transform .18s; transform-box: fill-box; transform-origin: center; }
 .se-node .se-ring { fill: none; stroke: transparent; stroke-width: 2.5; transition: stroke .18s; transform-box: fill-box; transform-origin: center; }
-.se-node .se-emoji { font-size: 30px; transition: transform .18s; transform-box: fill-box; transform-origin: center; }
-.se-node .se-lab { font: 600 12px ui-sans-serif, system-ui, sans-serif; fill: #374151; }
-.se-node.se-active { filter: grayscale(0); }
-@media (hover: hover) and (pointer: fine) { .se-node:hover { filter: grayscale(0); } }
-.se-node:focus-visible .se-disc { stroke: #8e2c36; stroke-width: 1.5; }
-.se-node.se-active .se-disc, .se-node.se-active .se-emoji { transform: scale(1.1); }
-.se-node.se-active .se-ring { stroke: #8e2c36; }
-.se-node.se-near { filter: grayscale(0.3); }
+.se-node .se-icon { color: var(--color-gray-700); transition: color .18s; }
+.se-node .se-lab { font: 600 14px var(--font-sans); fill: var(--color-gray-800); stroke: #fff; stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
+.se-node.se-active .se-icon, .se-node.se-near .se-icon { color: var(--color-oxblood); }
+.se-node:focus-visible .se-ring { stroke: var(--color-oxblood); }
+.se-node.se-active .se-disc { fill: var(--color-sand); transform: scale(1.1); }
+.se-node.se-active .se-ring { stroke: var(--color-oxblood); }
 .se-map.se-dim .se-node:not(.se-active):not(.se-near) { opacity: .4; }
 .se-edge { stroke: #c9c1b1; stroke-width: 1.5; opacity: .8; transition: stroke .18s, opacity .18s; }
-.se-edge.se-on { stroke: #8e2c36; stroke-width: 2; opacity: .9; }
+.se-edge.se-on { stroke: var(--color-oxblood); stroke-width: 2; opacity: .9; }
 .se-map.se-dim .se-edge:not(.se-on) { opacity: .12; }
-.se-h { font: 600 11px ui-sans-serif, system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; fill: #6b7280; }
+.se-h { font: 700 16px var(--font-sans); letter-spacing: -.01em; fill: var(--color-gray-900); stroke: #fff; stroke-width: 8px; stroke-linejoin: round; paint-order: stroke; }
 /* Hover card stack — up to 3 solid boxes near the node */
 .se-cardstack {
   position: absolute; z-index: 5; pointer-events: none;
   display: flex; flex-direction: column; gap: 7px;
-  width: max-content; max-width: 248px;
+  width: max-content; max-width: 280px;
   opacity: 0; transition: opacity .14s ease;
 }
 .se-cardstack.se-show { opacity: 1; }
 .se-card {
   padding: 9px 13px; border-radius: 14px;
-  background: #111827;
-  box-shadow: 0 12px 30px rgba(17,24,39,0.18);
+  background: var(--color-gray-900);
+  box-shadow: 0 12px 30px rgb(29 25 23 / .22);
 }
-.se-card .se-title { font: 700 12.5px/1.25 ui-sans-serif, system-ui, sans-serif; color: #ffffff; }
-.se-card .se-org { margin-top: 2px; font: 500 10.5px/1.3 ui-sans-serif, system-ui, sans-serif; color: rgba(255,255,255,0.6); }
+.se-card .se-title { font: 700 14px/1.3 var(--font-sans); color: #fff; }
+.se-card .se-org { margin-top: 2px; font: 500 13px/1.35 var(--font-sans); color: rgb(255 255 255 / .8); }
 
 /* ----- Mobile layout ----- */
 .se-m { display: flex; flex-direction: column; gap: 14px; }
 .se-m-zone { border-radius: 28px; background: #ffffff; padding: 18px 18px 8px; }
-.se-m-ztitle { font: 600 11px ui-sans-serif, system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #6b7280; margin-bottom: 10px; }
+.se-m-ztitle { font: 700 20px/1.2 var(--font-sans); letter-spacing: -.02em; color: var(--color-gray-900); margin-bottom: 12px; }
 .se-m-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .se-m-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 2px; margin-bottom: 8px; }
-.se-m-emoji { font-size: 22px; line-height: 1.2; flex: 0 0 auto; filter: grayscale(0.85); }
+.se-m-icon { width: 22px; height: 22px; flex: 0 0 auto; margin-top: 1px; color: var(--color-oxblood); }
 .se-m-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-.se-m-name { font: 600 14px ui-sans-serif, system-ui, sans-serif; color: #111827; }
+.se-m-name { font: 600 16px/1.4 var(--font-sans); color: var(--color-gray-900); }
 .se-m-roles { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
 .se-m-rolebox { display: flex; flex-direction: column; }
-.se-m-rt { font: 700 12.5px ui-sans-serif, system-ui, sans-serif; color: #111827; }
-.se-m-ro { margin-top: 1px; font: 500 11px ui-sans-serif, system-ui, sans-serif; color: #6b7280; }
+.se-m-rt { font: 600 15px/1.4 var(--font-sans); color: var(--color-gray-800); }
+.se-m-ro { font: 400 15px/1.4 var(--font-sans); color: var(--color-gray-600); }
 
 @media (prefers-reduced-motion: reduce) {
-  .se-node, .se-node .se-disc, .se-node .se-emoji, .se-edge, .se-cardstack { transition: none; }
+  .se-node, .se-node .se-disc, .se-node .se-icon, .se-edge, .se-cardstack { transition: none; }
 }
 `;

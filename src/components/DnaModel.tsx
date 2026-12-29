@@ -6,8 +6,9 @@ interface DnaModelProps {
     hovered: number | null;
     /** Number of segments the helix is split into along its long axis. */
     segments: number;
-    reducedMotion?: boolean;
     className?: string;
+    /** Called when the 3D view can't run here, so the parent can show its flat version. */
+    onError: () => void;
 }
 
 // Default colour + per-segment "filter" colours (site palette) + dim paper.
@@ -30,14 +31,19 @@ const DANCE_END = 1400; // then fade gradually to idle across the next 0.8s
  * On load it spins at 15x for 0.6s, then fades to idle across 0.8s.
  * Lazy-loaded by the parent; three.js + GLB only download on reach.
  */
-export function DnaModel({ hovered, segments, reducedMotion, className }: DnaModelProps) {
+export function DnaModel({ hovered, segments, className, onError }: DnaModelProps) {
     const mountRef = useRef<HTMLDivElement>(null);
-    const reduced = usePrefersReducedMotion() || !!reducedMotion;
+    const reduced = usePrefersReducedMotion();
 
     // Bridges React state into the imperative three.js loop without re-creating it.
     const hoveredRef = useRef<number | null>(hovered);
     const applyRef = useRef<(seg: number | null) => void>(() => {});
     const targetSpeedRef = useRef(IDLE);
+    const onErrorRef = useRef(onError);
+
+    useEffect(() => {
+        onErrorRef.current = onError;
+    }, [onError]);
 
     useEffect(() => {
         const mount = mountRef.current;
@@ -85,7 +91,8 @@ export function DnaModel({ hovered, segments, reducedMotion, className }: DnaMod
 
             const loader = new GLTFLoader();
             const draco = new DRACOLoader();
-            draco.setDecoderPath("https://www.gstatic.com/draco/v1/decoders/");
+            // Served from this site, so the model never waits on another host.
+            draco.setDecoderPath("/draco/");
             loader.setDRACOLoader(draco);
             loader.load("/models/dna-v2.glb", (gltf) => {
                 if (cancelled) return;
@@ -164,8 +171,8 @@ export function DnaModel({ hovered, segments, reducedMotion, className }: DnaMod
                 // intro dance plays in full regardless of GLB download time.
                 introStart = performance.now();
                 if (!reduced) raf = requestAnimationFrame(animate);
-            }, undefined, (err) => {
-                console.error("[DnaModel] GLB load failed", err);
+            }, undefined, () => {
+                if (!cancelled) onErrorRef.current();
             });
 
             const onResize = () => {
@@ -208,7 +215,10 @@ export function DnaModel({ hovered, segments, reducedMotion, className }: DnaMod
                 renderer.dispose();
                 renderer.domElement.remove();
             };
-        })();
+        })().catch(() => {
+            // No WebGL, or a script that didn't arrive.
+            if (!cancelled) onErrorRef.current();
+        });
 
         return () => {
             cancelled = true;

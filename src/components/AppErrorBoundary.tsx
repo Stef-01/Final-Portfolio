@@ -1,5 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
 
 interface AppErrorBoundaryProps {
     children: React.ReactNode;
@@ -28,22 +27,23 @@ export class AppErrorBoundary extends React.Component<AppErrorBoundaryProps, App
     render() {
         if (this.state.hasError) {
             return (
-                <div className="min-h-[100svh] bg-paper px-3 py-3 md:px-5 md:py-5">
-                    <div className="mx-auto flex min-h-[calc(100svh-1.5rem)] max-w-3xl flex-col items-center justify-center rounded-[28px] bg-white p-8 text-center md:min-h-[calc(100svh-2.5rem)]">
-                        <h1 className="mt-4 text-balance text-3xl font-bold tracking-[-0.035em] text-gray-900 md:text-5xl">
-                            This page didn't load.
-                        </h1>
-                        <p className="mt-4 text-base leading-relaxed text-gray-600">
-                            Something went wrong on our side. Try reloading, or go back to the homepage.
+                <main className="grid min-h-[100svh] content-center bg-paper px-6 py-16 md:px-10">
+                    <div className="mx-auto w-full max-w-3xl">
+                        <h1 className="t-display font-bold text-gray-900">This page didn't load.</h1>
+                        <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-gray-700">
+                            Something went wrong. Reloading usually fixes it. If it doesn't, the rest of the site should still work.
                         </p>
-                        <Link
-                            to="/"
-                            className="mt-8 inline-flex h-11 items-center justify-center rounded-full bg-gray-900 px-6 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] hover:bg-gray-800"
-                        >
-                            Go to the homepage
-                        </Link>
+                        <div className="mt-8 flex flex-wrap gap-2.5">
+                            <button type="button" onClick={() => window.location.reload()} className="btn btn-ink">
+                                Reload the page
+                            </button>
+                            {/* A full page load, so a broken script or missing file gets fetched again. */}
+                            <a href="/" className="btn btn-white">
+                                Go to the homepage
+                            </a>
+                        </div>
                     </div>
-                </div>
+                </main>
             );
         }
 

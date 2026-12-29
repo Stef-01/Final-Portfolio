@@ -1,11 +1,8 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { ContactModal } from "./ContactModal";
-import { RevealText } from "./RevealText";
-import { EASE_OUT } from "../lib/motion";
-import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+import { EMAIL, LINKEDIN_URL, SCHOLAR_URL } from "../lib/contact";
 
 const links = [
     { to: "/", label: "Home" },
@@ -13,71 +10,77 @@ const links = [
     { to: "/policy", label: "Policy" },
     { to: "/industry", label: "Industry" },
     { to: "/education", label: "Education" },
-    { to: "/presentations", label: "Presentations" },
+    { to: "/presentations", label: "Talks" },
     { to: "/bio", label: "Bio" },
 ];
+
+const elsewhere = [
+    { href: `mailto:${EMAIL}`, label: "Email" },
+    { href: LINKEDIN_URL, label: "LinkedIn" },
+    { href: SCHOLAR_URL, label: "Google Scholar" },
+];
+
+const linkClass =
+    "inline-flex min-h-11 min-w-11 items-center gap-1 text-base text-white/80 transition-colors hover:text-sand";
 
 /** Site footer: an inset ink card with the contact call and section links. */
 export const ContactSection: React.FC = () => {
     const [isContactModalOpen, setIsContactModalOpen] = useState(false);
-    const prefersReducedMotion = usePrefersReducedMotion();
 
     return (
         <>
-            <footer className="px-3 pb-3 pt-16 md:px-5 md:pb-5 md:pt-24">
-                <motion.div
-                    initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-60px" }}
-                    transition={{ duration: 0.8, ease: EASE_OUT }}
-                    className="flex flex-col gap-12 rounded-[28px] bg-gray-900 px-6 py-10 text-white md:flex-row md:items-end md:justify-between md:px-10 md:py-12"
-                >
+            <footer className="px-3 pb-3 pt-20 md:px-5 md:pb-5 md:pt-32">
+                <div className="on-ink grid gap-12 rounded-[28px] bg-gray-900 px-6 py-10 text-white md:grid-cols-[1fr_auto] md:items-end md:px-10 md:py-12">
                     <div>
-                        <h2 className="text-[clamp(2.25rem,1.6rem+2.6vw,3.75rem)] font-bold leading-[0.95] tracking-[-0.04em]">
-                            <RevealText
-                                text={[
-                                    { text: "Get in" },
-                                    {
-                                        text: "touch.",
-                                        className: "font-['Playfair_Display',_serif] font-semibold italic text-sand",
-                                    },
-                                ]}
-                            />
+                        <h2 className="text-[clamp(2.75rem,1.6rem+4.6vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.04em]">
+                            Get in <span className="text-sand">touch.</span>
                         </h2>
                         <button
                             type="button"
                             onClick={() => setIsContactModalOpen(true)}
-                            className="group mt-7 inline-flex h-11 items-center gap-1.5 rounded-full bg-sand pl-5 pr-4 text-sm font-semibold text-gray-900 transition-[color,background-color,transform] active:scale-[0.97] duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
+                            className="btn btn-sand mt-7"
                         >
-                            Contact
-                            <ArrowUpRight
-                                className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                                aria-hidden="true"
-                            />
+                            Contact me
                         </button>
                     </div>
 
-                    <nav
-                        aria-label="Site sections"
-                        className="flex flex-wrap gap-x-6 gap-y-3 text-sm md:justify-end"
-                    >
-                        {links.map((link) => (
-                            <Link
-                                key={link.to}
-                                to={link.to}
-                                className="text-white/55 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-none"
-                            >
-                                {link.label}
-                            </Link>
-                        ))}
-                    </nav>
-                </motion.div>
+                    <div className="flex gap-14 md:gap-16">
+                        <nav aria-label="Site sections">
+                            <ul>
+                                {links.map((link) => (
+                                    <li key={link.to}>
+                                        <Link to={link.to} className={linkClass}>
+                                            {link.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                        <nav aria-label="Elsewhere">
+                            <ul>
+                                {elsewhere.map((link) => (
+                                    <li key={link.label}>
+                                        <a
+                                            href={link.href}
+                                            {...(link.href.startsWith("http")
+                                                ? { target: "_blank", rel: "noopener noreferrer" }
+                                                : {})}
+                                            className={linkClass}
+                                        >
+                                            {link.label}
+                                            {link.href.startsWith("http") && (
+                                                <ArrowUpRight className="h-4 w-4 opacity-60" aria-hidden="true" />
+                                            )}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
             </footer>
 
-            <ContactModal
-                isOpen={isContactModalOpen}
-                onClose={() => setIsContactModalOpen(false)}
-            />
+            <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
         </>
     );
 };

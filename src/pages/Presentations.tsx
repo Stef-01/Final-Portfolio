@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { PageIntro, PageShell } from "../components/PageShell";
 import { conferenceTalks, invitedTalks } from "../types/talks";
@@ -16,62 +15,46 @@ const talkFiles = import.meta.glob<string>("../assets/talks/*.{pdf,mp4}", {
 const fileUrl = (talk: Talk) => (talk.file ? talkFiles[`../assets/talks/${talk.file}`] : undefined);
 
 const TalkSection = ({ title, talks }: { title: string; talks: Talk[] }) => (
-    <section className="w-full px-4 pt-10 pb-8 md:px-8 md:pt-16 md:pb-12">
-        <div className="mx-auto max-w-6xl">
-            <h2 className="mb-10 t-h2 font-bold tracking-[-0.03em] text-gray-900">
-                {title}
-            </h2>
+    <section className="px-4 pt-20 md:px-8 md:pt-28">
+        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+            <h2 className="t-h2 self-start font-bold text-gray-900 lg:sticky lg:top-10">{title}</h2>
 
-            <div className="grid gap-5 md:grid-cols-2">
-                {talks.map((talk, index) => {
+            <ul className="divide-y divide-gray-300 border-y border-gray-300">
+                {talks.map((talk) => {
                     const url = fileUrl(talk);
 
                     return (
-                        <motion.div
-                            key={`${talk.title}-${talk.date}`}
-                            initial={{ opacity: 0, y: 24 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-60px" }}
-                            transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.25) }}
-                            className="flex flex-col rounded-[28px] bg-white p-6 md:p-8 md:last:odd:col-span-2"
-                        >
-                            <h3 className="text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900 md:text-2xl">
-                                {talk.title}
+                        <li key={`${talk.title}-${talk.date}`} className="py-7">
+                            <h3 className="max-w-[46ch] text-xl font-bold leading-snug tracking-[-0.015em] text-gray-900 md:text-2xl">
+                                {talk.topic}
                             </h3>
-                            <p className="mt-2 text-sm text-gray-600">
-                                {[talk.role, talk.venue, talk.location, talk.date].filter(Boolean).join(" · ")}
+                            <p className="mt-3 max-w-[62ch] leading-relaxed text-gray-700">
+                                <span className="font-medium text-gray-900">{talk.title}</span>
+                                {talk.venue ? `, ${talk.venue}` : ""}
+                                {talk.location ? `, ${talk.location}` : ""}, {talk.date}
                             </p>
-
-                            <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-gray-700">{talk.topic}</p>
-
-                            {talk.collaborators && (
-                                <p className="mt-3 max-w-[70ch] text-sm leading-relaxed text-gray-600">{talk.collaborators}</p>
+                            {(talk.role || talk.collaborators) && (
+                                <p className="mt-1 max-w-[62ch] leading-relaxed text-gray-600">
+                                    {[talk.role, talk.collaborators].filter(Boolean).join(": ")}
+                                </p>
                             )}
-
                             {url && (
-                                <div className="mt-auto pt-6">
-                                    <a
-                                        href={url}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
-                                    >
-                                        {url.endsWith(".mp4") ? "Watch the video" : "See the slides"}
-                                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                                    </a>
-                                </div>
+                                <a href={url} target="_blank" rel="noreferrer" className="btn btn-ink mt-5">
+                                    {url.includes(".mp4") ? "Watch the video" : "See the slides"}
+                                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                                </a>
                             )}
-                        </motion.div>
+                        </li>
                     );
                 })}
-            </div>
+            </ul>
         </div>
     </section>
 );
 
 export function Presentations() {
     return (
-        <PageShell>
+        <PageShell title="Talks">
             <PageIntro
                 title="Talks, posters, and grand rounds"
                 description="These are conference and invited talks on precision medicine, pharmacogenomics, oculomics, Indigenous health, and biosecurity."

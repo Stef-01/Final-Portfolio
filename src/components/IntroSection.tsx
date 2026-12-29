@@ -1,22 +1,8 @@
-import { RevealText } from "./RevealText";
-
-export function IntroSection() {
-    return (
-        <section className="relative flex min-h-[70svh] flex-col items-center justify-center px-6 py-16 md:min-h-[100svh] md:px-10 md:py-0">
-            <div className="relative z-10 mx-auto w-full max-w-5xl text-center">
-                <h2 className="text-balance font-bold leading-[1.05] tracking-[-0.035em] text-gray-900 t-h1">
-                    <RevealText
-                        text={[
-                            { text: "My work is in the" },
-                            {
-                                text: "handoffs",
-                                className: "font-['Playfair_Display',_serif] font-semibold italic text-oxblood",
-                            },
-                            { text: "between the lab, the policy room, the clinic, and the market." },
-                        ]}
-                    />
-                </h2>
-            </div>
-        </section>
-    );
-}
+export const IntroSection = () => (
+    <section className="px-4 pb-14 pt-24 md:px-8 md:pb-20 md:pt-36">
+        <h2 className="mx-auto max-w-6xl text-[clamp(2.25rem,1.2rem+4.4vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.035em] text-gray-900">
+            My work is in the <span className="text-oxblood">handoffs</span> between the lab, the
+            policy room, the clinic, and the market.
+        </h2>
+    </section>
+);

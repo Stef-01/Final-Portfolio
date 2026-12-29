@@ -1,10 +1,16 @@
-import { motion } from "motion/react";
-import { ArrowUpRight, BookOpen, Mail } from "lucide-react";
-import { PageShell } from "../components/PageShell";
-import { RevealText } from "../components/RevealText";
-import { EASE_OUT } from "../lib/motion";
+import type { ReactNode } from "react";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { PageIntro, PageShell } from "../components/PageShell";
+import { Tags } from "../components/Tags";
+import { EMAIL, LINKEDIN_URL, SCHOLAR_URL } from "../lib/contact";
 
-const education = [
+const education: Array<{
+  degree: string;
+  institution: string;
+  period: string;
+  detail?: string;
+  note: string;
+}> = [
   {
     degree: "M.S. in Community Health and Prevention Research",
     institution: "Stanford University",
@@ -78,132 +84,91 @@ const expertise = [
   "Qualitative research",
 ];
 
+/** One line of the record: when on the left, what on the right. */
+const Row = ({ when, children }: { when: string; children: ReactNode }) => (
+  <li className="grid gap-2 py-6 md:grid-cols-[9rem_1fr] md:gap-8 md:py-7">
+    <p className="text-base tabular-nums text-gray-600 md:pt-1">{when}</p>
+    <div>{children}</div>
+  </li>
+);
+
+const Section = ({ title, children }: { title: string; children: ReactNode }) => (
+  <section className="grid gap-5 lg:grid-cols-[1fr_2.4fr] lg:gap-16">
+    <h2 className="t-h2 self-start font-bold text-gray-900 lg:sticky lg:top-10 lg:pt-6">{title}</h2>
+    {children}
+  </section>
+);
+
+const rows = "divide-y divide-gray-300 border-y border-gray-300";
+
 export function Resume(): JSX.Element {
   return (
-    <PageShell>
-      <div className="px-4 pt-14 md:px-8 md:pt-24">
-        <div className="mx-auto max-w-6xl">
-          <h1 className="max-w-5xl t-display font-bold leading-[0.95] tracking-[-0.04em] text-gray-900">
-            <RevealText text="Stefan Thottunkal" onMount delay={0.05} />
-          </h1>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3, ease: EASE_OUT }}
-          >
-            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-gray-900 md:text-xl">
-              I’m a researcher and medical student. I’ve worked in government, and I build health products.
-            </p>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-gray-600 md:text-lg">
-              Most of my work is in precision medicine, implementation science, public policy,
-              and new ventures.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="mailto:stefan01@stanford.edu"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
-              >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                Email
-              </a>
-              <a
-                href="https://scholar.google.com/citations?user=9Nxhv58AAAAJ&hl=en"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 transition-[color,background-color,transform] active:scale-[0.97] hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
-              >
-                <BookOpen className="h-4 w-4" aria-hidden="true" />
-                Google Scholar
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-          </motion.div>
+    <PageShell title="Bio">
+      <PageIntro
+        title="Stefan Thottunkal"
+        description="I’m a researcher and medical student. I’ve worked in government, and I build health products. Most of my work is in precision medicine, implementation science, public policy, and new ventures."
+      >
+        <div className="mt-8 flex flex-wrap gap-2.5">
+          <a href={`mailto:${EMAIL}`} className="btn btn-ink">
+            <Mail className="h-4 w-4" aria-hidden="true" />
+            Write an email
+          </a>
+          <a href={SCHOLAR_URL} target="_blank" rel="noreferrer" className="btn btn-white">
+            Google Scholar
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="btn btn-white">
+            LinkedIn
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
-      </div>
+      </PageIntro>
 
-      <main className="px-4 py-20 md:px-8 md:py-24">
-        <div className="mx-auto max-w-6xl space-y-24">
-          <section>
-            <h2 className="mb-8 t-h2 font-bold tracking-[-0.03em] text-gray-900">
-              Education
-            </h2>
-            <div className="grid gap-5 lg:grid-cols-3">
-              {education.map((item, index) => (
-                <motion.article
-                  key={item.degree}
-                  initial={{ opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-70px" }}
-                  transition={{ duration: 0.5, delay: index * 0.06 }}
-                  className="rounded-[28px] bg-white p-6 md:p-7"
-                >
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">{item.period}</p>
-                  <h3 className="mt-3 text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900 md:text-2xl">
+      <div className="px-4 pt-20 md:px-8 md:pt-28">
+        <div className="mx-auto max-w-6xl space-y-20 md:space-y-28">
+          <Section title="Education">
+            <ul className={rows}>
+              {education.map((item) => (
+                <Row key={item.degree} when={item.period}>
+                  <h3 className="text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900 md:text-2xl">
                     {item.degree}
                   </h3>
-                  <p className="mt-2 text-base font-medium text-gray-900">{item.institution}</p>
-                  <p className="mt-3 text-sm text-gray-500">{item.detail}</p>
-                  <p className="mt-3 text-base leading-relaxed text-gray-600">{item.note}</p>
-                </motion.article>
+                  <p className="mt-1.5 leading-relaxed text-gray-600">
+                    <span className="font-medium text-gray-900">{item.institution}</span>
+                    {item.detail ? `, ${item.detail}` : ""}
+                  </p>
+                  <p className="mt-2 max-w-[62ch] leading-relaxed text-gray-700">{item.note}</p>
+                </Row>
               ))}
-            </div>
-          </section>
+            </ul>
+          </Section>
 
-          <section>
-            <h2 className="mb-8 t-h2 font-bold tracking-[-0.03em] text-gray-900">
-              Current research
-            </h2>
-            <ul className="max-w-3xl divide-y divide-black/[0.07] border-y border-black/[0.07]">
+          <Section title="Current research">
+            <ul className={rows}>
               {researchAreas.map((area) => (
-                <li key={area} className="py-4 text-base leading-relaxed text-gray-900 md:text-lg">
+                <li key={area} className="max-w-none py-4 text-lg leading-snug text-gray-900 md:py-5 md:text-xl">
                   {area}
                 </li>
               ))}
             </ul>
-          </section>
+          </Section>
 
-          <section>
-            <h2 className="mb-8 t-h2 font-bold tracking-[-0.03em] text-gray-900">
-              Awards and fellowships
-            </h2>
-            <div className="grid gap-5 md:grid-cols-2">
-              {awards.map((award, index) => (
-                <motion.article
-                  key={award.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-70px" }}
-                  transition={{ duration: 0.48, delay: Math.min(index * 0.05, 0.2) }}
-                  className="rounded-[28px] bg-white p-6 md:p-7"
-                >
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">{award.period}</p>
-                  <h3 className="mt-3 text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900 md:text-2xl">
-                    {award.title}
-                  </h3>
-                  <p className="mt-3 text-base leading-relaxed text-gray-600">{award.detail}</p>
-                </motion.article>
+          <Section title="Awards and fellowships">
+            <ul className={rows}>
+              {awards.map((award) => (
+                <Row key={award.title} when={award.period}>
+                  <h3 className="text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900">{award.title}</h3>
+                  <p className="mt-1.5 max-w-[62ch] leading-relaxed text-gray-700">{award.detail}</p>
+                </Row>
               ))}
-            </div>
-          </section>
+            </ul>
+          </Section>
 
-          <section>
-            <h2 className="mb-8 t-h2 font-bold tracking-[-0.03em] text-gray-900">
-              Methods and subjects
-            </h2>
-            <div className="flex flex-wrap gap-3">
-              {expertise.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-full bg-white px-4 py-2 text-sm font-medium text-gray-800"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </section>
+          <Section title="Methods and subjects">
+            <Tags tags={expertise} className="lg:pt-7" />
+          </Section>
         </div>
-      </main>
+      </div>
     </PageShell>
   );
 }

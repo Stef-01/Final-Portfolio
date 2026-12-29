@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { PageIntro, PageShell } from "../components/PageShell";
 import { PublicationsSection } from "../components/PublicationsSection";
@@ -7,14 +6,13 @@ import { PrecisionMedicineSection } from "../components/PrecisionMedicineSection
 import { SystemsMapSection } from "../components/SystemsMapSection";
 import { RolesTimeline } from "../components/RolesTimeline";
 import { researchRoles } from "../types/roles";
-import { googleScholarUrl, scholarMetrics } from "../types/publications";
-import { EASE_OUT } from "../lib/motion";
+import { googleScholarUrl, publications, scholarMetrics } from "../types/publications";
 
 export function Research() {
   const [showPublications, setShowPublications] = useState(false);
 
   return (
-    <PageShell>
+    <PageShell title="Research">
       <PageIntro
         title="Research, from the clinic to whole populations"
         description="I study gene-guided prescribing, lung cancer, and AI diagnostics. I also look at what helps Indigenous health programs work in practice."
@@ -29,7 +27,7 @@ export function Research() {
           href={googleScholarUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-gray-900 underline decoration-gray-900/20 underline-offset-4 transition-colors hover:decoration-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:ring-offset-2"
+          className="text-link mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold text-gray-900"
         >
           Google Scholar
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -42,72 +40,71 @@ export function Research() {
 
       <SystemsMapSection />
 
-      <section className="px-4 py-20 md:px-8">
+      <section className="px-3 pt-20 md:px-8 md:pt-28">
         <div className="mx-auto max-w-6xl">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.55 }}
-            className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
-          >
-            <div className="max-w-3xl">
-              <h2 className="t-h2 font-bold tracking-[-0.03em] text-gray-900">
-                Peer-reviewed publications
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-gray-600">
-                Ten papers on pharmacogenomics, global health, implementation,
-                and clinical outcomes.
+          <div className="flex flex-col gap-6 px-1 md:px-0 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h2 className="t-h1 font-bold text-gray-900">Peer-reviewed publications</h2>
+              <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-gray-700">
+                Ten papers on pharmacogenomics, global health, implementation, and clinical outcomes.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex shrink-0 flex-wrap gap-2.5">
               <button
                 type="button"
                 aria-expanded={showPublications}
                 aria-controls="publications-panel"
                 onClick={() => setShowPublications((visible) => !visible)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
+                className="btn btn-ink"
               >
-                {showPublications ? "Hide the papers" : "See all ten papers"}
+                {showPublications ? "Show titles only" : "Show summaries and talks"}
                 <ChevronDown
-                  className={`h-4 w-4 transition-transform duration-300 ${
-                    showPublications ? "rotate-180" : ""
-                  }`}
+                  className={`h-4 w-4 transition-transform duration-300 ${showPublications ? "rotate-180" : ""}`}
                   aria-hidden="true"
                 />
               </button>
-
-              <a
-                href={googleScholarUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 transition-[color,background-color,transform] active:scale-[0.97] hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
-              >
+              <a href={googleScholarUrl} target="_blank" rel="noreferrer" className="btn btn-white">
                 Google Scholar
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
-          </motion.div>
+          </div>
 
-          <AnimatePresence initial={false}>
-            {showPublications && (
-              <motion.div
-                id="publications-panel"
-                key="publications"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.35, ease: EASE_OUT }}
-                className="mt-8 overflow-hidden rounded-[28px]"
-              >
-                <PublicationsSection />
-              </motion.div>
+          <div id="publications-panel" className="mt-8 md:mt-10">
+            {showPublications ? (
+              <PublicationsSection />
+            ) : (
+              <ul className="rounded-[28px] bg-white px-5 md:px-10">
+                {publications.map((paper) => (
+                  <li key={paper.id} className="border-t border-gray-200 first:border-t-0">
+                    <a
+                      href={paper.paperUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group grid grid-cols-[1fr_auto] gap-x-5 gap-y-1 py-5 md:grid-cols-[4.5rem_1fr_auto] md:py-6"
+                    >
+                      <span className="col-span-2 text-gray-600 md:col-span-1 md:pt-px">{paper.year}</span>
+                      <span>
+                        <span className="block max-w-[62ch] text-lg font-semibold leading-snug text-gray-900 transition-colors group-hover:text-oxblood">
+                          {paper.title}
+                        </span>
+                        <span className="mt-1.5 block leading-relaxed text-gray-600">
+                          <span className="italic">{paper.journal}</span>. {paper.authorRole}
+                        </span>
+                      </span>
+                      <ArrowUpRight
+                        className="mt-1 h-5 w-5 text-gray-500 transition-colors group-hover:text-oxblood"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             )}
-          </AnimatePresence>
+          </div>
         </div>
       </section>
-
     </PageShell>
   );
 }

@@ -1,6 +1,4 @@
-import React from "react";
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "motion/react";
 
 const pressItems = [
   {
@@ -13,38 +11,26 @@ const pressItems = [
 
 export function PressSection(): JSX.Element {
   return (
-    <section id="press" className="px-3 py-16 md:px-5 md:py-24">
+    <section id="press" className="px-3 md:px-5">
       <div className="mx-auto max-w-7xl">
-        <motion.h2
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="mb-8 px-1 t-h2 font-bold tracking-[-0.03em] text-gray-900"
-        >
-          In the press
-        </motion.h2>
+        <h2 className="t-h2 mb-6 px-1 font-bold text-gray-900 md:px-3">In the press</h2>
 
         <div className="grid gap-3 md:gap-4">
-          {pressItems.map((item, index) => (
-            <motion.a
+          {pressItems.map((item) => (
+            <a
               key={item.url}
               href={item.url}
               target="_blank"
               rel="noreferrer"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.58, delay: index * 0.08 }}
-              className="group flex items-center justify-between gap-6 rounded-[28px] bg-white p-6 transition-colors duration-300 hover:bg-sand focus-visible:bg-sand focus-visible:outline-none md:p-8"
+              className="group flex items-center justify-between gap-6 rounded-[28px] bg-white p-6 transition-colors duration-300 hover:bg-sand md:p-10"
             >
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">
-                  {item.outlet} · {item.date}
-                </p>
-                <h3 className="mt-3 max-w-4xl text-balance text-xl font-bold leading-tight tracking-[-0.03em] text-gray-900 md:text-3xl">
+                <h3 className="max-w-[24ch] text-[clamp(1.4rem,1.1rem+1.4vw,2.25rem)] font-bold leading-[1.1] tracking-[-0.03em] text-gray-900 md:max-w-[30ch]">
                   {item.title}
                 </h3>
+                <p className="mt-3 text-base text-gray-600 group-hover:text-gray-800">
+                  {item.outlet}, {item.date}
+                </p>
               </div>
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gray-900 text-white">
                 <ArrowUpRight
@@ -52,7 +38,7 @@ export function PressSection(): JSX.Element {
                   aria-hidden="true"
                 />
               </span>
-            </motion.a>
+            </a>
           ))}
         </div>
       </div>

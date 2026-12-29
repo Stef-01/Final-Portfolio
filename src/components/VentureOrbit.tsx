@@ -11,7 +11,6 @@ import {
   Pill,
   Sprout,
 } from "lucide-react";
-import { usePhoneLayout } from "../hooks/usePhoneLayout";
 import { useWindowWidth } from "../hooks/useWindowWidth";
 
 /**
@@ -23,11 +22,8 @@ import { useWindowWidth } from "../hooks/useWindowWidth";
  * bubble lifts it, darkens its hairline, and writes the real role into the
  * caption under the center title, so nothing floats or shifts the layout.
  *
- * Wide: absolutely-positioned bubbles over an SVG hairline layer.
- * Narrow (phones and windows under 640px): a hairline-divided list — no hover
- * required, and no labels fighting for room.
- *
- * Self-contained: markup + scoped <style>, only depends on usePhoneLayout.
+ * Absolutely-positioned bubbles over an SVG hairline layer, from tablets up.
+ * The Industry page hides it on phones, where the cards below say the same.
  */
 
 type Cat = "Building" | "Consulting" | "Advising";
@@ -143,7 +139,6 @@ const layout = (compact: boolean) => {
 const DEFAULT_CAPTION = "Nine ventures I founded, helped build, or advised";
 
 export function VentureOrbit() {
-  const isPhoneLayout = usePhoneLayout();
   const width = useWindowWidth();
   const [active, setActive] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
@@ -159,33 +154,6 @@ export function VentureOrbit() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-
-  // ----- Narrow: hairline list. Below ~640px the ring can no longer hold nine
-  // labels without them colliding, so the list takes over. -----
-  if (isPhoneLayout || (width > 0 && width < 640)) {
-    return (
-      <div className="vo-wrap">
-        <style>{CSS}</style>
-        <div className="vo-m-head">
-          <h2 className="vo-title">Industry</h2>
-          <p className="vo-sub">{DEFAULT_CAPTION}</p>
-        </div>
-        <ul className="vo-m-list">
-          {RAW.map((v) => (
-            <li key={v.id} className="vo-m-row">
-              <span className="vo-m-mark" aria-hidden="true">
-                <v.Icon className="vo-ico" strokeWidth={1.5} />
-              </span>
-              <div className="vo-m-text">
-                <span className="vo-m-name">{v.name}</span>
-                <span className="vo-m-role">{v.role}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    );
-  }
 
   // ----- Desktop: radial map -----
   const compact = width > 0 && width < 900;
@@ -250,7 +218,7 @@ export function VentureOrbit() {
               onBlur={() => setActive(null)}
               onClick={() => setPinned((p) => (p === v.id ? null : v.id))}
             >
-              <v.Icon className="vo-ico" strokeWidth={1.5} />
+              <v.Icon className="vo-ico" strokeWidth={1.5} aria-hidden="true" />
             </button>
             <span className="vo-label">{v.label}</span>
           </div>
@@ -269,13 +237,13 @@ const CSS = `
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.04;
-  color: #0a0a0a;
+  color: var(--color-gray-900);
 }
 .vo-sub {
   margin: 10px 0 0;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.45;
-  color: #6b7280;
+  color: var(--color-gray-600);
 }
 
 /* ----- Desktop stage ----- */
@@ -286,11 +254,11 @@ const CSS = `
   margin: 0 auto;
 }
 .vo-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
-.vo-line { stroke: rgba(0,0,0,0.09); stroke-width: 1; transition: stroke .2s ease; }
-.vo-stage.vo-dim .vo-line { stroke: rgba(0,0,0,0.045); }
-.vo-line.vo-on { stroke: #8e2c36; }
+.vo-line { stroke: var(--color-gray-300); stroke-width: 1; transition: stroke .2s ease; }
+.vo-stage.vo-dim .vo-line { stroke: var(--color-gray-200); }
+.vo-line.vo-on { stroke: var(--color-oxblood); }
 
-/* Only the title is centerd on the hub, so the caption can grow from one line
+/* Only the title is centered on the hub, so the caption can grow from one line
    to three on hover without nudging it. */
 .vo-center {
   position: absolute;
@@ -300,6 +268,15 @@ const CSS = `
   z-index: 2;
   pointer-events: none;
 }
+/* Fades the hairlines out before they reach the words in the middle. */
+.vo-center::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -90px -200px -140px;
+  background: radial-gradient(closest-side, var(--color-paper) 72%, transparent);
+}
+.vo-stage.vo-compact .vo-center::before { inset: -50px -110px -100px; }
 .vo-center .vo-sub {
   position: absolute;
   top: calc(100% + 10px);
@@ -309,9 +286,9 @@ const CSS = `
   margin: 0;
 }
 .vo-sub-role { display: flex; flex-direction: column; gap: 1px; }
-.vo-sub-cat { font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #9ca3af; }
-.vo-sub-name { font-weight: 600; color: #111111; }
-.vo-sub-line { font-size: 13.5px; color: #6b7280; }
+.vo-sub-cat { font-size: 14px; color: var(--color-gray-600); }
+.vo-sub-name { font-weight: 600; color: var(--color-gray-900); }
+.vo-sub-line { font-size: 15px; color: var(--color-gray-700); }
 
 /* The node box is exactly the bubble, so the hairline meets the bubble's
    center; the label hangs off it absolutely and never shifts that anchor. */
@@ -339,49 +316,33 @@ const CSS = `
 }
 .vo-bubble:hover, .vo-node.vo-active .vo-bubble {
   transform: translateY(-3px);
-  background: #f7e9cb;
+  background: var(--color-sand);
 }
-.vo-bubble:focus-visible { outline: 2px solid #111111; outline-offset: 3px; }
-.vo-ico { width: 26px; height: 26px; color: #111827; }
+.vo-bubble:focus-visible { outline: 2px solid var(--color-oxblood); outline-offset: 3px; }
+.vo-ico { width: 26px; height: 26px; color: var(--color-gray-900); }
 
 .vo-label {
   position: absolute;
   top: calc(100% + 10px);
   left: 50%;
   transform: translateX(-50%);
-  width: 150px;
-  font-size: 12.5px;
-  font-weight: 500;
+  width: max-content;
+  max-width: 150px;
+  padding: 0 6px;
+  background: var(--color-paper);
+  font-size: 15px;
+  font-weight: 600;
   line-height: 1.3;
   text-align: center;
-  color: #4b5563;
+  color: var(--color-gray-700);
   transition: color .2s ease;
 }
-.vo-node.vo-active .vo-label { color: #0a0a0a; }
+.vo-node.vo-active .vo-label { color: var(--color-gray-900); }
 
-.vo-stage.vo-compact .vo-label { width: 116px; font-size: 11.5px; }
+.vo-stage.vo-compact .vo-label { max-width: 116px; font-size: 14px; }
 .vo-stage.vo-compact .vo-node { width: 66px; }
 .vo-stage.vo-compact .vo-ico { width: 22px; height: 22px; }
 .vo-stage.vo-compact .vo-center .vo-sub { width: min(300px, 60vw); }
-
-/* ----- Mobile ----- */
-.vo-m-head { margin-bottom: 22px; }
-.vo-m-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(0,0,0,0.07); }
-.vo-m-row {
-  display: flex; align-items: center; gap: 14px;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(0,0,0,0.07);
-}
-.vo-m-mark {
-  display: grid; place-items: center;
-  width: 44px; height: 44px; flex: 0 0 auto;
-  border-radius: 50%;
-  background: #ffffff;
-}
-.vo-m-mark .vo-ico { width: 20px; height: 20px; }
-.vo-m-text { display: flex; flex-direction: column; min-width: 0; }
-.vo-m-name { font-size: 15px; font-weight: 600; color: #0a0a0a; }
-.vo-m-role { margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: #6b7280; }
 
 @media (prefers-reduced-motion: reduce) {
   .vo-line, .vo-node, .vo-bubble, .vo-label { transition: none; }
