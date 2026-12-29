@@ -16,8 +16,8 @@ export function Research() {
   return (
     <PageShell>
       <PageIntro
-        title="Clinical, precision, and population health research"
-        description="Pharmacogenomics, precision oncology, AI-enabled diagnostics, and Indigenous health implementation."
+        title="Research, from the clinic to whole populations"
+        description="I study gene-guided prescribing, lung cancer, and AI diagnostics. I also look at what helps Indigenous health programs work in practice."
         stats={[
           { value: scholarMetrics.publications, label: "publications" },
           { value: scholarMetrics.citations, label: "citations" },
@@ -56,8 +56,8 @@ export function Research() {
                 Peer-reviewed publications
               </h2>
               <p className="mt-4 text-base leading-relaxed text-gray-600">
-                Ten publications across pharmacogenomics, global health,
-                implementation, and clinical outcomes.
+                Ten papers on pharmacogenomics, global health, implementation,
+                and clinical outcomes.
               </p>
             </div>
 
@@ -69,7 +69,7 @@ export function Research() {
                 onClick={() => setShowPublications((visible) => !visible)}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
               >
-                {showPublications ? "Hide publications" : "View publications"}
+                {showPublications ? "Hide the papers" : "See all ten papers"}
                 <ChevronDown
                   className={`h-4 w-4 transition-transform duration-300 ${
                     showPublications ? "rotate-180" : ""

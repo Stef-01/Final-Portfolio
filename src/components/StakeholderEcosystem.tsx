@@ -36,23 +36,23 @@ interface RoleRef {
 }
 
 const NODES: NodeDef[] = [
-  { id: "investors", x: 168, y: 170, emoji: "📈", label: ["Investors", "& Capital"], zone: "fin" },
-  { id: "regulators", x: 429, y: 170, emoji: "🏛️", label: ["Regulatory", "Agencies"], zone: "fin" },
-  { id: "pubhealth", x: 690, y: 170, emoji: "🌍", label: ["Public Health", "Dept. & NGOs"], zone: "fin" },
+  { id: "investors", x: 168, y: 170, emoji: "📈", label: ["Investors", "and capital"], zone: "fin" },
+  { id: "regulators", x: 429, y: 170, emoji: "🏛️", label: ["Regulatory", "agencies"], zone: "fin" },
+  { id: "pubhealth", x: 690, y: 170, emoji: "🌍", label: ["Public health", "and NGOs"], zone: "fin" },
   { id: "payers", x: 951, y: 170, emoji: "💰", label: ["Payers"], zone: "fin" },
-  { id: "distributor", x: 225, y: 400, emoji: "🚚", label: ["Distributor/", "Wholesaler"], zone: "inn" },
+  { id: "distributor", x: 225, y: 400, emoji: "🚚", label: ["Distributors and", "wholesalers"], zone: "inn" },
   { id: "pharma", x: 100, y: 510, emoji: "💊", label: ["Pharmaceuticals"], zone: "inn" },
   { id: "biotech", x: 225, y: 510, emoji: "🧪", label: ["Biotech"], zone: "inn" },
-  { id: "meddev", x: 350, y: 510, emoji: "🩺", label: ["Medical", "Devices"], zone: "inn" },
-  { id: "research", x: 100, y: 620, emoji: "🎓", label: ["Research &", "Academia"], zone: "inn" },
-  { id: "tech", x: 225, y: 620, emoji: "🚀", label: ["Tech Accelerators", "& Incubators"], zone: "inn" },
-  { id: "healthit", x: 350, y: 620, emoji: "💻", label: ["Health IT &", "Digital Health"], zone: "inn" },
+  { id: "meddev", x: 350, y: 510, emoji: "🩺", label: ["Medical", "devices"], zone: "inn" },
+  { id: "research", x: 100, y: 620, emoji: "🎓", label: ["Research and", "academia"], zone: "inn" },
+  { id: "tech", x: 225, y: 620, emoji: "🚀", label: ["Accelerators and", "incubators"], zone: "inn" },
+  { id: "healthit", x: 350, y: 620, emoji: "💻", label: ["Health IT and", "digital health"], zone: "inn" },
   { id: "hospitals", x: 522, y: 400, emoji: "🏥", label: ["Hospitals"], zone: "care" },
   { id: "physicians", x: 709, y: 400, emoji: "👨‍⚕️", label: ["Physicians"], zone: "care" },
-  { id: "primarycare", x: 522, y: 620, emoji: "🌐", label: ["Primary Care", "Networks"], zone: "care" },
+  { id: "primarycare", x: 522, y: 620, emoji: "🌐", label: ["Primary care", "networks"], zone: "care" },
   { id: "employers", x: 950, y: 400, emoji: "🏢", label: ["Employers"], zone: "pat" },
   { id: "patients", x: 950, y: 510, emoji: "🧓", label: ["Patients"], zone: "pat" },
-  { id: "advocacy", x: 950, y: 620, emoji: "📣", label: ["Patient", "Advocacy"], zone: "pat" },
+  { id: "advocacy", x: 950, y: 620, emoji: "📣", label: ["Patient", "advocacy"], zone: "pat" },
 ];
 
 const EDGES: Array<[string, string]> = [
@@ -71,33 +71,33 @@ const ROLES: Record<string, RoleRef[]> = {
   // Financing · Oversight · Public Health
   // (Investors & Capital intentionally left empty.)
   regulators: [
-    { title: "Policy Officer", org: "Aus. DSS — NDIS Outcomes & Research Strategy" },
-    { title: "Policy Officer", org: "Aus. DSS — NDIS Financial Policy & Strategy" },
+    { title: "Policy Officer", org: "Department of Social Services, NDIS Outcomes and Research Strategy" },
+    { title: "Policy Officer", org: "Department of Social Services, NDIS Financial Policy and Strategy" },
     { title: "Intern", org: "Parliamentary Library, Parliament of Australia" },
   ],
   pubhealth: [
-    { title: "Research Assistant / Consultant", org: "WHO GOARN" },
+    { title: "Research Assistant and Consultant", org: "WHO GOARN" },
     { title: "Research Assistant", org: "NCEPH, Australian National University" },
   ],
   // Innovation & Supply
   // (Pharmaceuticals and Biotech intentionally left empty.)
   distributor: [
-    { title: "Product Mgmt / BD Intern", org: "Adcem Fidson JV · Stanford SEED" },
+    { title: "Product and Business Development Intern", org: "Adcem Fidson JV and Stanford Seed" },
   ],
   meddev: [
-    { title: "Student Project Manager", org: "Microsoft / Stanford Medicine HFTE" },
+    { title: "Student Project Manager", org: "Microsoft and Stanford Medicine HFTE" },
   ],
   research: [
     { title: "Research Assistant", org: "Han Lab, Stanford QSU" },
     { title: "Research Collaborator", org: "Harvard HSIL" },
   ],
   tech: [
-    { title: "Facilitator", org: "TLIA Startup Bootcamp, Nigeria" },
+    { title: "Program Lead", org: "TLIA Entrepreneurship Bootcamp, Nigeria" },
     { title: "Mentor", org: "SCPKU Hackathon" },
-    { title: "Finalist & Category Winner", org: "Stanford XR Hack the Bay" },
+    { title: "Finalist and Category Winner", org: "Stanford XR Hack the Bay" },
   ],
   healthit: [
-    { title: "GenieRX Team Leader", org: "Harvard HSIL Hackathon" },
+    { title: "GenieRX Team Leader", org: "Harvard HSIL" },
     { title: "M.S. Thesis", org: "AI in pharmacogenomic prescribing, Stanford" },
   ],
   // Care Delivery — Providers
@@ -110,23 +110,23 @@ const ROLES: Record<string, RoleRef[]> = {
   ],
   primarycare: [
     { title: "Lead Research Coordinator", org: "NOURISH, Stanford Medicine" },
-    { title: "Research Officer", org: "ANU — Aboriginal & Torres Strait Islander preventive health" },
+    { title: "Research Officer", org: "ANU, Aboriginal and Torres Strait Islander preventive health" },
   ],
   // Patients & Community
   patients: [
-    { title: "Nursing Assistant", org: "Baxter Intl — Belconnen Community Health" },
+    { title: "Nursing Assistant", org: "Baxter International, Belconnen Community Health" },
   ],
   advocacy: [
-    { title: "Policy Officer", org: "Aus. DSS — National Redress Scheme" },
+    { title: "Policy Officer", org: "Department of Social Services, National Redress Scheme" },
     { title: "Treasurer", org: "ANU BIPOC Department" },
   ],
 };
 
 const ZONES: Array<{ id: Zone; name: string }> = [
-  { id: "fin", name: "Financing · Oversight · Public Health" },
-  { id: "inn", name: "Innovation & Supply" },
-  { id: "care", name: "Care Delivery — Providers" },
-  { id: "pat", name: "Patients & Community" },
+  { id: "fin", name: "Funding, oversight, and public health" },
+  { id: "inn", name: "Innovation and supply" },
+  { id: "care", name: "Care delivery" },
+  { id: "pat", name: "Patients and community" },
 ];
 
 const VB_W = 1120;
@@ -242,19 +242,19 @@ export function StakeholderEcosystem() {
           viewBox={`0 0 ${VB_W} ${VB_H}`}
           width="100%"
           role="img"
-          aria-label="Interactive healthcare stakeholder ecosystem. Hover a stakeholder to highlight its connections; some reveal a role."
+          aria-label="Map of the groups in a health system. Select a group to see what it connects to and any role I had there."
         >
-          <title>Healthcare stakeholder ecosystem</title>
+          <title>Who is who in a health system</title>
 
           <rect x={37} y={82} width={1045} height={160} rx={28} fill="#ffffff" />
           <rect x={37} y={254} width={375} height={456} rx={28} fill="#ffffff" />
           <rect x={428} y={254} width={375} height={456} rx={28} fill="#ffffff" />
           <rect x={819} y={256} width={263} height={456} rx={28} fill="#ffffff" />
 
-          <text className="se-h" x={560} y={112} textAnchor="middle">Financing · Oversight · Public Health</text>
-          <text className="se-h" x={224} y={284} textAnchor="middle">Innovation &amp; Supply</text>
-          <text className="se-h" x={616} y={284} textAnchor="middle">Care Delivery — Providers</text>
-          <text className="se-h" x={950} y={286} textAnchor="middle">Patients &amp; Community</text>
+          <text className="se-h" x={560} y={112} textAnchor="middle">Funding, oversight, and public health</text>
+          <text className="se-h" x={224} y={284} textAnchor="middle">Innovation and supply</text>
+          <text className="se-h" x={616} y={284} textAnchor="middle">Care delivery</text>
+          <text className="se-h" x={950} y={286} textAnchor="middle">Patients and community</text>
 
           <g>
             {EDGES.map(([a, b], i) => {

@@ -11,30 +11,30 @@ const DnaModel = lazy(() => import("./DnaModel").then((m) => ({ default: m.DnaMo
 const categories = [
   {
     id: "precision-oncology",
-    label: "Precision Oncology",
+    label: "Precision oncology",
     shortLabel: "Oncology",
     targetId: "role-han-lab",
-    ctaLabel: "View research experience",
+    ctaLabel: "See this role",
     blurb:
-      "Tumor-burden annotation with the Han Lab at Stanford Medicine, turning lung-cancer imaging into reasoning a clinician can act on.",
+      "I annotate tumor burden with the Han Lab at Stanford Medicine. The aim is to turn lung cancer scans into something a clinician can act on.",
   },
   {
     id: "nourish-meal-explorer",
-    label: "Precision Nutrition",
+    label: "Precision nutrition",
     shortLabel: "Nutrition",
     route: "/project/nourish-meal-explorer",
-    ctaLabel: "Open case study",
+    ctaLabel: "Read the case study",
     blurb:
-      "NOURISH pairs behavior-change design with recommendation systems so preventive nutrition holds.",
+      "NOURISH puts behavior-change design together with meal recommendations, so that eating well lasts.",
   },
   {
     id: "pgx-llm-copilot",
     label: "Pharmacogenomics",
     shortLabel: "Pharmacogenomics",
     route: "/project/pgx-llm-copilot",
-    ctaLabel: "Open case study",
+    ctaLabel: "Read the case study",
     blurb:
-      "GenieRX turns pharmacogenomic evidence and CPIC guidelines into safer prescribing at the point of care.",
+      "GenieRX takes pharmacogenomic evidence and CPIC guidelines and helps clinicians prescribe more safely while the patient is still in front of them.",
   },
 ];
 
@@ -77,7 +77,7 @@ export const PrecisionMedicineSection = () => {
     <section className="w-full px-4 py-20 md:px-8">
       <div className="mx-auto max-w-6xl">
         <h2 className="max-w-3xl t-h2 font-bold tracking-[-0.03em] text-gray-900">
-          Precision-care portfolio
+          Precision medicine projects
         </h2>
       </div>
 

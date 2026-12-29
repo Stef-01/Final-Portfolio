@@ -48,7 +48,7 @@ const RAW: Venture[] = [
     id: "coethia",
     label: "Coethia",
     name: "Coethia",
-    role: "Partnerships & Strategy Officer · concepts, tech, procurement",
+    role: "Partnerships and Strategy Officer, working across product, technology, and procurement",
     cat: "Building",
     Icon: Handshake,
   },
@@ -56,7 +56,7 @@ const RAW: Venture[] = [
     id: "casa",
     label: "Casa",
     name: "Casa",
-    role: "Founder · cooking-confidence app",
+    role: "Founder of an app that helps people cook",
     cat: "Building",
     Icon: ChefHat,
   },
@@ -64,15 +64,15 @@ const RAW: Venture[] = [
     id: "genierx",
     label: "GenieRX",
     name: "GenieRX",
-    role: "Team Leader → Director · 2nd in the US, 7th of 3,500",
+    role: "Team Leader, then Director. 2nd in the US, 7th of 3,500 globally",
     cat: "Building",
     Icon: Pill,
   },
   {
     id: "adcem",
-    label: "Adcem–Fidson",
-    name: "Adcem–Fidson JV",
-    role: "Product / BD Intern · home dialysis, Nigeria",
+    label: "Adcem Fidson",
+    name: "Adcem Fidson JV",
+    role: "Product and business development intern, on home dialysis for Nigeria",
     cat: "Building",
     Icon: Droplets,
   },
@@ -80,7 +80,7 @@ const RAW: Venture[] = [
     id: "aether",
     label: "Aether AI",
     name: "Aether AI",
-    role: "Student Project Manager · clinical-AI viability",
+    role: "Student Project Manager, asking if clinical AI works as a business",
     cat: "Consulting",
     Icon: Bot,
   },
@@ -88,7 +88,7 @@ const RAW: Venture[] = [
     id: "hfte",
     label: "HFTE",
     name: "Healthcare from the Eye",
-    role: "Student Project Manager · oculomics device",
+    role: "Student Project Manager on an oculomics device",
     cat: "Consulting",
     Icon: Eye,
   },
@@ -96,15 +96,15 @@ const RAW: Venture[] = [
     id: "consulting",
     label: "Stanford Consulting",
     name: "Stanford Health Consulting",
-    role: "Student Consultant · readmissions reduction",
+    role: "Student Consultant, looking at how to cut readmissions",
     cat: "Consulting",
     Icon: Building2,
   },
   {
     id: "xr",
     label: "Stanford XR",
-    name: "Stanford XR Hackathon",
-    role: "Team Lead · 1st place, Social Good",
+    name: "Stanford XR Hack the Bay",
+    role: "Team Lead. 1st place for Social Good",
     cat: "Building",
     Icon: Glasses,
   },
@@ -112,7 +112,7 @@ const RAW: Venture[] = [
     id: "nora",
     label: "NORA",
     name: "NORA",
-    role: "Advisor · early-stage health venture",
+    role: "Advisor to an early-stage health venture",
     cat: "Advising",
     Icon: Sprout,
   },
@@ -140,7 +140,7 @@ const layout = (compact: boolean) => {
   }));
 };
 
-const DEFAULT_CAPTION = "Nine ventures I founded, built, or advised";
+const DEFAULT_CAPTION = "Nine ventures I founded, helped build, or advised";
 
 export function VentureOrbit() {
   const isPhoneLayout = usePhoneLayout();

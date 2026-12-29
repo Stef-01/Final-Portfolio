@@ -6,14 +6,14 @@ import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 // Final resting spots (px from the centre), set out in rows so no two pills touch:
 // four rows of two on a phone (fits a 320px screen), a looser cloud on desktop.
 const TOPICS = [
-    { text: "pharmacogenomics", icon: Dna, phone: [-72, -84], desk: [-95, -105] },
-    { text: "AI healthcare", icon: Brain, phone: [70, -84], desk: [95, -105] },
-    { text: "LLM CDS", icon: Bot, phone: [-90, -28], desk: [-150, -35] },
-    { text: "digital health", icon: Stethoscope, phone: [40, -28], desk: [0, -35] },
-    { text: "indigenous health", icon: Sparkles, phone: [-70, 28], desk: [-90, 35] },
-    { text: "health systems", icon: Activity, phone: [75, 28], desk: [160, -35] },
-    { text: "precision medicine", icon: Microscope, phone: [-60, 84], desk: [100, 35] },
-    { text: "nutrition", icon: Leaf, phone: [75, 84], desk: [0, 105] },
+    { text: "Pharmacogenomics", icon: Dna, phone: [-72, -84], desk: [-95, -105] },
+    { text: "AI in healthcare", icon: Brain, phone: [70, -84], desk: [95, -105] },
+    { text: "LLM decision support", icon: Bot, phone: [-90, -28], desk: [-150, -35] },
+    { text: "Digital health", icon: Stethoscope, phone: [40, -28], desk: [0, -35] },
+    { text: "Indigenous health", icon: Sparkles, phone: [-70, 28], desk: [-90, 35] },
+    { text: "Health systems", icon: Activity, phone: [75, 28], desk: [160, -35] },
+    { text: "Precision medicine", icon: Microscope, phone: [-60, 84], desk: [100, 35] },
+    { text: "Nutrition", icon: Leaf, phone: [75, 84], desk: [0, 105] },
 ] as const;
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -77,7 +77,7 @@ export function AboutSection() {
                         transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
                         className="font-['Clash_Grotesk',_sans-serif] text-lg leading-relaxed text-gray-700 md:text-2xl"
                     >
-                        I work across three worlds that rarely talk to each other: Stanford labs, Australian government, and the clinics that see patients.
+                        Stanford labs, the Australian government, and the clinics that see patients don't talk to each other much. I work across all three.
                     </motion.p>
 
                     <motion.p
@@ -87,7 +87,7 @@ export function AboutSection() {
                         transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT }}
                         className="font-['Clash_Grotesk',_sans-serif] text-lg font-medium leading-relaxed text-gray-900 md:text-2xl"
                     >
-                        My focus is health technology reaching the people systems leave out: remote Indigenous clinics, low-resource hospitals, and patients on medications no one has reconciled.
+                        What I care about is getting health technology to the people health systems leave out. That means remote Indigenous clinics, hospitals with few resources, and patients whose medications nobody has checked against each other.
                     </motion.p>
 
                     <motion.p

@@ -217,7 +217,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                             {...rise(0.7)}
                             className="mt-3 max-w-[22rem] text-balance text-base leading-snug text-gray-600 md:text-lg"
                         >
-                            Precision medicine, clinical AI, and global health.
+                            I work on precision medicine, clinical AI, and global health.
                         </motion.p>
 
                     </motion.div>
@@ -273,7 +273,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                         <div className="flex h-full flex-col justify-between p-4 md:p-5">
                             <div>
                                 <h2 className="text-lg font-bold leading-tight tracking-tight text-white [text-shadow:0_1px_14px_rgba(0,0,0,0.35)] md:text-xl">
-                                    Selected work
+                                    Selected projects
                                 </h2>
                             </div>
                             <span className="grid h-10 w-10 place-items-center self-end rounded-full bg-gray-900 text-white transition-[rotate,background-color] duration-300 ease-out group-hover:-rotate-45 group-hover:bg-gray-800">

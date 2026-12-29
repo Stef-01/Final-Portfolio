@@ -9,8 +9,11 @@ import { EASE_OUT } from "../lib/motion";
 
 const educationStats = [
   { value: String(educationRoles.length), label: "teaching and curriculum roles" },
-  { value: "ANU", label: "research-methods teaching" },
-  { value: "Stanford", label: "clinical nutrition curriculum" },
+  {
+    value: String(educationRoles.filter((role) => role.organization.includes("Stanford")).length),
+    label: "at Stanford",
+  },
+  { value: String(new Set(educationRoles.map((role) => role.location)).size), label: "countries" },
 ];
 
 export function Education(): JSX.Element {
@@ -27,8 +30,8 @@ export function Education(): JSX.Element {
   return (
     <PageShell>
       <PageIntro
-        title="Teaching research, clinical nutrition, and venture design"
-        description="Faculty lead for a Stanford Health Consulting Group project, thesis mentoring for Stanford CHPR students, research-methods teaching at ANU, clinician-residency curriculum for NOURISH PFEME, and the TLIA entrepreneurship bootcamp."
+        title="Teaching research methods, nutrition, and how to start a venture"
+        description="I led a Stanford Health Consulting Group project, and I mentor thesis students in Stanford's CHPR program. I've taught research methods at ANU and run the TLIA entrepreneurship bootcamp. I also write the residency curriculum for NOURISH PFEME."
         stats={educationStats}
       />
 
@@ -103,7 +106,7 @@ export function Education(): JSX.Element {
                         aria-controls="tlia-bootcamp-detail"
                         className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
                       >
-                        {showTliaDetail ? "Hide curriculum" : "View curriculum"}
+                        {showTliaDetail ? "Hide the curriculum" : "See the curriculum"}
                         <ChevronDown
                           className={`h-3.5 w-3.5 transition-transform duration-300 ${
                             showTliaDetail ? "rotate-180" : ""
@@ -118,7 +121,7 @@ export function Education(): JSX.Element {
                         to={role.link}
                         className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
                       >
-                        Case study
+                        Read the case study
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
                     )}

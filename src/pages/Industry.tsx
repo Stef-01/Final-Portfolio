@@ -5,17 +5,17 @@ import { VentureOrbit } from "../components/VentureOrbit";
 import { industryRoles } from "../types/roles";
 
 const stats = [
-  { value: "9", label: "ventures and advisory engagements" },
-  { value: "7th of 3,500", label: "Harvard HSIL" },
-  { value: "1st", label: "Stanford XR Hackathon, Social Good" },
+  { value: String(industryRoles.length), label: "ventures and advisory roles" },
+  { value: "7th of 3,500", label: "worldwide at Harvard HSIL" },
+  { value: "1st", label: "for Social Good at Stanford XR Hack the Bay" },
 ];
 
 export function Industry() {
   return (
     <PageShell>
       <PageIntro
-        title="Founding, building, and advising ventures"
-        description="Coethia, Casa, GenieRX (2nd in the US at Harvard HSIL), the Adcem–Fidson dialysis JV in Nigeria, Stanford Medicine HFTE with Microsoft, and Stanford XR."
+        title="Ventures I've founded, built, and advised"
+        description="I founded Casa, and I led GenieRX to 2nd in the US at Harvard HSIL. I've also worked with Coethia, on the Adcem Fidson dialysis joint venture in Nigeria, on Stanford Medicine's HFTE with Microsoft, and on a Stanford XR project."
         stats={stats}
       />
 
@@ -34,8 +34,8 @@ export function Industry() {
 
       <RolesGrid
         roles={industryRoles}
-        title="Founding and advisory work"
-        intro="Product, venture strategy, and operating models — nutrition, clinical decision support, diagnostics, devices."
+        title="What I did at each one"
+        intro="This was product, strategy, and operations work for companies in nutrition, clinical decision support, diagnostics, and medical devices."
       />
     </PageShell>
   );

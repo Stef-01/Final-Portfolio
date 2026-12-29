@@ -45,7 +45,7 @@ const ProjectDetailInner = ({ id }: { id: string | undefined }): JSX.Element => 
 
                         <div className="grid gap-4">
                             <p className="text-sm font-medium text-gray-500">
-                                Scope
+                                At a glance
                             </p>
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <div>
@@ -53,7 +53,7 @@ const ProjectDetailInner = ({ id }: { id: string | undefined }): JSX.Element => 
                                     <p className="mt-2 text-sm font-medium leading-relaxed text-gray-900">{project.role}</p>
                                 </div>
                                 <div>
-                                    <p className="text-sm font-medium text-gray-500">Duration</p>
+                                    <p className="text-sm font-medium text-gray-500">When</p>
                                     <p className="mt-2 text-sm font-medium leading-relaxed text-gray-900">{project.duration}</p>
                                 </div>
                                 <div>
@@ -61,7 +61,7 @@ const ProjectDetailInner = ({ id }: { id: string | undefined }): JSX.Element => 
                                     <p className="mt-2 text-sm font-medium leading-relaxed text-gray-900">{project.client}</p>
                                 </div>
                                 <div>
-                                    <p className="text-sm font-medium text-gray-500">Outcome</p>
+                                    <p className="text-sm font-medium text-gray-500">Result</p>
                                     <p className="mt-2 text-sm font-medium leading-relaxed text-gray-900">{project.outcome}</p>
                                 </div>
                             </div>
@@ -96,7 +96,7 @@ const ProjectDetailInner = ({ id }: { id: string | undefined }): JSX.Element => 
 
                 {project.caseStudy && (
                     <section className="mt-10 grid gap-6 rounded-[28px] bg-white p-6 md:grid-cols-[0.34fr_0.66fr] md:p-8">
-                        <p className="text-sm font-medium text-gray-500">Design question</p>
+                        <p className="text-sm font-medium text-gray-500">The question</p>
                         <div>
                             <h2 className="t-h2 font-bold leading-tight tracking-[-0.03em] text-gray-900">
                                 {project.caseStudy.question}
@@ -143,7 +143,7 @@ const ProjectDetailInner = ({ id }: { id: string | undefined }): JSX.Element => 
                                     rel="noreferrer"
                                     className="mt-8 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-2 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
                                 >
-                                    Open video file
+                                    Open the video file
                                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                                 </a>
                             </div>
@@ -157,7 +157,7 @@ const ProjectDetailInner = ({ id }: { id: string | undefined }): JSX.Element => 
                                     aria-label={project.video.title}
                                 >
                                     <source src={project.video.src} type="video/mp4" />
-                                    Your browser does not support embedded video. Use the open-video link to view the demo.
+                                    Your browser can't play this video here. Use the link to open the file.
                                 </video>
                             </div>
                         </div>
@@ -166,7 +166,7 @@ const ProjectDetailInner = ({ id }: { id: string | undefined }): JSX.Element => 
 
                 <section className="mt-16 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
                     <div className="self-start rounded-[28px] bg-white p-6 md:p-8 lg:sticky lg:top-28">
-                        <p className="text-sm font-medium text-gray-500">Strategic priorities</p>
+                        <p className="text-sm font-medium text-gray-500">What mattered most</p>
                         <div className="mt-6 grid gap-6">
                             {project.highlights.map((highlight) => (
                                 <div key={highlight.title}>
@@ -254,11 +254,11 @@ const ProjectDetailInner = ({ id }: { id: string | undefined }): JSX.Element => 
                                             <h3 className="mt-2 text-xl font-bold tracking-[-0.03em] text-gray-900 md:text-2xl">{step.title}</h3>
                                             <div className="mt-5 grid gap-4 md:grid-cols-2">
                                                 <div>
-                                                    <p className="text-sm font-medium text-gray-500">Design rationale</p>
+                                                    <p className="text-sm font-medium text-gray-500">Why</p>
                                                     <p className="mt-2 text-sm leading-relaxed text-gray-600 md:text-base">{step.rationale}</p>
                                                 </div>
                                                 <div>
-                                                    <p className="text-sm font-medium text-gray-500">Execution evidence</p>
+                                                    <p className="text-sm font-medium text-gray-500">The work</p>
                                                     <p className="mt-2 text-sm leading-relaxed text-gray-600 md:text-base">{step.execution}</p>
                                                 </div>
                                             </div>
@@ -279,7 +279,7 @@ const ProjectDetailInner = ({ id }: { id: string | undefined }): JSX.Element => 
                             </p>
                         )}
                         <h2 className="mt-3 t-h2 font-bold tracking-[-0.03em] text-gray-900">
-                            {project.mediaHeading ?? "Design evidence"}
+                            {project.mediaHeading ?? "Screens and slides"}
                         </h2>
                     </div>
 

@@ -7,7 +7,7 @@ export function IntroSection() {
                 <h2 className="text-balance font-bold leading-[1.05] tracking-[-0.035em] text-gray-900 t-h1">
                     <RevealText
                         text={[
-                            { text: "I work on the" },
+                            { text: "My work is in the" },
                             {
                                 text: "handoffs",
                                 className: "font-['Playfair_Display',_serif] font-semibold italic text-oxblood",

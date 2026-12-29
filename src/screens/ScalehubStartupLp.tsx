@@ -52,7 +52,9 @@ export const ScalehubStartupLp = (): JSX.Element => {
   }, []);
 
   return (
-    <div className="flex w-full flex-col overflow-x-hidden bg-paper">
+    // `clip`, not `hidden`: hidden turns this wrapper into its own scroller, and
+    // on phones it swallowed the first swipe so the page appeared stuck.
+    <div className="flex w-full flex-col overflow-x-clip bg-paper">
       <main>
       {/* Hero Section */}
       <div

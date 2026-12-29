@@ -6,11 +6,11 @@ export const SystemsMapSection = () => {
     <section className="w-full px-4 py-20 md:px-8">
       <div className="mx-auto max-w-6xl">
         <h2 className="t-h2 font-bold tracking-[-0.03em] text-gray-900">
-          The system the work sits in
+          Where my work fits in the health system
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-gray-600">
-          A treatment can fail at any handoff: who pays for it, who approves it,
-          who delivers it, and who needs it. My work sits across those handoffs.
+          A treatment can fail anywhere between the people who pay for it, approve
+          it, deliver it, and need it. I've worked in most of those places.
         </p>
 
         <motion.div

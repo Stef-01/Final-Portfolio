@@ -113,7 +113,7 @@ const TimelineRow = ({ role, expanded, pulse, onEnter }: TimelineRowProps) => {
                                             rel="noopener noreferrer"
                                             className="group/action inline-flex items-center gap-2 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] duration-150 hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
                                         >
-                                            Open case study
+                                            Read the case study
                                             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/action:translate-x-0.5 group-hover/action:-translate-y-0.5" />
                                         </a>
                                     ) : (
@@ -121,7 +121,7 @@ const TimelineRow = ({ role, expanded, pulse, onEnter }: TimelineRowProps) => {
                                             to={role.link}
                                             className="group/action inline-flex items-center gap-2 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] duration-150 hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
                                         >
-                                            Open case study
+                                            Read the case study
                                             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/action:translate-x-0.5 group-hover/action:-translate-y-0.5" />
                                         </Link>
                                     )}

@@ -12,39 +12,39 @@ import tliaTitle from "../assets/teaching/tlia-title.webp";
 
 const roleCards = [
   {
-    title: "Program architecture",
-    text: "Built the bootcamp as a staged curriculum that runs from curiosity mapping to a pitch-ready thesis.",
+    title: "How the bootcamp runs",
+    text: "I built it in stages. Students start by mapping what they're curious about, and they finish with a thesis that's ready to pitch.",
   },
   {
-    title: "Facilitation for creative savants",
-    text: "Entrepreneurship taught as a design discipline: lived context and creative strengths turned into testable opportunities.",
+    title: "Teaching creative savants",
+    text: "I taught entrepreneurship the way you'd teach design. Students looked at their own experience and creative strengths and found opportunities they could test.",
   },
 ];
 
 const methodCards = [
   {
-    title: "Curiosity to advantage",
+    title: "From curiosity to advantage",
     icon: Map,
     image: tliaCuriosityMap,
-    text: "Students map interests, strengths, and lived context first, so ideas start from a real advantage rather than a generic startup prompt.",
+    text: "Students map their interests, strengths, and life experience first. That way an idea starts from an advantage they really have, and nobody has to answer a generic startup prompt.",
   },
   {
     title: "Needs before ideas",
     icon: Search,
     image: tliaNeedsFinding,
-    text: "Learners study customer workflows, pain points, and unmet needs before locking onto a solution.",
+    text: "They study how customers work, what goes wrong, and what's missing before they settle on a solution.",
   },
   {
-    title: "Validation discipline",
+    title: "Test before you build",
     icon: Lightbulb,
     image: tliaPainScoring,
-    text: "Problems are scored by urgency and impact, then turned into hypotheses and fast tests before resources are committed.",
+    text: "Each problem gets a score for how urgent it is and how much it matters. Then it becomes a hypothesis and a quick test, before anyone commits real resources.",
   },
   {
-    title: "Pitch-ready synthesis",
+    title: "One clear pitch",
     icon: Presentation,
     image: tliaPitching,
-    text: "The bootcamp closes by pulling customer, problem, market, advantage, and economics into one pitch.",
+    text: "At the end, students bring the customer, the problem, the market, their advantage, and the economics together in a single pitch.",
   },
 ];
 
@@ -60,10 +60,10 @@ export function TeachingSection(): JSX.Element {
             transition={{ duration: 0.6 }}
           >
             <h2 className="max-w-3xl t-h2 font-bold tracking-[-0.03em] text-gray-900">
-              Teaching entrepreneurship like a design discipline
+              Teaching entrepreneurship the way you'd teach design
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-gray-600">
-              As Program Lead, I turned entrepreneurship from advice into a repeatable practice: observe real people, define the pain, test cheaply, and pitch clearly.
+              I led the program, and I wanted students to leave with something they could do again. They watch real people, name the pain, test it cheaply, and pitch it clearly.
             </p>
           </motion.div>
 
@@ -113,10 +113,10 @@ export function TeachingSection(): JSX.Element {
             className="self-start rounded-[28px] bg-white p-6 lg:sticky lg:top-28"
           >
             <h3 className="text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900 md:text-2xl">
-              From curiosity to a testable venture thesis
+              From a curiosity to a thesis you can test
             </h3>
             <p className="mt-4 text-base leading-relaxed text-gray-600">
-              The TLIA deck turns startup education into a sequence of hands-on exercises, from mapping identity to a pitch-ready thesis.
+              The TLIA deck is a series of hands-on exercises. It starts with who you are and ends with a thesis you could pitch.
             </p>
             <div className="mt-6 overflow-hidden rounded-2xl">
               <ImageWithFallback

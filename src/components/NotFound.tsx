@@ -12,13 +12,13 @@ export const NotFound = (): JSX.Element => {
                     This page doesn't exist.
                 </h1>
                 <p className="mt-4 text-base leading-relaxed text-gray-600">
-                    The link may be out of date, or the URL may have a typo.
+                    The link might be old, or there's a typo in the address.
                 </p>
                 <Link
                     to="/"
                     className="mt-8 inline-flex h-11 items-center justify-center rounded-full bg-gray-900 px-6 text-sm font-semibold text-white transition-[color,background-color,transform] active:scale-[0.97] hover:bg-gray-800"
                 >
-                    Return home
+                    Go to the homepage
                 </Link>
             </div>
         </div>

@@ -9,58 +9,57 @@ const education = [
     degree: "M.S. in Community Health and Prevention Research",
     institution: "Stanford University",
     period: "2025–2026",
-    detail: "GPA 4.075/4.3 · QUAD Fellow 2025–2026",
-    note: "Thesis: AI methods for pharmacogenomics-based prescribing in clinical practice. Advisor: Prof. Palaniappan.",
+    detail: "GPA 4.075/4.3, QUAD Fellow 2025–2026",
+    note: "My thesis looks at AI methods for gene-guided prescribing in clinical practice. Prof. Palaniappan is my advisor.",
   },
   {
     degree: "Doctor of Medicine",
     institution: "Macquarie University",
     period: "2023–2027",
-    detail: "Medical training",
-    note: "One-year break for the Stanford master’s degree.",
+    note: "I took a year off from medical school for the Stanford master’s degree.",
   },
   {
     degree: "Bachelor of Health Science with First Class Honours",
     institution: "Australian National University",
     period: "2019–2023",
     detail: "GPA 6.92/7.0",
-    note: "Population health, research methods, and health systems.",
+    note: "I studied population health, research methods, and health systems.",
   },
 ];
 
 const researchAreas = [
-  "AI methods for pharmacogenomics-based prescribing in clinical practice",
-  "Health-systems implementation for Indigenous Australians",
-  "Oculomics medical-device operations with Microsoft and Stanford Medicine HFTE",
-  "Medical-device regulation, innovation, and equity",
-  "AI biosecurity and synthetic-bioweapon detection",
+  "AI methods for gene-guided prescribing in clinical practice",
+  "How health systems deliver care to Indigenous Australians",
+  "Running oculomics devices in clinics, with Microsoft and Stanford Medicine HFTE",
+  "Medical device regulation, and what it does to innovation and equity",
+  "AI for biosecurity and for detecting synthetic bioweapons",
 ];
 
 const awards = [
   {
     title: "IIE QUAD Fellowship",
     period: "2024",
-    detail: "One of 100 scholars selected globally.",
+    detail: "One of 100 scholars chosen worldwide.",
   },
   {
     title: "MQ Equity Merit Scholarship",
     period: "2023",
-    detail: "One of two recipients in the Macquarie University Doctor of Medicine.",
+    detail: "One of two students in the Macquarie MD to receive it.",
   },
   {
     title: "Robert Menzies College Academic Scholarship",
     period: "2023",
-    detail: "Academic scholarship for university performance.",
+    detail: "An academic scholarship for my university results.",
   },
   {
     title: "ANU Chancellor’s Letter of Commendation",
-    period: "2020 & 2022",
-    detail: "For academic achievement at ANU.",
+    period: "2020 and 2022",
+    detail: "For my academic results at ANU.",
   },
   {
     title: "ANU Plus Award",
     period: "2022",
-    detail: "100 hours of volunteering and a reflective community-service program.",
+    detail: "For 100 hours of volunteering and a program of reflection on community service.",
   },
 ];
 
@@ -74,7 +73,7 @@ const expertise = [
   "Precision medicine",
   "Digital health",
   "Biosecurity",
-  "Medical-device regulation",
+  "Medical device regulation",
   "Systematic reviews",
   "Qualitative research",
 ];
@@ -93,11 +92,11 @@ export function Resume(): JSX.Element {
             transition={{ duration: 0.7, delay: 0.3, ease: EASE_OUT }}
           >
             <p className="mt-5 max-w-3xl text-lg leading-relaxed text-gray-900 md:text-xl">
-              Researcher, public servant, medical student, and builder.
+              I’m a researcher and medical student. I’ve worked in government, and I build health products.
             </p>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-gray-600 md:text-lg">
-              Precision medicine, implementation science, public policy, and
-              venture design.
+              Most of my work is in precision medicine, implementation science, public policy,
+              and new ventures.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -190,7 +189,7 @@ export function Resume(): JSX.Element {
 
           <section>
             <h2 className="mb-8 t-h2 font-bold tracking-[-0.03em] text-gray-900">
-              Methods and subject matter
+              Methods and subjects
             </h2>
             <div className="flex flex-wrap gap-3">
               {expertise.map((skill) => (

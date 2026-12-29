@@ -9,10 +9,10 @@ import {
   FileText,
   Search,
 } from "lucide-react";
+import { conferenceTalks, invitedTalks } from "../types/talks";
+import type { Talk } from "../types/talks";
 import {
-  conferences,
   googleScholarUrl,
-  presentations,
   Publication,
   publications,
   PublicationTopic,
@@ -28,6 +28,20 @@ const filters: Array<"All publications" | PublicationTopic> = [
 ];
 
 const normalize = (value: string) => value.toLocaleLowerCase().trim();
+
+const TalkRows = ({ talks }: { talks: Talk[] }) => (
+  <>
+    {talks.map((talk) => (
+      <li key={talk.topic} className="grid gap-2 py-4 md:grid-cols-[140px_1fr]">
+        <span className="text-sm font-medium text-gray-500">{talk.date}</span>
+        <div>
+          <p className="font-semibold leading-snug text-gray-900">{talk.topic}</p>
+          <p className="mt-1 text-sm text-gray-500">{talk.title}</p>
+        </div>
+      </li>
+    ))}
+  </>
+);
 
 const PublicationCard = ({
   publication,
@@ -235,7 +249,7 @@ export function PublicationsSection() {
               }}
               className="mt-4 rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2"
             >
-              Reset search and filters
+              Clear search and filters
             </button>
           </div>
         )}
@@ -243,7 +257,7 @@ export function PublicationsSection() {
         <div className="mt-20">
           <div className="mb-8">
             <h2 className="t-h2 font-bold tracking-[-0.03em] text-gray-900">
-              Work moving through the research pipeline
+              In progress, and talks
             </h2>
           </div>
 
@@ -274,25 +288,17 @@ export function PublicationsSection() {
                 <ChevronDown className="h-5 w-5 text-gray-400 transition-transform group-open:rotate-180" />
               </summary>
               <ul className="mt-3 divide-y divide-black/5">
-                {conferences.map((item) => (
-                  <li key={item} className="py-3 text-sm leading-relaxed text-gray-700 md:text-base">
-                    {item}
-                  </li>
-                ))}
+                <TalkRows talks={conferenceTalks} />
               </ul>
             </details>
 
             <details className="group rounded-[28px] bg-white p-5 md:p-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-semibold text-gray-900">
-                Invited and research presentations
+                Invited talks and grand rounds
                 <ChevronDown className="h-5 w-5 text-gray-400 transition-transform group-open:rotate-180" />
               </summary>
               <ul className="mt-3 divide-y divide-black/5">
-                {presentations.map((item) => (
-                  <li key={item} className="py-3 text-sm leading-relaxed text-gray-700 md:text-base">
-                    {item}
-                  </li>
-                ))}
+                <TalkRows talks={invitedTalks} />
               </ul>
             </details>
           </div>
