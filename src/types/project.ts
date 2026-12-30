@@ -150,7 +150,7 @@ export const projects: Project[] = [
     {
         id: "casa",
         title: "Casa",
-        subtitle: "A free app that plans your weeknight dinners. Local restaurants make the kits.",
+        subtitle: "A free app that plans weeknight dinners, with kits made by local restaurants.",
         brief: {
             role: "Founder and product lead",
             when: "2026, ongoing",
@@ -162,7 +162,7 @@ export const projects: Project[] = [
                 { title: "Restaurants have the time", text: "They'd use the slow hours between lunch and dinner, so Casa doesn't need a kitchen of its own." },
             ],
         },
-        description: "Casa is a free app, an AI layer, and a restaurant operating system that run as one service. It learns what a household likes and suggests meals people will really cook. Restaurants get the planning software they need to make kits on a regular schedule.",
+        description: "Casa is a free app, an AI layer, and a restaurant operating system working together as one service. It learns what a household likes and suggests meals people will really cook. Restaurants get the planning software they need to make kits on a regular schedule.",
         image: casaPitchCover,
         heroFit: "contain",
         heroAspect: "16/9",
@@ -171,7 +171,7 @@ export const projects: Project[] = [
         client: "Pre-seed venture concept",
         duration: "2026 · ongoing",
         tools: ["Service blueprinting", "Consumer journey mapping", "Preference graph design", "AI and ML product architecture", "Recommendation systems", "Restaurant workflow design", "Marketplace business modeling", "Clinician referral pathway"],
-        outcome: "A full product design: the app, the AI layer, how restaurants run it, and how the marketplace earns money.",
+        outcome: "I did the full product design: the app, the AI layer, how restaurants run it, and how the marketplace earns money.",
         stats: [
             { label: "For households", value: "Meal planning, pantry help, guided cooking" },
             { label: "The AI", value: "Preferences, ranking, trends, forecasting" },
@@ -179,9 +179,9 @@ export const projects: Project[] = [
             { label: "How it earns", value: "Meal kits, B2B services, restaurant software" },
         ],
         highlights: [
-            { title: "Start where dinner goes wrong", text: "Good intentions usually give out around dinnertime. People are tired, they still have to shop and cook, and they aren't sure what counts as healthy. Casa starts there." },
-            { title: "One service with three parts", text: "The app, the restaurant system, and the product studio all run on the same AI layer, so they don't drift into separate products." },
-            { title: "Both sides learn", text: "Every order or skipped meal teaches Casa what a household wants. Restaurants see the same signals as steadier demand." },
+            { title: "Start where dinner goes wrong", text: "People usually mean to eat well until dinnertime comes around and they're tired, with the shopping and cooking still to do and no clear idea of what counts as healthy. That's the moment I designed Casa for." },
+            { title: "Three parts that share one brain", text: "The app, the restaurant system, and the product studio all sit on the same AI layer, because I didn't want them drifting into three separate products." },
+            { title: "Both sides learn", text: "When someone orders a meal or skips one, Casa gets a better idea of what that household wants, and restaurants see the same signals as steadier demand." },
         ],
         sections: [
             {
@@ -195,54 +195,53 @@ export const projects: Project[] = [
             {
                 title: "Making culinary medicine usable",
                 body: [
-                    "The app has recipes informed by practitioners, step-by-step cooking help, and a pantry tracker. There are also kits prepared by restaurants. People pick what suits the night: learn a dish, save a shopping trip, or order a matched kit.",
-                    "Health guidance and meal planning stay free. People only pay when they want someone else to do the prep.",
+                    "Inside the app there are recipes informed by practitioners, step-by-step help while you cook, a pantry tracker, and kits prepared by restaurants. Some nights you might want to learn a dish, and on others you'd rather skip the shopping trip or order a kit that's been matched to you.",
+                    "I kept health guidance and meal planning free, so people only pay when they want someone else to do the prep.",
                 ],
                 media: { src: casaSolutionPillars, alt: "Casa solution architecture showing health-optimized recipes, guided cooking, smart pantry, and meal kits", caption: "What people get: trusted recipes, help with cooking, a smart pantry, and meal kits.", fit: "contain", aspect: "16/9" },
             },
             {
                 title: "Understand, match, deliver",
                 body: [
-                    "There are three steps. Casa first learns about a household's diet, tastes, routine, and meal plans. An AI agent then ranks meals and restaurant kits against that. After that people either cook with guidance or get the kit, once or on a subscription.",
-                    "None of this needs technical language on screen. If the AI is working, people just see a better suggestion and know what to do next.",
+                    "There are three steps. First Casa learns about a household's diet, tastes, routine, and meal plans, and then an AI agent ranks meals and restaurant kits against what it knows. After that, people either cook with guidance or get the kit, once or on a subscription.",
+                    "I didn't want any of this to need technical language on screen. If the AI is doing its job, people just get a better suggestion and know what to do next.",
                 ],
                 media: { src: casaUnderstandMatchDeliver, alt: "Casa experience flow from understanding a user to matching meals and delivering meal kits", caption: "Three steps for the user: understand, match, and deliver.", fit: "contain", aspect: "16/9" },
             },
             {
                 title: "What sits behind the app",
                 body: [
-                    "The app is the part people see. Behind it, the restaurant system handles build sheets, batch plans, labels, and analytics. A product studio keeps recipes, nutrition data, and packaging consistent.",
-                    "I mapped these parts together because they depend on each other. There's no point recommending a meal that a kitchen can't make the same way twice.",
+                    "Most of Casa sits behind the app that people see. There's a restaurant system for the build sheets, batch plans, labels, and analytics, and I added a product studio so that recipes, nutrition data, and packaging stay consistent.",
+                    "I mapped all of these parts together, since each depends on the others. There's no point recommending a meal, for example, if the kitchen can't make it the same way twice.",
                 ],
                 media: { src: casaProductStack, alt: "Casa product stack showing the consumer app, AI intelligence layer, restaurant OS, and product studio", caption: "The four layers, from the app down to the systems that make and pack the kits.", fit: "contain", aspect: "16/9" },
             },
             {
                 title: "How the AI learns",
                 body: [
-                    "A language model turns loose descriptions of taste into structured preferences. Ranking models then put the kits someone is likely to want, and finish, at the top. Agents watch demand and food trends and pass what they find to restaurants.",
-                    "All of it feeds one preference graph: meal plans, orders, subscriptions, repeat kits, and recipe redesign sprints. Each order or skip can improve the next suggestion.",
+                    "People tend to be vague about what they like to eat, so I have a language model turn what they say into structured preferences. From there it's up to ranking models to put the kits someone is likely to want, and finish, at the top. Agents keep an eye on demand and food trends too, and restaurants hear about what they find. It all goes into one preference graph, from meal plans and orders to subscriptions, repeat kits, and recipe redesign sprints. If you order something or skip it, that can improve what Casa suggests to you next.",
                 ],
                 media: { src: casaAiIntelligenceLoop, alt: "Casa AI intelligence loop connecting meal planning, personalization, trend signals, orders, and restaurant recipe redesign", caption: "How signals from households and restaurants feed into the next round of suggestions.", fit: "contain", aspect: "16/9" },
             },
             {
                 title: "Adding supply without building kitchens",
                 body: [
-                    "Restaurants already have the staff, equipment, and ingredients. They're busiest at lunch and dinner, which leaves hours in between when the kitchen is underused.",
-                    "Casa would use some of those hours to make kits. Restaurants get a possible second income, and Casa can grow through local partners instead of paying for a central kitchen.",
+                    "Restaurants already have the staff, the equipment, and the ingredients, and they're busiest at lunch and dinner, so there are hours in between when the kitchen is underused.",
+                    "Casa would use some of those hours to make kits. Restaurants would get a possible second income out of it, and Casa could grow through local partners without having to pay for a central kitchen.",
                 ],
                 media: { src: casaRestaurantCapacity, alt: "Casa capacity model showing meal-kit preparation between restaurant lunch and dinner peaks", caption: "Kit prep fits into the quiet hours between lunch and dinner.", fit: "contain", aspect: "16/9" },
             },
         ],
         caseStudy: {
             question: "How can culinary medicine work on a busy weeknight, using kitchens that already exist?",
-            framing: "Tired households and underused restaurant kitchens looked like two halves of one problem. So I designed for both: personal guidance and a simple path through the app on one side, and on the other the software local kitchens need to keep up with it.",
+            framing: "By dinnertime people at home are tired, and there are restaurants nearby with kitchens that aren't busy for part of the day. I thought one could help the other. Casa gives households guidance that suits them and an app that's simple to get through, and it gives local kitchens the software to keep up.",
             processHeading: "From a bad weeknight to a business model",
-            processSummary: "I started with the household problem and worked out to a service with two sides. Then I checked whether the product, the deliveries, and the numbers could hold each other up.",
+            processSummary: "I began with the household and worked outward from there to the kitchens. Once I had both sides I went back through it all to see if the product, the deliveries, and the numbers could hold each other up.",
             steps: [
                 {
                     title: "Find where dinner breaks down",
-                    rationale: "Finding a recipe, trusting it, shopping, and cooking are usually treated as separate tasks. At home they feel like one long slog.",
-                    execution: "I mapped the whole evening and looked for the moment when good intentions turn into an expensive takeaway with who knows what in it.",
+                    rationale: "Finding a recipe, trusting it, shopping, and cooking are usually treated as separate tasks, but when you're the one at home doing them it feels like one long slog.",
+                    execution: "I mapped out the whole evening because I wanted to find the moment when good intentions turn into an expensive takeaway with who knows what in it.",
                 },
                 {
                     title: "Turn it into three steps",
@@ -251,8 +250,8 @@ export const projects: Project[] = [
                 },
                 {
                     title: "Let it learn from real choices",
-                    rationale: "A sign-up quiz goes stale. Suggestions have to improve from what people choose, skip, order, and finish.",
-                    execution: "I mapped how a language model reads preferences, how kits get ranked, how agents spot trends, and how the preference graph ties household behavior to restaurant decisions.",
+                    rationale: "People's answers to a sign-up quiz go stale pretty quickly, so the suggestions have to improve from what they choose, skip, order, and finish.",
+                    execution: "I mapped how a language model reads preferences, how kits get ranked, and how agents spot trends, and then how the preference graph ties what households do to what restaurants decide.",
                 },
                 {
                     title: "Make sure kitchens can deliver",
@@ -261,8 +260,8 @@ export const projects: Project[] = [
                 },
                 {
                     title: "Keep the guidance free",
-                    rationale: "Charging for basic advice would shut people out. It would also cost Casa the preference data it needs to match meals well.",
-                    execution: "The app stays free. Income could come from regular kits, services for suppliers and brands, and restaurant software. Clinician referrals are the first way in, because people trust them.",
+                    rationale: "If Casa charged for basic advice it would shut people out, and then it wouldn't have the preference data it needs to match meals well.",
+                    execution: "I kept the app free, and the income could come from regular kits, services for suppliers and brands, and restaurant software. Clinician referrals would be the first way in, since people trust their clinicians.",
                 },
             ],
         },
@@ -277,26 +276,26 @@ export const projects: Project[] = [
     {
         id: "swaad",
         title: "SWAAD",
-        subtitle: "Meal plans for Indian vegetarian families managing diabetes, made from food they already cook.",
+        subtitle: "Meal plans for Indian vegetarian families managing diabetes.",
         brief: {
             role: "Product lead, designer, and researcher",
             when: "Ongoing",
             with: "Members of the Indian community in Logan",
             result: "A working prototype with a meal planner, games, and a produce explorer.",
             points: [
-                { title: "Most diet advice assumes Western food", text: "SWAAD starts with what these families already buy and cook." },
-                { title: "You learn as you go", text: "You pick things up from the meals, the swaps, and the games." },
-                { title: "It does the counting", text: "SWAAD works out the glycemic load, fiber, and sodium. You just pick from a few options." },
+                { title: "It starts with their own food", text: "SWAAD works from what these families already buy and cook." },
+                { title: "You learn as you go", text: "People pick things up from the meals, the swaps, and the games." },
+                { title: "It does the counting", text: "It works out the glycemic load, fiber, and sodium, so all you do is pick from a few options." },
             ],
         },
-        description: "SWAAD connects local produce with meals that suit people managing diabetes, and it teaches through play.",
+        description: "SWAAD connects local produce with meals that suit people managing diabetes, and it teaches people as they play.",
         image: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=2070&auto=format&fit=crop",
         tags: ["Health Tech", "Nutrition", "Community Health"],
         role: "Product lead, UX designer, and public health researcher",
         client: "My own venture, built with members of the Indian community in Logan",
         duration: "Ongoing; the first design took 4 months",
         tools: ["Figma", "React", "Supabase", "OpenAI API", "Airtable"],
-        outcome: "A concept and working prototype that pair meal planning for this community with interactive lessons on chronic disease.",
+        outcome: "So far I have a concept and a working prototype that pair meal planning for this community with interactive lessons on chronic disease.",
         popout: {
             url: "https://bud-hub-29-10.vercel.app/",
             heading: "Try SWAAD yourself",
@@ -312,23 +311,23 @@ export const projects: Project[] = [
             { label: "Approach", value: "Behavior change designed for one culture" },
         ],
         highlights: [
-            { title: "Starts with real kitchens", text: "It begins with how families shop, cook, and talk about health, and leaves generic Western diet advice aside." },
-            { title: "You learn by using it", text: "There's no separate lesson section. People pick things up from the meals they choose, the swaps they make, and the games." },
-            { title: "Local and affordable", text: "Produce, prices, and recipes are matched to what a household can really buy. Abstract health targets stay in the background." },
+            { title: "Starts with real kitchens", text: "Generic Western diet advice isn't much use to these families, so I started from how they shop and cook and how they talk about health." },
+            { title: "Learning by doing", text: "I didn't add a lesson section, because you'll pick things up anyway from choosing a meal, making a swap, or playing one of the games." },
+            { title: "Local food at local prices", text: "The recipes only use produce a household can really buy, at prices they can pay, and if there's a health target behind a suggestion it stays in the background." },
         ],
         sections: [
             {
                 title: "The problem",
                 body: [
-                    "People with diabetes or hypertension get told to “eat better” all the time. The advice is often generic, culturally distant, and no help with what's sold or affordable nearby.",
-                    "In Indian vegetarian households in Logan, food choices depend on family habits, what's in the shops, time, money, and the comfort of familiar dishes. Few nutrition apps take any of that seriously.",
+                    "If you have diabetes or hypertension you get told to “eat better” all the time. Often the advice is generic, comes from a different food culture, and doesn't help with what's sold or affordable nearby.",
+                    "In Indian vegetarian households in Logan, what people eat depends on family habits, what's in the shops, time, money, and the comfort of familiar dishes. Few nutrition apps take any of that seriously.",
                 ],
             },
             {
                 title: "What SWAAD does",
                 body: [
-                    "SWAAD puts produce, recipes, and short interactive lessons in one app that feels at home in the culture. The aim is better choices without anyone feeling judged or treated like a patient.",
-                    "Underneath, it looks at glycemic load, fiber quality, sodium, and how a meal is put together. People don't see those terms. They see simple choices.",
+                    "I wanted produce, recipes, and short interactive lessons to be in one app, and I wanted that app to feel at home in the culture. The aim is that people make better choices and don't feel judged or treated like patients while they do it.",
+                    "It still works out glycemic load, fiber quality, sodium, and how a meal is put together, but I don't show people those terms, only simple choices.",
                 ],
             },
             {
@@ -350,7 +349,7 @@ export const projects: Project[] = [
     {
         id: "nourish-meal-explorer",
         title: "NOURISH Meal Pairer AI",
-        subtitle: "Tell it what you're having, and it suggests sides to balance the plate.",
+        subtitle: "Suggests sides that balance the meal you're having.",
         brief: {
             role: "Concept, design, and code",
             when: "In development",
@@ -363,7 +362,7 @@ export const projects: Project[] = [
                 { title: "It looks at the whole plate", text: "It won't judge a plate until the vegetables, protein, and carbs are all on it." },
             ],
         },
-        description: "I built this from start to finish: the idea, the AI-assisted pairing, the interaction design, accessibility, and the code. It currently runs on placeholder recipes while the NOURISH team prepares a reviewed library for launch.",
+        description: "I built this from start to finish, including the idea, the AI-assisted pairing, the interaction design, the accessibility work, and the code. For now it runs on placeholder recipes while the NOURISH team gets a reviewed library ready for launch.",
         image: nourishGeneratedPairing,
         heroFit: "contain",
         heroAspect: "8/5",
@@ -372,7 +371,7 @@ export const projects: Project[] = [
         client: "NOURISH · Stanford Medicine",
         duration: "In development; release planned in the coming months",
         tools: ["Human-centered design", "Nutrition research synthesis", "Low-health-literacy design", "Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Fuse.js", "Accessible interaction design"],
-        outcome: "I came up with the concept, built the working version, and handed it over. A technical specialist is now embedding it in the Stanford Medicine NOURISH site.",
+        outcome: "I handed over the working version, and a technical specialist is embedding it in the Stanford Medicine NOURISH site now.",
         links: [
             { label: "Try it live", url: "https://nourish-meal-explorer.vercel.app/" },
             { label: "Source code", url: "https://github.com/Stef-01/nourish-meal-explorer" },
@@ -392,52 +391,51 @@ export const projects: Project[] = [
             { label: "Status", value: "Works now; reviewed recipes still to come" },
         ],
         highlights: [
-            { title: "Keep the dish people came for", text: "The main dish stays put and everything else is built around it. People shouldn't have to choose between their culture and their health." },
-            { title: "Less to decode", text: "Example searches, food photos, and short labels do the job that nutrient tables usually do. Sides can be swapped in place, and extra detail opens only if you ask for it." },
-            { title: "Judge the whole plate", text: "Nothing is assessed until the vegetables, protein, and carbohydrates are all there. That makes the advice easier to explain, and easier to follow." },
+            { title: "Keep the dish people came for", text: "Nobody should have to choose between their culture and their health, so the app never touches the main dish and builds everything else around it." },
+            { title: "Less to decode", text: "Where you'd usually get a nutrient table there are example searches, food photos, and short labels, and the extra detail stays closed until you ask for it. If you don't like a side you can change it right there." },
+            { title: "Judge the whole plate", text: "A half-finished plate doesn't get assessed. The advice is easier to explain, and to follow, once the vegetables, protein, and carbohydrates are all there." },
         ],
         sections: [
             {
                 title: "The problem",
                 body: [
-                    "Many nutrition apps open with restrictions, a generic meal plan, or swaps nobody recognizes. That puts people off straight away if they want practical help and still want to eat the food that matters to them.",
-                    "So the question changes from “What should I stop eating?” to “What can I add to the meal I already know?” It's a small, concrete task, and it doesn't feel like a lecture.",
+                    "When you open a lot of nutrition apps you're met with restrictions, a generic meal plan, or swaps you don't recognize. If you came for practical help and still want to eat the food that matters to you, it's easy to give up at that point.",
+                    "I'd rather ask “What can I add to the meal I already know?” than “What should I stop eating?” It's a small thing you can do right now, and nobody's lecturing you.",
                 ],
             },
             {
                 title: "Designing for every level of health literacy",
                 body: [
-                    "I used a human-centered process in the style of the Stanford d.school. I started with how people really eat, narrowed it to one decision, and prototyped the smallest version that made sense. Then I used the working app to find where people needed more explanation or more control.",
-                    "The app asks people to recognize things, not remember them. There's one decision at a time, in everyday words, with pictures of the plate. The nutrition reasoning is there for anyone who wants it, but you don't have to read a dashboard before you can act.",
+                    "I used a human-centered process in the style of the Stanford d.school, so I started with how people really eat, narrowed it to one decision, and then prototyped the smallest version that made sense. When I had a working app I could see where people needed more explanation or more control. The app asks you to recognize things, because that's easier than having to remember them, and it gives you one decision at a time, in everyday words, with pictures of the plate. The nutrition reasoning is there if you want it, though you don't have to read a dashboard before you can act.",
                 ],
             },
             {
                 title: "How it works",
                 body: [
-                    "You start with a dish you know. The app suggests sides that belong with it, and you can look into any of them or swap one out. The rest of the plate stays as it was.",
-                    "Once the plate is complete, a simple view shows the balance of vegetables, protein, and carbohydrates. You can download the result, copy it, or share it.",
+                    "You start with a dish you know, and the app suggests sides that belong with it. You can look into any of them or swap one out, and the rest of the plate stays as it was.",
+                    "When the plate is complete you get a simple view of how the vegetables, protein, and carbohydrates balance out, which you can download, copy, or share.",
                 ],
             },
             {
                 title: "What I built",
                 body: [
-                    "The idea was mine, and so were the information architecture, the pairing flow, the responsive interface, and the content model for meals and sides. I wrote the whole application too.",
-                    "It's built with Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Fuse.js, and structured pairing data. Cards and dialogs work from the keyboard, you can always see what's in focus, and controls are labeled for screen readers. It adapts to any screen size and respects reduced-motion settings.",
+                    "The idea was mine, and I also did the information architecture, the pairing flow, the responsive interface, and the content model for meals and sides, and wrote the whole application.",
+                    "It's built with Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Fuse.js, and structured pairing data. Cards and dialogs work from the keyboard, you can always see what's in focus, and the controls have labels for screen readers. It adapts to any screen size, and if you've asked your device for reduced motion it respects that.",
                 ],
             },
             {
                 title: "Where it stands",
                 body: [
-                    "The app works, but the recipes and supporting data are placeholders for testing the interaction, the content layout, and the pairings. Before release the NOURISH team will replace them with reviewed recipes and program content.",
-                    "A technical specialist is doing the behind-the-scenes work of embedding it in the Stanford Medicine NOURISH website. My part was the concept, the design, and the code. There's no evidence yet on clinical validation, health outcomes, or how many people will use it.",
+                    "The app works, though for now the recipes and the data behind it are placeholders, which was enough to test the interaction, the content layout, and the pairings. The NOURISH team will replace those with reviewed recipes and program content before release.",
+                    "I did the concept, the design, and the code, and a technical specialist is now embedding it in the Stanford Medicine NOURISH website. There's no evidence yet on clinical validation or health outcomes, and we don't know how many people will use it.",
                 ],
             },
         ],
         caseStudy: {
             question: "Can AI improve a familiar meal without strange substitutions or nutrition expertise?",
-            framing: "My answer was to leave the main dish alone, offer sides people can change their minds about, and talk about balance only once the whole plate is visible. That one rule shaped the code, the layout, the pairing logic, and the accessibility work.",
+            framing: "I thought it could, as long as it left the main dish alone. So the app offers sides, which people can swap if they change their minds, and it doesn't bring up balance until the whole plate is there to look at. That rule shaped the pairing logic and the code but also the layout and the accessibility work.",
             processHeading: "From a familiar meal to a plate you can explain",
-            processSummary: "At each stage I turned a nutrition principle into a product decision, then into working software. This covers the reasoning and what I did myself.",
+            processSummary: "Every stage had a nutrition principle that I had to turn into a product decision and then into working software. I've written down the reasoning below, and what I did myself.",
             steps: [
                 {
                     title: "Start with the meal people already choose",
@@ -446,8 +444,8 @@ export const projects: Project[] = [
                 },
                 {
                     title: "Turn “eat healthier” into one decision",
-                    rationale: "“Eat healthier” is hard to act on. Picking sides is specific, easy to undo, and far simpler than rebuilding a whole diet.",
-                    execution: "I gave the product one job: take a familiar main and find sides that make the plate more balanced and still go together.",
+                    rationale: "“Eat healthier” is hard to act on, but picking sides is specific and easy to undo, and it's far simpler than rebuilding a whole diet.",
+                    execution: "I gave the product one job, which is to take a main you know and find sides that make the plate more balanced and still go together.",
                 },
                 {
                     title: "Explain things at the moment of choice",
@@ -456,13 +454,13 @@ export const projects: Project[] = [
                 },
                 {
                     title: "Look at the whole plate",
-                    rationale: "A meal is good or bad as a whole. Vegetables, protein, and carbohydrates mean more together than as three separate scores.",
-                    execution: "I designed and built the plate-balance view, its three-part legend, the written explanation, and the step from pairing to checking.",
+                    rationale: "A meal is good or bad as a whole, so vegetables, protein, and carbohydrates mean more together than they do as three separate scores.",
+                    execution: "I designed and built the plate-balance view with its three-part legend and written explanation, and the step that takes you there from the pairing.",
                 },
                 {
                     title: "Make it ready to hand over",
-                    rationale: "A good-looking prototype still has to work on a phone and from a keyboard. It also needs realistic content and a way into the institution that will run it.",
-                    execution: "I finished the responsive app with accessible controls, reduced-motion support, and shareable results. Then I set up the repository and deployment and handed it over for Stanford Medicine to embed.",
+                    rationale: "Even a good-looking prototype has to work on a phone and from a keyboard. It also needs realistic content and a way into the institution that's going to run it.",
+                    execution: "I finished the responsive app, with accessible controls, reduced-motion support, and results you can share. Then I set up the repository and the deployment and handed it over for Stanford Medicine to embed.",
                 },
             ],
         },
@@ -478,7 +476,7 @@ export const projects: Project[] = [
     {
         id: "pgx-llm-copilot",
         title: "Pharmacogenomics LLM Copilot",
-        subtitle: "An AI assistant that helps clinicians prescribe by a patient's genes. 2nd in the US at Harvard HSIL.",
+        subtitle: "An AI assistant that helps clinicians prescribe by a patient's genes.",
         brief: {
             role: "GenieRX team leader, then director",
             when: "April–June 2025",
@@ -490,14 +488,14 @@ export const projects: Project[] = [
                 { title: "The clinician decides", text: "Each suggestion shows where it came from, so a clinician can check it or ignore it." },
             ],
         },
-        description: "It turns a patient's genotype into safer prescribing for common medications. Five of us built it at the Harvard HSIL hackathon and then took it through the lab's Venture Incubation Program. It rests on Stanford research into prescribing with CPIC guidelines.",
+        description: "GenieRX takes a patient's genotype and turns it into safer prescribing for common medications. I led the team of five that built it at the Harvard HSIL hackathon.",
         image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop",
         tags: ["Pharmacogenomics", "Clinical Decision Support", "LLM"],
         role: "GenieRX team leader, later director (Harvard HSIL); researcher in pharmacogenomic decision support (Stanford Medicine)",
         client: "Harvard Health Systems Innovation Lab · Stanford Medicine",
         duration: "Hackathon and venture incubation; Stanford research ongoing",
         tools: ["LLM prompting", "CPIC guideline logic", "Clinical workflow mapping", "Figma"],
-        outcome: "I led a team of five to 2nd nationally and 7th of 3,500 teams worldwide, then directed GenieRX through the HSIL Venture Incubation Program. The clinical workflow draws on Stanford research into prescribing with CPIC guidelines.",
+        outcome: "We came 2nd nationally and 7th of 3,500 teams worldwide, and after that I directed GenieRX through the lab's Venture Incubation Program. The clinical workflow draws on Stanford research into prescribing with CPIC guidelines.",
         stats: [
             { label: "Recognition", value: "2nd in the US, 7th of 3,500 teams worldwide" },
             { label: "Team", value: "Five people" },
@@ -505,9 +503,9 @@ export const projects: Project[] = [
             { label: "Built on", value: "CPIC guidelines and Stanford research on LLM decision support" },
         ],
         highlights: [
-            { title: "The gap", text: "Pharmacogenomic guidance exists. It's scattered, though, and hard to use when you're prescribing against the clock." },
-            { title: "2nd in the US", text: "The judges at Harvard HSIL placed us 2nd nationally and 7th of 3,500 teams worldwide. That got us into the Venture Incubation Program." },
-            { title: "Built on research", text: "It comes out of Stanford work on prescribing with CPIC guidelines and getting pharmacogenomics into everyday clinic work." },
+            { title: "Hard to use in the moment", text: "There's already good guidance on pharmacogenomics, but it's scattered and hard to use when you're prescribing against the clock." },
+            { title: "2nd in the US", text: "We came 2nd nationally and 7th of 3,500 teams worldwide at Harvard HSIL, which got us into the Venture Incubation Program." },
+            { title: "Built on research", text: "It comes out of Stanford work on prescribing with CPIC guidelines and on getting pharmacogenomics into everyday clinic work." },
         ],
         sections: [
             {
@@ -520,8 +518,8 @@ export const projects: Project[] = [
             {
                 title: "How it works",
                 body: [
-                    "One screen shows the patient's context, the pharmacogenomic evidence, and a recommended action.",
-                    "Every recommendation shows its source and where the trade-offs in dose or drug choice are. The clinician can trust it or override it.",
+                    "On one screen the clinician can see the patient's context, the pharmacogenomic evidence, and a recommended action.",
+                    "They can also see where each recommendation came from and what they'd be trading off in dose or drug choice, and if they don't agree they can override it.",
                 ],
             },
             {
@@ -542,7 +540,7 @@ export const projects: Project[] = [
     {
         id: "neuragility-xr-prehab",
         title: "NeurAgility XR Prehab",
-        subtitle: "A headset and a wearable muscle sensor that coach people through prehab. We won Social Good at Stanford XR.",
+        subtitle: "A headset and a muscle sensor that coach people through prehab.",
         brief: {
             role: "Team lead: concept, interaction design, and build",
             when: "48 hours, 2024",
@@ -555,7 +553,7 @@ export const projects: Project[] = [
                 { title: "No charts to read", text: "The scene shows you what to do next, so you never have to read a biosignal chart." },
             ],
         },
-        description: "Sensors show people which muscles are working, and an XR world turns repetitive exercise into a task with a goal. It's still a hackathon prototype and hasn't been clinically validated.",
+        description: "Sensors show people which muscles are working, and an XR world turns repetitive exercise into a task with a goal. It's still a hackathon prototype and nobody has validated it clinically yet.",
         image: neuragilityHero,
         heroFit: "contain",
         heroAspect: "16/9",
@@ -564,7 +562,7 @@ export const projects: Project[] = [
         client: "Stanford XR Hack the Bay",
         duration: "48-hour hackathon, 2024",
         tools: ["XR prototyping", "Wearable biosignal feedback", "Movement-based interaction design", "Rapid prototyping"],
-        outcome: "Won the Social Good category at Stanford XR Hack the Bay.",
+        outcome: "We won the Social Good category at Stanford XR Hack the Bay with it.",
         stats: [
             { label: "Recognition", value: "Social Good winner, Stanford XR Hack the Bay" },
             { label: "What it is", value: "A wearable sensor plus an XR exercise" },
@@ -572,53 +570,53 @@ export const projects: Project[] = [
             { label: "Images below", value: "Stills from our submitted demo video" },
         ],
         highlights: [
-            { title: "Signals you can see", text: "People see their own muscle activation and movement. It isn't hidden in the equipment." },
+            { title: "You see your own signal", text: "Most equipment hides the signal, but here people can see their own muscle activation and movement." },
             { title: "Exercise with a goal", text: "The XR world gives repetitive prehab targets to reach and progress to see." },
-            { title: "What it isn't", text: "This is a winning hackathon concept with a working demo. We don't claim it's been clinically validated or deployed." },
+            { title: "What it isn't", text: "We won a hackathon with this concept and the demo works, but we don't claim it's been clinically validated or deployed." },
         ],
         sections: [
             {
                 title: "The problem",
                 body: [
-                    "Prehab is hard to keep up. Feedback comes late, means little, or needs a specialist to explain it.",
-                    "NeurAgility shows people their own movement and muscle activation, then turns that signal into an XR task. It should feel like getting somewhere, not like doing what you're told.",
+                    "It's hard to keep up with prehab when the feedback comes late, doesn't mean much to you, or needs a specialist to explain it.",
+                    "NeurAgility shows people their own movement and muscle activation and then turns that signal into something to do in XR. It should feel like you're getting somewhere.",
                 ],
             },
             {
                 title: "How it works",
                 body: [
-                    "A wearable picks up the signal and drives the XR world. The signal view proves that movement is being measured, and the scene gives it a purpose.",
-                    "Nobody has to read raw biosignals. The prototype turns them into a training loop with a goal you can see.",
+                    "The wearable picks up the signal, and that's what drives the XR world. There's a view of the signal to prove that movement is being measured, and then a scene that gives the movement a purpose.",
+                    "I don't think anyone should have to read raw biosignals to do their prehab, so the prototype turns them into a training loop with a goal you can see.",
                 ],
             },
             {
                 title: "Why it works",
                 body: [
-                    "It answers a clinical need with signals people can trust and a reason to keep going. The headset isn't the point.",
-                    "The XR part supports precise movement practice, so it sits closer to a care workflow than to a game.",
+                    "The headset isn't really the point. What matters is that people can trust the signals and have a reason to keep going, because that's the clinical need.",
+                    "It's closer to a care workflow than to a game, since we used XR to support precise movement practice.",
                 ],
             },
         ],
         caseStudy: {
             question: "Can XR make prehab clearer and more motivating, without asking people to read biosignal data?",
-            framing: "There are two views. One is the evidence, which shows what the body is doing. The other is the task, which turns movement into action. Keeping them apart makes the prototype believable as health tech and still easy to follow.",
+            framing: "There are two views, one for the evidence of what your body is doing and one for the task that turns movement into action. That makes the prototype believable as health tech, and it's still easy to follow.",
             processHeading: "From movement data to something you can feel",
-            processSummary: "We began with why people give up on prehab. Then we worked through capturing the signal, making the feedback readable, and building a demo that runs.",
+            processSummary: "We began with why people give up on prehab. Capturing the signal came after that, then making the feedback readable, and last of all a demo that runs.",
             steps: [
                 {
                     title: "Treat prehab as a feedback problem",
-                    rationale: "People stop when they can't tell if they're doing a movement well or why repeating it matters.",
-                    execution: "We built NeurAgility for precision prehab, not general fitness. Its main promise is clearer feedback and guided repetition.",
+                    rationale: "People stop when they can't tell if they're doing a movement well, or why it matters that they repeat it.",
+                    execution: "So we built NeurAgility for precision prehab and left general fitness alone. Its main promise is clearer feedback and guided repetition.",
                 },
                 {
                     title: "Show the muscle working",
-                    rationale: "In a health prototype, people have to see that their real movement is being sensed. A live signal helps them believe it.",
-                    execution: "Our demo shows the wearable setup and how the signal changes between baseline and activation.",
+                    rationale: "People need to see that a health prototype is sensing their real movement, and a live signal helps them believe it.",
+                    execution: "Our demo shows the wearable setup and how the signal changes when you go from baseline to activation.",
                 },
                 {
                     title: "Turn the signal into a task",
-                    rationale: "Raw data helps experts. Everyone else needs a goal, cues in the scene, and feedback that matches the movement they're making.",
-                    execution: "We built the demo around the step from a technical readout to training inside a 3D world.",
+                    rationale: "If you're not an expert, raw data doesn't help much, and you need a goal, cues in the scene, and feedback that matches the movement you're making.",
+                    execution: "So the demo is built around the step from a technical readout to training inside a 3D world.",
                 },
                 {
                     title: "Make it play without losing the point",
@@ -681,84 +679,80 @@ export const projects: Project[] = [
             { label: "What we delivered", value: "A revenue model, an awareness paper, and an action plan" },
         ],
         highlights: [
-            { title: "The rollout, not the algorithm", text: "Accuracy wasn't the hardest question. We asked what has to change for people, workflows, data, and incentives before AI screening works in routine care." },
-            { title: "Who gains and who does the work", text: "Patients, primary care teams, eye specialists, health systems, payers, Microsoft, and Topcon each get something different out of it. They each take on different work too." },
-            { title: "From research to decisions", text: "What we learned became a revised care pathway, cost scenarios, priorities for adoption, and a staged action plan." },
+            { title: "The rollout is the hard part", text: "Accuracy matters, but a scan can be accurate and still not get used, so we asked what has to change for the people, the workflows, the data, and the incentives before AI screening works in routine care." },
+            { title: "Everyone has different work to do", text: "We looked at what patients would get out of it, and also primary care teams, eye specialists, health systems, payers, Microsoft, and Topcon, and what work each of them would have to take on." },
+            { title: "From research to decisions", text: "We used what we learned to revise the care pathway and to work out cost scenarios, and then we put the priorities for adoption into a staged action plan." },
         ],
         sections: [
             {
                 title: "The need",
                 body: [
-                    "Diabetic retinopathy causes a lot of preventable blindness. Our research still found a lasting gap in screening, and much lower access for rural and underserved people. Whether AI could detect the disease wasn't the problem. The open question was whether the health system could reach people early enough and get them treated.",
-                    "Healthcare from the Eye (HFTE) joins non-invasive retinal imaging with AI that sorts patients by risk, and it keeps patients involved. So the product is more than a camera in a clinic. It runs through cloud infrastructure, graded results, the electronic health record, consultation, referral, and follow-up.",
+                    "A lot of the blindness diabetic retinopathy causes could be prevented. Our research still found a lasting gap in screening, and much lower access for rural and underserved people. AI can detect the disease, so that wasn't what worried us. What we wanted to know was whether the health system could reach people early enough and get them treated. Healthcare from the Eye, or HFTE, takes a non-invasive image of the retina and uses AI to sort patients by risk, and it keeps patients involved along the way. There's a camera in the clinic, but there's also cloud infrastructure, graded results, the electronic health record, consultation, referral, and follow-up.",
                 ],
             },
             {
                 title: "Working the Biodesign way",
                 body: [
-                    "I led the team through the three Stanford Biodesign phases: identify, invent, and implement. To find the need we talked with stakeholders and reviewed the literature. Screening concepts made us look at who benefits and who carries the load. The last phase turned that into operating and business decisions.",
-                    "Proving that it works isn't enough. Even an FDA-cleared tool has to fit the clinic's routine, win over staff, connect to the health record, protect data, and leave room for follow-up appointments. Practices and payers also need a good reason to take part.",
+                    "Stanford Biodesign has three phases, identify, invent, and implement, and I led the team through all of them. To find the need we talked with stakeholders and read the literature, and once we had screening concepts we had to look at who benefits and who carries the load. In the last phase we turned all of that into operating and business decisions. It isn't enough to prove that a tool works. Even with FDA clearance it still has to fit the clinic's routine, win over staff, connect to the health record, protect data, and leave room for follow-up appointments, and practices and payers need a good reason to take part.",
                 ],
             },
             {
                 title: "A new screening pathway",
                 body: [
-                    "We compared the usual route, which depends on a specialist, with one where the images are taken and graded during a primary care visit. Our deck cites a UMass evaluation that reported a two-minute screening process and a 75% cut in screening time compared with teleretinal imaging.",
-                    "Speed was only part of it. The new pathway also had to cover image-quality checks, grading by the algorithm, direct export to the health record, and a physician consultation. Then it splits: urgent referral when disease is found, or follow-up at twelve months for lower-risk results.",
+                    "The usual route depends on a specialist, so we compared it with one where the images are taken and graded during a primary care visit. In our deck we cite a UMass evaluation, which reported a two-minute screening process and a 75% cut in screening time compared with teleretinal imaging.",
+                    "Speed was only part of it, because the new pathway also had to cover image-quality checks, grading by the algorithm, direct export to the health record, and a physician consultation. After that it splits, and people either get an urgent referral because disease was found or come back for follow-up at twelve months if they're lower risk.",
                 ],
             },
             {
                 title: "Everyone who has to move",
                 body: [
-                    "The stakeholder map showed who depends on whom. Topcon and other imaging partners supply the oculomics side, and Microsoft supplies the cloud that connects it. Primary care and eye clinics do the triage and treatment. Payers decide whether it's affordable, and community and patient groups affect whether people hear about it and turn up.",
-                    "Three barriers stood out, and each needed its own answer. For workflow, that meant standard procedures and training. For adoption, easier leasing and patient education. For reimbursement, we made the case that screening brings people into the right care and doesn't threaten later income.",
+                    "There were a lot of groups involved, so we drew a map of who depends on whom. Topcon and the other imaging partners supply the oculomics side and Microsoft has the cloud that connects it, but patients still get their triage and treatment from primary care and eye clinics. It's payers who decide whether any of it is affordable. And if community and patient groups aren't involved, people may never hear about it or turn up. There were three barriers we kept running into. The first was workflow, and for that clinics would need standard procedures and training. Easier leasing and patient education could help with the second one, adoption. That left reimbursement, and our case was that screening brings people into the right care and doesn't threaten later income.",
                 ],
             },
             {
                 title: "A business case, not a promise",
                 body: [
-                    "The revenue model is a way to test scenarios. It doesn't report real results. It covers opportunistic screening, with stated assumptions about eligible patients per day, payer mix, reimbursement, equipment leasing, cloud and algorithm costs, and staff time.",
-                    "On those assumptions, annual profit came out at roughly $275,000 to $571,000 for 4,000–8,000 patients screened. The point was to make the discussion concrete and show which assumptions need checking. It's not money anyone has earned.",
+                    "The revenue model is a way to try out scenarios, and it isn't a set of results. It covers opportunistic screening, and we had to make assumptions about eligible patients per day, payer mix, and reimbursement, and about the cost of equipment leasing, cloud and algorithm, and staff time.",
+                    "On those assumptions, screening 4,000–8,000 patients would bring in an annual profit of roughly $275,000 to $571,000. That's not money anyone has earned, but it's a lot easier to have the discussion with a number in front of you, and it showed us which assumptions need checking.",
                 ],
             },
             {
                 title: "What we delivered",
                 body: [
-                    "There were three pieces. An awareness paper explains HFTE and clears up misconceptions. The revenue model tests whether it can pay for itself. The action plan covers workflow, subsidized access, work with payers, data stewardship, and future diagnostic partnerships.",
-                    "The same analysis fed into a manuscript on how HFTE could disrupt ophthalmology and primary care.",
+                    "We wrote an awareness paper to explain HFTE, because there are misconceptions about it that we wanted to clear up. Then there's the revenue model, which tests whether it can pay for itself. The last piece is an action plan, and it goes through workflow, subsidized access, work with payers, data stewardship, and future diagnostic partnerships. I contributed to a manuscript as well, which uses the same analysis to look at how HFTE could disrupt ophthalmology and primary care.",
                 ],
             },
         ],
         caseStudy: {
             question: "How does a two-minute retinal scan become care that people can depend on?",
-            framing: "The hard part was outside the algorithm. The scan had to fit the working day in primary care, put results in the health record, and trigger the right referral or follow-up. People's incentives had to line up, and someone had to pay for it.",
+            framing: "Most of what was hard about this had nothing to do with the algorithm. A scan had to fit the working day in primary care, put its results in the health record, and trigger the right referral or follow-up. On top of that, people's incentives had to line up and someone had to pay for it.",
             processHeading: "From an unmet need to a rollout plan",
-            processSummary: "We followed identify, invent, and implement. Each phase removed some doubt and left us with something the team could use in the next one.",
+            processSummary: "We followed identify, invent, and implement, and each phase removed some doubt and left us with something to use in the next one.",
             steps: [
                 {
                     title: "Treat screening as an access problem",
-                    rationale: "A good test doesn't save anyone's sight if people never get screened, or if a positive result never leads to treatment.",
-                    execution: "I led the needs finding and literature review. It covered screening gaps, rural access, fragmented care, and every step from the scan to follow-up.",
+                    rationale: "A good test won't save anyone's sight if they never get screened, or if they test positive and then don't get treated.",
+                    execution: "I led the needs finding and literature review, which covered screening gaps, rural access, fragmented care, and every step from the scan to follow-up.",
                 },
                 {
                     title: "Map who's involved and why",
-                    rationale: "Primary care, ophthalmology, payers, technology partners, and patients each see different benefits, costs, and workloads.",
-                    execution: "I directed the stakeholder map and turned interviews and research into questions about value, burden, ownership, and who depends on whom.",
+                    rationale: "The benefits, costs, and workload look different depending on whether you're in primary care, ophthalmology, a payer, a technology partner, or a patient.",
+                    execution: "I directed the stakeholder map and used our interviews and research to ask about value, burden, ownership, and who depends on whom.",
                 },
                 {
                     title: "Build the service around a fast scan",
-                    rationale: "A fast scan only helps if image quality, grading, the health record, consultation, referral, and follow-up all connect.",
-                    execution: "I led the comparison between the specialist route and the primary care route. Then I defined the handoffs, the possible results, when to escalate, and what follow-up each one needs.",
+                    rationale: "It doesn't help to have a fast scan if image quality, grading, the health record, consultation, referral, and follow-up don't connect.",
+                    execution: "I led the comparison between the specialist route and the primary care route, and then defined the handoffs, the possible results, when to escalate, and what follow-up each one needs.",
                 },
                 {
                     title: "Put the assumptions on the table",
-                    rationale: "Practices and payers want to see how patient volume, reimbursement, equipment, software, and staffing affect each other before they commit.",
-                    execution: "We built the revenue model so that payer mix, patient numbers, leasing, cloud, algorithm, and staff costs are all visible and can be changed.",
+                    rationale: "Practices and payers won't commit until they can see how patient volume, reimbursement, equipment, software, and staffing affect each other.",
+                    execution: "So we built the revenue model with payer mix, patient numbers, leasing, cloud, algorithm, and staff costs all visible, and you can change any of them.",
                 },
                 {
                     title: "Turn it into a staged plan",
-                    rationale: "Workflow, adoption, and reimbursement can't be fixed as one big scaling problem. Each needs its own owner, its own evidence, and its place in the order.",
-                    execution: "We produced the awareness paper, the action plan, and the list of priorities, and the systems analysis went into the manuscript.",
+                    rationale: "If you treat workflow, adoption, and reimbursement as one big scaling problem you won't fix any of them, because each needs its own owner, its own evidence, and its place in the order.",
+                    execution: "So we wrote an awareness paper, an action plan, and a list of priorities, and the systems analysis went into the manuscript.",
                 },
             ],
         },
@@ -776,7 +770,7 @@ export const projects: Project[] = [
     {
         id: "ent-readmission-platform",
         title: "PainGone PainGuin",
-        subtitle: "An app for parents and a penguin for the child, for the first week home after tonsil surgery.",
+        subtitle: "An app for the first week home after a child's tonsil surgery.",
         brief: {
             role: "Team member and service designer",
             when: "10 weeks, 2025",
@@ -789,7 +783,7 @@ export const projects: Project[] = [
                 { title: "Kids get a penguin", text: "When the child drinks, eats, or takes medicine, PainGuin feels better too." },
             ],
         },
-        description: "We built this concept in Stanford's Biodesign for Digital Health program. Parents get guidance and watch for risks. The child gets a companion that encourages drinking, eating, taking medicine, and managing pain through the first seven days at home.",
+        description: "This concept came out of Stanford's Biodesign for Digital Health program, where we worked with ENT surgeons, hospital teams, children, and parents. Parents get guidance and watch for risks, and the child gets a companion that encourages drinking, eating, taking medicine, and managing pain through the first seven days at home.",
         image: entPainGonePainGuinConcept,
         heroFit: "contain",
         heroAspect: "16/9",
@@ -798,7 +792,7 @@ export const projects: Project[] = [
         client: "Stanford Biodesign for Digital Health · Team 6, Hospital at Home",
         duration: "10-week program",
         tools: ["Clinical and end-user interviews", "Biodesign needs finding", "Need-statement development", "Literature synthesis", "Stakeholder mapping", "Concept generation and screening", "Care-pathway mapping", "Behavioral design", "Risk-escalation design", "Business-model assumptions", "Pilot planning"],
-        outcome: "We worked with ENT surgeons, hospital teams, children, and parents using Stanford's Biodesign process. It gave us the app and companion concept, a home-recovery workflow, a map of what each group gains, and a staged plan for validating it.",
+        outcome: "By the end we had the app and companion concept, a home-recovery workflow, a map of what each group gains, and a staged plan for validating it.",
         links: [
             { label: "Stanford Biodesign process", url: "https://biodesign.stanford.edu/about-us/process.html" },
             { label: "Digital Health course", url: "https://biodesign.stanford.edu/programs/stanford-courses/biodesign-for-digital-health.html" },
@@ -810,73 +804,69 @@ export const projects: Project[] = [
             { label: "Status", value: "A concept and a proposed pilot, not yet clinically validated" },
         ],
         highlights: [
-            { title: "Taught in class, tested in the field", text: "The course mixed Biodesign teaching and expert mentors with a real health problem. We kept going back and forth between the method, what people told us, and what to build." },
-            { title: "Everyone in the recovery had a say", text: "ENT surgeons and hospital teams explained the clinical side and how the work really runs. Children who'd had tonsillitis, and their parents, showed us how hard and uncertain care at home can be." },
-            { title: "Targets aren't results", text: "Fewer readmissions, catching dehydration, better adherence, savings, and ROI are all design targets or assumptions here. None of them has been achieved yet." },
+            { title: "Taught in class, tested in the field", text: "We had Biodesign teaching and expert mentors, but we also had a real health problem to work on, so we kept going back and forth between the method, what people told us, and what to build." },
+            { title: "Everyone in the recovery had a say", text: "ENT surgeons and hospital teams told us about the clinical side and how the work really runs. Children who'd had tonsillitis, and their parents, told us how hard and uncertain care at home can be." },
+            { title: "Targets aren't results", text: "We'd like to see fewer readmissions, dehydration caught, better adherence, savings, and ROI, but for now those are all design targets or assumptions and we haven't achieved any of them." },
         ],
         sections: [
             {
                 title: "About the program",
                 body: [
-                    "Biodesign for Digital Health (BIOE 273 / MED 273) is a small, application-only course run by the Stanford Mussallem Center for Biodesign. Over ten weeks, students from different fields work on one project. They have experienced instructors, need coaches, mentors, and more than 50 digital health and industry experts to draw on.",
-                    "Stanford Biodesign has been refining its method since 2000. Teams start with an important need that nobody has met, before they think about technology. They come up with responses, screen them, and plan a rollout that can survive clinical, operational, regulatory, payment, and business limits.",
+                    "Biodesign for Digital Health (BIOE 273 / MED 273) is a small, application-only course run by the Stanford Mussallem Center for Biodesign. Students from different fields spend ten weeks working on one project. They have experienced instructors, need coaches, mentors, and more than 50 digital health and industry experts to draw on.",
+                    "Stanford Biodesign has been refining its method since 2000, and it makes you find an important need that nobody has met before you think about technology. After that you come up with responses and screen them, and you plan a rollout that can survive clinical, operational, regulatory, payment, and business limits.",
                 ],
             },
             {
                 title: "From the classroom to the field",
                 body: [
-                    "The method has three phases, Identify, Invent, and Implement, and you repeat steps inside each one. We used it straight away on a real pediatric ENT problem. First we observed and researched recovery and narrowed down the need. Then we compared concepts and checked whether the best one could fit real care.",
-                    "We interviewed ENT surgeons and worked with hospital teams. We also talked with children who'd had tonsillitis and parents looking after it at home. Clinicians told us about safety, escalation, and discharge. Families told us what it's like to manage fluids, food, medicine, pain, and worry once you've left the hospital.",
+                    "You go through Identify, Invent, and Implement in the Biodesign method, though it isn't a straight line and you repeat steps inside each phase. We had a real pediatric ENT problem to try it on, so we observed and researched recovery until we'd narrowed down the need, and then we compared concepts and checked whether the best one could fit real care. We interviewed ENT surgeons and worked with hospital teams, who talked about safety, escalation, and discharge. Children who'd had tonsillitis, and the parents looking after them at home, told us what it's like to manage fluids, food, medicine, and pain, and how much you worry once you've left the hospital.",
                 ],
             },
             {
                 title: "The gap after discharge",
                 body: [
-                    "Going home after tonsil or adenoid surgery is a fragile time. Parents may leave with a paper instruction sheet and still not know how much their child should drink, if the pain is normal, when medicine is due, or when to call for help.",
-                    "The first seven days are the hardest. Pain can peak while appetite and drinking drop off, and children may refuse food, fluids, or medicine. An app that only informs parents would solve half the problem.",
+                    "The days after tonsil or adenoid surgery are a fragile time. Parents may leave with a paper instruction sheet and still not know how much their child should drink, if the pain is normal, when medicine is due, or when to call for help.",
+                    "The first seven days are the hardest, because pain can peak while appetite and drinking drop off, and children may refuse food, fluids, or medicine. So an app that only informs parents would solve half the problem.",
                 ],
             },
             {
                 title: "What the interviews changed",
                 body: [
-                    "The interviews moved us away from generic discharge education. Parents did need clearer information. But the day also hung on whether a child in pain would drink, eat, and take medicine, so the design had to help with both.",
-                    "Clinicians made us think about escalation. If you log a symptom and nothing happens, you've just moved the worry onto a screen. So daily tracking leads to risk flags that explain themselves, a next step, and a way back to the care team.",
+                    "We learned from the interviews that generic discharge education wasn't going to be enough. Clearer information would help parents, but they also had to get a child in pain to drink, eat, and take medicine, so we designed for both. It was the clinicians who brought up escalation, because if you log a symptom and nothing happens you've only moved the worry onto a screen. So when a parent tracks the day in our design, any risk flag explains itself, and there's always a next step and a way back to the care team.",
                 ],
             },
             {
                 title: "The concept",
                 body: [
-                    "PainGone is for parents. It holds a personal care plan, medicine and pain tracking, fluid and food logs, symptom check-ins, reminders, and risk flags. Parents can ask questions there and reach the care team. PainGuin is for the child: a companion that feels better or worse depending on what the child does to recover.",
-                    "It makes a dry instruction feel real. Drinking water or eating becomes looking after PainGuin. Parents keep the full picture, so they can spot a pattern and act on it.",
+                    "Parents get an app called PainGone, which has their child's personal care plan in it along with medicine and pain tracking, fluid and food logs, symptom check-ins, reminders, and risk flags. Parents can ask questions there too, or reach the care team. PainGuin is for the child, and it's a companion that feels better or worse depending on what the child does to recover.",
+                    "“Drink your water” is a dry instruction, but it feels real to a child when drinking or eating is how you look after PainGuin. Parents can still see the full picture, so if there's a pattern they can spot it and act on it.",
                 ],
             },
             {
                 title: "How the week would run",
                 body: [
-                    "At discharge, the parent scans a QR code, installs the app, and gets a plan made for their child. At home they log fluids, pain, medicine, food, and symptoms while the child plays with PainGuin. The app sends reminders and flags patterns linked to dehydration or pain that isn't under control.",
-                    "It's meant to nudge parents before things get serious and make clear when to call. This is a proposed support workflow. It doesn't diagnose anything by itself, and it hasn't been validated as a monitoring system.",
+                    "When the child is discharged, the parent scans a QR code, installs the app, and gets a plan made for their child. Once they're home they log fluids, pain, medicine, food, and symptoms, and the child plays with PainGuin. The app reminds them what's due and flags patterns linked to dehydration or pain that isn't under control.",
+                    "We want it to nudge parents before things get serious and to make clear when they should call. I should be clear that this is a proposed support workflow. It doesn't diagnose anything by itself and it hasn't been validated as a monitoring system.",
                 ],
             },
             {
                 title: "What it had to do, and who would pay",
                 body: [
-                    "We wrote must-have criteria for readmissions, catching dehydration, parents' understanding, adherence, cost, and safety. We used them to screen concepts and as targets for later testing. The project didn't produce any clinical data against them.",
-                    "We looked at three groups together: families, ENT departments and hospitals, and insurers. We sketched a B2B software model and national savings scenarios to see if it was plausible. Every price, saving, and ROI figure in the deck is a projection from assumptions.",
+                    "Before we chose a concept we wrote down what it must do for readmissions, catching dehydration, parents' understanding, adherence, cost, and safety. Those criteria helped us screen concepts, and they're also targets for later testing, since the project didn't produce any clinical data against them. Families, ENT departments and hospitals, and insurers all have a stake in this, so we looked at the three groups together. We also sketched out a B2B software model and some national savings scenarios to see if the whole thing was plausible. If you see a price, a saving, or an ROI figure in the deck, it's a projection from assumptions.",
                 ],
             },
             {
                 title: "What comes next",
                 body: [
-                    "The first step would be an early Stanford CHARIOT pilot on feasibility, usability, safety, parents' understanding, how children respond, and fit with the clinic. It would need a finished MVP, clinical governance, a data and IRB plan, and clear rules for escalation before anyone could claim it works.",
-                    "Hospital purchasing, quality-improvement funding, reimbursement, insurers, and other procedures come after that, and only if the pilot supports it. We finished with a plan for validation. We didn't launch it or show a clinical effect.",
+                    "The first step would be an early Stanford CHARIOT pilot, because we still don't know if this is feasible, usable, and safe, or whether it fits the clinic. We'd also be looking at what parents understand and how children respond. Before anyone could claim it works there'd have to be a finished MVP, clinical governance, a data and IRB plan, and clear rules for escalation. If the pilot supports it, then it's worth looking at hospital purchasing, quality-improvement funding, reimbursement, insurers, and other procedures. We finished with a plan for validation, so it hasn't been launched and we haven't shown a clinical effect.",
                 ],
             },
         ],
         caseStudy: {
             question: "How can we help parents know what to do, and get a child in pain to drink, eat, and take medicine, during the riskiest week at home?",
-            framing: "Putting the discharge sheet on a phone wouldn't have been enough. Understanding, the child's behavior, daily checks, and escalation had to fit in one easy routine. Then we had to say what evidence it would need before anyone used it.",
+            framing: "We could have just put the discharge sheet on a phone, but I don't think it would have helped much. Parents have to understand what to do, the child has to go along with it, and someone has to check every day and know when to escalate, so all of that had to fit in one easy routine. We also had to say what evidence it would need before anyone used it.",
             processHeading: "From class to a concept we could test",
-            processSummary: "We used Identify, Invent, and Implement as a working method. Here's how the teaching turned into interviews, design decisions, prototypes, and a plan for evidence.",
+            processSummary: "Identify, Invent, and Implement was how we worked, and the steps below show how the teaching turned into interviews, design decisions, prototypes, and a plan for evidence.",
             steps: [
                 {
                     title: "See recovery from every side",
@@ -885,8 +875,8 @@ export const projects: Project[] = [
                 },
                 {
                     title: "Narrow down the need",
-                    rationale: "Observations aren't useful until they name a population, a problem, an outcome, and fair criteria for choosing between ideas.",
-                    execution: "We settled on the seven days at home and tested the need against what stakeholders cared about, parents' understanding, the child's cooperation, spotting risk, cost, adherence, and safety.",
+                    rationale: "You can collect a lot of observations, but they aren't useful until you've named a population, a problem, an outcome, and fair criteria for choosing between ideas.",
+                    execution: "We decided to focus on the seven days at home, and then tested that need against what stakeholders cared about, parents' understanding, the child's cooperation, spotting risk, cost, adherence, and safety.",
                 },
                 {
                     title: "Compare ideas against the need",
@@ -900,8 +890,8 @@ export const projects: Project[] = [
                 },
                 {
                     title: "Plan how to prove it",
-                    rationale: "Claims about readmissions, safety, detection, adherence, or cost need prospective evidence and clinical governance before anything is deployed.",
-                    execution: "We outlined an MVP and a Stanford CHARIOT pilot, IRB and data planning, hospital partners, routes to purchase, and a later look at reimbursement.",
+                    rationale: "If we're going to claim anything about readmissions, safety, detection, adherence, or cost, we need prospective evidence and clinical governance before anything is deployed.",
+                    execution: "So we outlined an MVP and a Stanford CHARIOT pilot, and planned for IRB and data, hospital partners, routes to purchase, and a later look at reimbursement.",
                 },
             ],
         },
@@ -920,7 +910,7 @@ export const projects: Project[] = [
     {
         id: "dialysis-device-gtm",
         title: "Adcem Fidson Dialysis Access",
-        subtitle: "A plan to make dialysis supplies in Nigeria so that people can have treatment at home.",
+        subtitle: "A plan to make home dialysis supplies in Nigeria.",
         brief: {
             role: "Product and business development intern",
             when: "April–December 2025",
@@ -933,7 +923,7 @@ export const projects: Project[] = [
                 { title: "Supplies alone aren't enough", text: "The plan covers training, infection prevention, and 24/7 support." },
             ],
         },
-        description: "As a Stanford Seed intern I supported product management and business development for the Adcem Fidson joint venture. The work covered manufacturing costs, a home-therapy model called CR-CAPD, clinical rollout, study design, and how to scale.",
+        description: "I was a Stanford Seed intern with the Adcem Fidson joint venture, and I supported product management and business development. They want to make dialysis products in Nigeria and offer CAPD at home. I worked on manufacturing costs, a home-therapy model called CR-CAPD, clinical rollout, study design, and how to scale.",
         image: adcemLocalManufacturing,
         heroFit: "contain",
         heroAspect: "16/9",
@@ -942,7 +932,7 @@ export const projects: Project[] = [
         client: "Adcem Fidson joint venture · Stanford Seed",
         duration: "April–December 2025",
         tools: ["Product management", "Business development", "Renal-care pathway design", "Financial modeling", "Partnership design", "Pilot planning", "Supply-chain strategy", "Clinical advisory coordination", "Implementation strategy"],
-        outcome: "I helped turn the idea into pilot plans, financial models, partnership documents, audits, and a supply-chain strategy for a proposed dialysis manufacturing and home-CAPD program in Nigeria.",
+        outcome: "By the end I'd helped turn the idea into pilot plans, financial models, partnership documents, audits, and a supply-chain strategy.",
         stats: [
             { label: "The partners", value: "Adcem's network and technology, Fidson's factory" },
             { label: "Main therapy", value: "CR-CAPD, peritoneal dialysis at home" },
@@ -950,69 +940,65 @@ export const projects: Project[] = [
             { label: "My work", value: "Pilot, finances, partnerships, audits, and supply chain" },
         ],
         highlights: [
-            { title: "Make it locally", text: "The main idea was to stop importing finished dialysis products. Import the inputs instead, and move production to a Nigerian manufacturing line." },
-            { title: "The care is part of the product", text: "Home CAPD only works if catheter placement, staff preparation, patient training, infection prevention, and ongoing support are planned together." },
-            { title: "Test it, then grow", text: "The proposed study would test the clinical, operational, patient, and cost assumptions before anyone expands it." },
+            { title: "Make it locally", text: "Nigeria imports finished dialysis products, and the main idea was to import the inputs instead and move production to a Nigerian manufacturing line." },
+            { title: "You can't just sell the bags", text: "If you're going to do CAPD at home you need a catheter put in, staff who are prepared, training, infection prevention, and support that keeps going, and someone has to plan all of that together." },
+            { title: "Test it, then grow", text: "There's a proposed study to test the clinical, operational, patient, and cost assumptions before anyone expands it." },
         ],
         sections: [
             {
                 title: "The access problem",
                 body: [
-                    "The proposal describes a large gap in kidney care in Nigeria. Chronic kidney disease is common, and there are fewer than 250 dialysis centers, concentrated in cities. Hemodialysis at a center can cost several times the national monthly minimum wage.",
-                    "Imports make it worse. Finished products carry freight, currency, and middleman costs, and local pharmaceutical manufacturing meets only a minority of the country's demand. So the business problem and the public health problem are tied together.",
+                    "The proposal describes a large gap in kidney care in Nigeria. Chronic kidney disease is common there, but there are fewer than 250 dialysis centers and they're concentrated in cities. Hemodialysis at one of those centers can cost several times the national monthly minimum wage.",
+                    "Imports make it worse. You pay for freight, currency, and middlemen on every finished product, and local pharmaceutical manufacturing meets only a minority of the country's demand. You can't really separate the business problem from the public health problem here.",
                 ],
             },
             {
                 title: "Why a joint venture",
                 body: [
-                    "Adcem brings dialysis expertise, technology transfer, raw-material sourcing, training, marketing, distribution, and an established kidney-care network. Fidson brings a Nigerian factory, the production staff, and a pharmaceutical line that's already running.",
-                    "Dialysis consumables made in Nigeria would replace imported ones. That changes what they cost, and Adcem's existing relationships give them a clear route to buyers.",
+                    "Adcem has an established kidney-care network and the dialysis expertise to go with it, so it covers training, marketing, and distribution, and it brings the technology transfer and raw-material sourcing as well. Fidson already has a pharmaceutical line running in a Nigerian factory, along with the people who work on it. If the consumables are made in Nigeria they'd replace imported ones, and that changes what they cost, and Adcem's existing relationships already give them a clear route to buyers.",
                 ],
             },
             {
                 title: "More than a bag set",
                 body: [
-                    "CR-CAPD is built around continuous ambulatory peritoneal dialysis at home. The proposal combines the bag set, transfer set, catheter pathway, and supporting consumables with a practical plan for using them.",
-                    "The plan for patients included catheter placement coordinated by a hospital, one-on-one training, infection-prevention protocols, four exchanges a day, monitoring and reporting, learning materials in local languages, and 24/7 support. So the product is a supported service as well as hardware.",
+                    "CR-CAPD is built around continuous ambulatory peritoneal dialysis at home. In the proposal, the bag set, transfer set, catheter pathway, and supporting consumables come with a practical plan for using them.",
+                    "For patients, we planned catheter placement coordinated by a hospital, one-on-one training, infection-prevention protocols, four exchanges a day, monitoring and reporting, learning materials in local languages, and 24/7 support. That makes the product a supported service as well as hardware.",
                 ],
             },
             {
                 title: "The planned study",
                 body: [
-                    "The proposal sets out a 20–26 week feasibility study at four teaching hospitals in Lagos, Enugu, and Kano, starting with 24–32 patients. Those are planned figures, not completed enrollment or results.",
-                    "It would measure peritonitis and other infections, fluid balance, hospitalizations, survival, quality of life, feedback from patients and providers, ease of use, and satisfaction. It would also compare costs with hemodialysis and track what patients pay themselves. That gives clinical, operational, and business decisions something to stand on.",
+                    "We proposed a feasibility study of 20–26 weeks at four teaching hospitals in Lagos, Enugu, and Kano, and it would start with 24–32 patients. That's only the plan, so none of these figures are enrollment or results. We'd want it to measure peritonitis and other infections, fluid balance, hospitalizations, survival, and quality of life, and it would ask patients and providers how easy it is to use and how satisfied they are. Costs would be compared with hemodialysis, and it would track what patients pay themselves, so that clinical, operational, and business decisions have something to stand on.",
                 ],
             },
             {
                 title: "Getting hospitals and patients ready",
                 body: [
-                    "Before the first patient, nephrologists and nurses at each hospital would have hands-on workshops on peritoneal dialysis protocols, infection prevention, and coaching patients. Equipment and teaching materials would be supplied, so every site starts from the same standard.",
-                    "Patients would learn the basics of CAPD first. After that comes practice with bag exchanges, hygiene, tracking symptoms, and reporting, with support continuing afterwards. Adoption depends on skills here, and marketing can't replace that.",
+                    "Every hospital would have to be ready before its first patient. That means hands-on workshops for the nephrologists and nurses, on peritoneal dialysis protocols and infection prevention, and on how to coach patients. Equipment and teaching materials would be supplied, so every site starts from the same standard. CAPD takes some learning. Patients would start with the basics, then practice bag exchanges and hygiene, and learn how to track symptoms and report them, with support continuing afterwards. If people don't have those skills they won't take it up, however good the marketing is.",
                 ],
             },
             {
                 title: "What I did, and what's next",
                 body: [
-                    "I worked on financial models, partnership documents, the pilot and implementation plans, coordination with clinical advisors, audits, and supply-chain planning.",
-                    "The study is meant to support a clinical publication, talks with nephrology leaders and policymakers, insurance advocacy, community outreach, and repeating the model elsewhere. What exists today is strategy and planning. The pilot and its projected clinical and commercial results are still ahead.",
+                    "I worked on the financial models and partnership documents, and on planning the pilot and how to implement it. There were also audits and supply-chain planning, and I coordinated with clinical advisors. Nobody has run the pilot yet, so this is still strategy and planning and the clinical and commercial results are only projected. If the study goes ahead, it's meant to give the venture a clinical publication, and something to take to nephrology leaders, policymakers, and insurers. After that we'd want community outreach, and to repeat the model elsewhere.",
                 ],
             },
         ],
         caseStudy: {
             question: "How can a joint venture make dialysis easier to reach, and show that doing it at home is safe and can last?",
-            framing: "A product catalog wouldn't have been enough. It took local manufacturing, governance for the venture, prepared hospitals, trained patients, clinical support, steady supply, and a plan for collecting the evidence to scale.",
+            framing: "A product catalog wouldn't have been enough. Someone had to make the products locally, govern the venture, prepare the hospitals, train the patients, provide clinical support, and keep supply steady, and there had to be a plan for collecting the evidence to scale.",
             processHeading: "From a market problem to a care model",
-            processSummary: "Cost, delivery, and proof were handled as one problem. Each phase below gives the reasoning and the documents I helped produce.",
+            processSummary: "We handled cost, delivery, and proof as one problem. For each phase I've written down the reasoning and the documents I helped produce.",
             steps: [
                 {
                     title: "Find out why people can't get dialysis",
-                    rationale: "Demand isn't the whole story. Imports, clinics clustered in cities, the running cost of consumables, and limited local production decide whether treatment is within reach.",
-                    execution: "I pulled the proposal's evidence into one problem statement covering clinical need, treatment costs, supply risk, and manufacturing capacity.",
+                    rationale: "You can have plenty of demand and still have people who can't get dialysis. The products are imported, there isn't much local production, the clinics are clustered in cities, and you have to keep paying for consumables.",
+                    execution: "I took the evidence from the proposal and wrote one problem statement that covers clinical need, treatment costs, supply risk, and manufacturing capacity.",
                 },
                 {
                     title: "Decide who does what",
-                    rationale: "A joint venture can't run until it's clear who handles technology transfer, production, quality, sourcing, training, purchase commitments, and distribution.",
-                    execution: "I supported the partnership documents, financial models, governance planning, and the split between Adcem's dialysis work and Fidson's manufacturing.",
+                    rationale: "With two companies involved, you have to know who does what before anything can start. That goes for technology transfer, production, and quality, and for sourcing, training, purchase commitments, and distribution as well.",
+                    execution: "I helped with the partnership documents, the financial models, and the governance planning, and with working out the split between Adcem's dialysis work and Fidson's manufacturing.",
                 },
                 {
                     title: "Plan a service, not a bag set",
@@ -1026,8 +1012,8 @@ export const projects: Project[] = [
                 },
                 {
                     title: "Link the results to the next decision",
-                    rationale: "Clinical findings, factory readiness, payer interest, professional support, and community trust all move at different speeds. Each needs its own evidence.",
-                    execution: "I linked what the pilot should show to publication, contact with nephrologists, insurance advocacy, outreach, supply planning, and decisions about repeating it elsewhere.",
+                    rationale: "Good clinical findings don't mean the factory is ready or that payers are interested, and it takes a while to get professional support and community trust.",
+                    execution: "They all need their own evidence, which is why I linked the things the pilot should show to the step each one leads to, from publication and contact with nephrologists through to insurance advocacy, outreach, supply planning, and whether to repeat it elsewhere.",
                 },
             ],
         },

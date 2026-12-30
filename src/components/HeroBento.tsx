@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import headshot from "../assets/stefan-headshot.webp";
 import pgxClinicImage from "../assets/publications/pharmacogenomics-clinicians.webp";
+import { press } from "../types/bio";
 import { scholarMetrics } from "../types/publications";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { SiteHeader } from "./SiteHeader";
@@ -25,7 +26,7 @@ const features = [
         source: "Press, Healio",
         title: "AI copilot in development guides healthy cooking",
         highlight: "step-by-step.",
-        href: "https://www.healio.com/news/primary-care/20260507/ai-copilot-in-development-guides-healthy-cooking-stepbystep",
+        href: press[0].url,
     },
     {
         source: "First-author paper, 2025",

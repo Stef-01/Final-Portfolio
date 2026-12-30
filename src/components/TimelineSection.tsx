@@ -18,7 +18,9 @@ export const TimelineSection = () => (
 
             <Spine>
                 <ol className="space-y-14 md:space-y-20">
-                    {chapters.map((chapter) => (
+                    {chapters.map((chapter) => {
+                        const along = chapter.along?.filter((entry) => entry.text) ?? [];
+                        return (
                         <li key={chapter.school} className="relative pl-9 md:pl-14">
                             <SpineDot className="top-3" />
                             <div className="flex items-start gap-4 md:gap-6">
@@ -38,9 +40,9 @@ export const TimelineSection = () => (
                                 <Logo src={chapter.logo} />
                             </div>
 
-                            {chapter.along && (
+                            {along.length > 0 && (
                                 <ul className="mt-7 space-y-6">
-                                    {chapter.along.map((entry) => (
+                                    {along.map((entry) => (
                                         <li key={entry.title} className="flex items-start gap-4 md:gap-5">
                                             <Logo src={entry.logo} small />
                                             <div className="min-w-0">
@@ -59,7 +61,8 @@ export const TimelineSection = () => (
                                 </ul>
                             )}
                         </li>
-                    ))}
+                        );
+                    })}
                 </ol>
             </Spine>
         </div>

@@ -57,14 +57,25 @@ export const awards = [
   },
 ];
 
+export const press = [
+  {
+    outlet: "Healio",
+    date: "May 7, 2026",
+    title: "AI copilot in development guides healthy cooking step-by-step",
+    url: "https://www.healio.com/news/primary-care/20260507/ai-copilot-in-development-guides-healthy-cooking-stepbystep",
+  },
+];
+
 export const expertise = [
   "Health systems design",
   "Pharmacogenomics",
   "AI in healthcare",
+  "LLM decision support",
   "Implementation science",
   "Indigenous health",
   "Public health policy",
   "Precision medicine",
+  "Precision nutrition",
   "Digital health",
   "Biosecurity",
   "Medical device regulation",
@@ -74,9 +85,7 @@ export const expertise = [
 
 /** For event pages and introductions. It uses the name and no pronouns. */
 export const thirdPersonBio = [
-  "Stefan Thottunkal is a medical student at Macquarie University and a researcher at Stanford University who works on precision medicine, clinical AI, and global health. The Stanford research covers gene-guided prescribing (pharmacogenomics), lung cancer with the Han Lab, and precision nutrition with NOURISH.",
-  "Stefan has ten peer-reviewed papers, which had been cited 91 times by June 2026. The topics include pharmacogenomics, tumor burden in lung cancer, AI diagnostics, medical device regulation, tuberculosis, childhood diarrhea, cancer pain, and preventive health checks for Aboriginal and Torres Strait Islander people. A 2025 first-author paper in the Journal of Personalized Medicine asked clinicians what using pharmacogenomics is really like.",
-  "Before Stanford, Stefan worked for the Australian government: as an intern at the Parliamentary Library, and as a policy officer at the Department of Social Services, on the National Disability Insurance Scheme and the National Redress Scheme. Stefan also contributed to the 2022–26 Strategic Plan of the World Health Organization's Global Outbreak Alert and Response Network.",
-  "Stefan led GenieRX, an AI assistant for gene-guided prescribing, to 2nd in the US and 7th of 3,500 teams worldwide at Harvard's Health Systems Innovation Lab. Stefan also founded Casa, a cooking app, and worked on home dialysis in Nigeria through Stanford Seed.",
-  "Stefan has a Bachelor of Health Science with First Class Honours from the Australian National University, and was a QUAD Fellow in Stanford's M.S. in Community Health and Prevention Research.",
+  "Stefan Thottunkal is a medical student at Macquarie University and a researcher at Stanford University who works on precision medicine, clinical AI, and global health. At Stanford, Stefan works on helping clinicians prescribe with a patient's genes in mind, which is called pharmacogenomics, and also on lung cancer with the Han Lab and precision nutrition with NOURISH. Stefan has ten peer-reviewed papers, which had been cited 91 times by June 2026. They cover a lot of subjects, from tumor burden in lung cancer and AI diagnostics to medical device regulation, tuberculosis, childhood diarrhea, cancer pain, and preventive health checks for Aboriginal and Torres Strait Islander people. In a first-author paper from 2025, in the Journal of Personalized Medicine, Stefan asked clinicians what using pharmacogenomics is really like.",
+  "Stefan worked for the Australian government before Stanford, starting as an intern at the Parliamentary Library and going on to be a policy officer at the Department of Social Services, on the National Disability Insurance Scheme and the National Redress Scheme. The World Health Organization's Global Outbreak Alert and Response Network has a Strategic Plan for 2022–26, and Stefan contributed to that as well.",
+  "In 2025 Stefan led a team of five at Harvard's Health Systems Innovation Lab, and GenieRX, the AI assistant for gene-guided prescribing they built there, came 2nd in the US and 7th of 3,500 teams worldwide. Stefan also founded a cooking app called Casa, and went to Nigeria with Stanford Seed to work on home dialysis. Stefan's first degree was a Bachelor of Health Science at the Australian National University, with First Class Honours, and a QUAD Fellowship took Stefan to Stanford for the M.S. in Community Health and Prevention Research.",
 ];

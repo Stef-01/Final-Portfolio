@@ -13,8 +13,8 @@ export interface TimelineEntry {
     title: string;
     period: string;
     logo: string;
-    /** About ten words, for the home page. */
-    text: string;
+    /** A few words for the home page. Leave it out and the entry only shows on the Bio page. */
+    text?: string;
     /** The full account, for the Bio page. */
     detail: string;
 }
@@ -34,20 +34,19 @@ export const chapters: TimelineChapter[] = [
         degree: "Bachelor of Health Science",
         period: "2019–2023",
         logo: imgAustralianNationalUniversity,
-        text: "First Class Honours, GPA 6.92/7.0.",
+        text: "First Class Honours and a GPA of 6.92/7.0.",
         along: [
             {
                 title: "Australian National Internships Program",
                 period: "2021",
                 logo: imgAustralianNationalUniversity,
-                text: "Interned at Parliament, on the recovery after COVID.",
+                text: "I interned at Parliament, on the recovery after COVID.",
                 detail: "I interned in policy at the Parliament of Australia, in the Parliamentary Library's Social Policy Division. I turned evidence into recommendations for the recovery after COVID.",
             },
             {
                 title: "180 Degrees Consulting",
                 period: "2022",
                 logo: img180DegreesConsulting,
-                text: "Advised a large education nonprofit on its finances.",
                 detail: "I advised a large education nonprofit on its financial strategy.",
             },
         ],
@@ -57,27 +56,27 @@ export const chapters: TimelineChapter[] = [
         degree: "Doctor of Medicine",
         period: "2023–2027",
         logo: imgMacquarieUniversity,
-        text: "One of two students on the Equity Merit Scholarship.",
+        text: "I'm one of two students on the Equity Merit Scholarship.",
     },
     {
         school: "Stanford University",
         degree: "M.S. in Community Health and Prevention Research",
         period: "2025–2026",
         logo: imgStanfordUniversityLogo,
-        text: "GPA 4.075/4.3. QUAD Fellow, one of 100 chosen worldwide.",
+        text: "GPA 4.075/4.3. I was one of 100 QUAD Fellows chosen worldwide.",
         along: [
             {
                 title: "Biodesign for Digital Health",
                 period: "2025",
                 logo: imgStanfordBiodesign,
-                text: "Interviewed surgeons, parents, and children, then designed PainGone PainGuin.",
+                text: "Surgeons and families helped us design PainGone PainGuin.",
                 detail: "Stanford Biodesign for Digital Health (BIOE 273 / MED 273) starts from what people need. We talked to ENT surgeons, hospital teams, children, and parents, and what they told us became PainGone PainGuin.",
             },
             {
                 title: "Stanford Seed",
                 period: "2025",
                 logo: imgStanfordGsbSeed,
-                text: "Worked in Nigeria on product and market strategy for home dialysis.",
+                text: "I spent time in Nigeria working on home dialysis.",
                 detail: "I interned in Nigeria on product management and on how to bring a dialysis device to market, with the Adcem Fidson joint venture.",
             },
         ],
@@ -85,20 +84,19 @@ export const chapters: TimelineChapter[] = [
     {
         school: "Harvard Health Systems Innovation Lab",
         period: "2025",
-        logo: imgHarvardUniversityLogo,
+        logo: imgHarvardHsil,
+        text: "My team came 7th of 3,500 worldwide and joined the Venture Incubation Program.",
         along: [
             {
                 title: "HSIL competition",
                 period: "2025",
                 logo: imgHarvardHsil,
-                text: "2nd in the US and 7th of 3,500 teams worldwide.",
                 detail: "The competition ran for ten weeks and four rounds. My team placed 2nd in the US and 7th of 3,500 teams worldwide with GenieRX, which got us into the incubation program.",
             },
             {
                 title: "Venture Incubation Program",
                 period: "2025",
                 logo: imgHarvardUniversityLogo,
-                text: "Four weeks with Harvard faculty and venture capitalists.",
                 detail: "A four-week course taught by venture capitalists and by faculty from Harvard Business School and the Harvard T.H. Chan School of Public Health.",
             },
         ],
@@ -107,12 +105,12 @@ export const chapters: TimelineChapter[] = [
         school: "Johns Hopkins University",
         period: "2025",
         logo: imgHopkinsUniversityLogo,
+        text: "I trained in health venture design at the Pava Center.",
         along: [
             {
                 title: "Pava Center",
                 period: "2025",
                 logo: imgHopkinsPavaCenter,
-                text: "Training in health venture design.",
                 detail: "I took part in Johns Hopkins programs on ventures and entrepreneurship, including training at the Pava Center on designing health ventures.",
             },
         ],

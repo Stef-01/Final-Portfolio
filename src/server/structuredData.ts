@@ -1,7 +1,7 @@
 import { EMAIL, LINKEDIN_URL, SCHOLAR_URL } from "../lib/contact";
 import { NAME, SITE } from "../lib/pageMeta";
 import type { PageMeta } from "../lib/pageMeta";
-import { awards, education, expertise, thirdPersonBio } from "../types/bio";
+import { awards, education, expertise, press, thirdPersonBio } from "../types/bio";
 import type { Project } from "../types/project";
 import { publications } from "../types/publications";
 import { conferenceTalks, invitedTalks } from "../types/talks";
@@ -31,6 +31,12 @@ const person = {
         .map((name) => ({ "@type": "CollegeOrUniversity", name })),
     award: awards.map((award) => `${award.title}, ${award.period}`),
     knowsAbout: expertise,
+    subjectOf: press.map((item) => ({
+        "@type": "NewsArticle",
+        headline: item.title,
+        url: item.url,
+        publisher: { "@type": "Organization", name: item.outlet },
+    })),
     sameAs: [LINKEDIN_URL, SCHOLAR_URL],
 };
 

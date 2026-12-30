@@ -3,7 +3,6 @@ import { HeroBento } from "../components/HeroBento";
 import { IntroSection } from "../components/IntroSection";
 import { AboutSection } from "../components/AboutSection";
 import { LanesSection } from "../components/LanesSection";
-import { PressSection } from "../components/PressSection";
 import { LatestWorkSection } from "../components/LatestWorkSection";
 import { ContactModal } from "../components/ContactModal";
 import { ContactSection } from "../components/ContactSection";
@@ -52,7 +51,6 @@ export const ScalehubStartupLp = (): JSX.Element => {
         <TimelineSection />
         <LatestWorkSection />
         <AboutSection />
-        <PressSection />
       </main>
 
       <div ref={footerRef}>

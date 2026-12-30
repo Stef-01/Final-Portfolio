@@ -3,7 +3,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { PageIntro, PageShell } from "../components/PageShell";
 import { Tags } from "../components/Tags";
 import { More } from "../components/More";
-import { awards, education, expertise, researchAreas, thirdPersonBio } from "../types/bio";
+import { awards, education, expertise, press, researchAreas, thirdPersonBio } from "../types/bio";
 import { programs } from "../types/timeline";
 import { EMAIL, LINKEDIN_URL, SCHOLAR_URL } from "../lib/contact";
 
@@ -95,6 +95,26 @@ export function Resume(): JSX.Element {
                 <Row key={award.title} when={award.period}>
                   <h3 className="text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900">{award.title}</h3>
                   <p className="mt-1.5 max-w-[62ch] leading-relaxed text-gray-700">{award.detail}</p>
+                </Row>
+              ))}
+            </ul>
+          </Section>
+
+          <Section title="In the press">
+            <ul className={rows}>
+              {press.map((item) => (
+                <Row key={item.url} when={item.outlet}>
+                  <h3 className="text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900">
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline decoration-gray-300 decoration-2 underline-offset-4 transition-colors hover:decoration-gray-900"
+                    >
+                      {item.title}
+                    </a>
+                  </h3>
+                  <p className="mt-1.5 leading-relaxed text-gray-700">{item.date}</p>
                 </Row>
               ))}
             </ul>

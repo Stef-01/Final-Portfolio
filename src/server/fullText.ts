@@ -1,6 +1,6 @@
 import { EMAIL, LINKEDIN_URL, SCHOLAR_URL } from "../lib/contact";
 import { NAME, pages, SITE } from "../lib/pageMeta";
-import { awards, education, expertise, researchAreas, thirdPersonBio } from "../types/bio";
+import { awards, education, expertise, press, researchAreas, thirdPersonBio } from "../types/bio";
 import { projects } from "../types/project";
 import type { Project, ProjectMedia } from "../types/project";
 import { publications, researchPipeline, scholarMetrics } from "../types/publications";
@@ -105,6 +105,8 @@ export const llmsFullTxt = () =>
         ),
         "### Awards",
         list(awards.map((award) => `${award.title}, ${award.period}. ${award.detail}`)),
+        "### In the press",
+        list(press.map((item) => `[${item.title}](${item.url}): ${item.outlet}, ${item.date}`)),
         "### Programs and training",
         list(programs.map((entry) => `${entry.title}, ${entry.school}, ${entry.period}. ${entry.detail}`)),
         "# Papers",

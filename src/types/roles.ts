@@ -41,7 +41,7 @@ export const researchRoles: Role[] = [
     location: "USA",
     summary: "Machine learning for lung cancer. I annotate tumor burden in EGFR cases.",
     detail:
-      "Machine learning for lung cancer with Prof. Summer Han. I annotate tumor burden in EGFR cases and help turn what the model finds into something a clinician can use.",
+      "I annotate tumor burden in EGFR cases for Prof. Summer Han's work on machine learning in lung cancer. I also help turn what the model finds into something a clinician can use.",
     deliverables: [
       "Tumor burden annotation pipeline",
       "Analysis of the EGFR-mutation group",
@@ -57,7 +57,7 @@ export const researchRoles: Role[] = [
     location: "USA",
     summary: "This device reads signs of health from the eye. I led the student team working out how clinics would use it.",
     detail:
-      "Oculomics means reading signs of health from the eye. I led a student team on how an oculomics device would run in a health system, and co-wrote a manuscript on what it could do in ophthalmology and primary care.",
+      "Oculomics is when you read signs of health from the eye. I led a student team that looked at how an oculomics device would run in a health system, and I co-wrote a manuscript on what it could do in ophthalmology and primary care.",
     deliverables: [
       "Health-systems operations analysis",
       "Coordinating the student team",
@@ -75,7 +75,7 @@ export const researchRoles: Role[] = [
     location: "Australia",
     summary: "This work led to three papers, on Indigenous health, tuberculosis, and cancer. I also mentored PhD students.",
     detail:
-      "I worked on preventive chronic-disease care for Aboriginal people, a TB meta-analysis, and research on cancer symptom burden. I also mentored PhD students through to publication.",
+      "My work here was on preventive chronic-disease care for Aboriginal people, a TB meta-analysis, and cancer symptom burden, and I mentored PhD students through to publication.",
     deliverables: [
       "3 peer-reviewed publications",
       "Meta-analysis protocols and PRISMA workflows",
@@ -91,7 +91,7 @@ export const researchRoles: Role[] = [
     location: "Remote",
     summary: "I worked on the network's 2022–26 Strategic Plan and co-wrote a review of how well it can respond to outbreaks.",
     detail:
-      "I worked on GOARN's 2022–26 Strategic Plan and on a WPSAR paper that reviewed how well the network can respond to outbreaks. I also looked at how machine-learning methods from counterterrorism could help public health surveillance.",
+      "I worked on GOARN's 2022–26 Strategic Plan and on a WPSAR paper that reviewed how well the network can respond to outbreaks. There was also a question of whether machine-learning methods from counterterrorism could help public health surveillance, and I looked into that.",
     deliverables: [
       "Contributions to the 2022–26 Strategic Plan",
       "WPSAR paper, published 2024",
@@ -109,7 +109,7 @@ export const industryRoles: Role[] = [
     period: "Ongoing",
     location: "Remote",
     summary: "I do customer discovery, work on a medical consensus project, and write pitch decks for procurement.",
-    detail: "I work on partnerships and strategy across product, technology, and procurement.",
+    detail: "I work on partnerships and strategy, which takes in product, technology, and procurement.",
     deliverables: [
       "Concepts for a digest report, and customer discovery",
       "A medical consensus project with the technical team",
@@ -126,7 +126,7 @@ export const industryRoles: Role[] = [
     location: "Remote",
     summary: "An AI app that turns a craving or a photo into a cooked meal.",
     detail:
-      "With Casa you start from a craving or a photo and end up with a cooked meal, using kits from local restaurants. I founded it and designed the product, the AI, and the business model.",
+      "You give Casa a craving or a photo and it takes you all the way to a cooked meal, using kits from local restaurants. I founded it, and I designed the product, the AI, and the business model.",
     deliverables: [
       "Craving parser and pairing engine",
       "Step-by-step cooking",
@@ -144,7 +144,7 @@ export const industryRoles: Role[] = [
     location: "Nigeria",
     summary: "I helped plan home dialysis that people in Nigeria could afford.",
     detail:
-      "I was a Stanford Seed intern with the Adcem Fidson joint venture. We were working out how to make dialysis supplies in Nigeria, and how to offer CR-CAPD, a kind of peritoneal dialysis patients can do at home. I helped plan a pilot at four teaching hospitals.",
+      "I was a Stanford Seed intern with the Adcem Fidson joint venture, and we were working out how to make dialysis supplies in Nigeria and how to offer CR-CAPD, a kind of peritoneal dialysis patients can do at home. Part of what I did was help plan a pilot at four teaching hospitals.",
     deliverables: [
       "Financial model and partnership documents",
       "Pilot plan and implementation strategy",
@@ -180,7 +180,7 @@ export const industryRoles: Role[] = [
     location: "USA",
     summary: "How to cut medical readmissions at Stanford Hospital.",
     detail:
-      "I was on a Stanford Health Consulting Group team looking at how Stanford Hospital could cut medical readmissions. We interviewed people, went through survey results, and reviewed the workflow before we recommended anything.",
+      "Stanford Hospital wanted to cut medical readmissions, and I was on the Stanford Health Consulting Group team that looked into how. Before we recommended anything we interviewed people, went through survey results, and reviewed the workflow.",
     deliverables: [
       "Stakeholder interviews and survey analysis",
       "Workflow review",
@@ -196,7 +196,7 @@ export const industryRoles: Role[] = [
     location: "USA",
     summary: "Could a clinical AI tool work as a business? I led the student team that looked into it.",
     detail:
-      "With Aether AI and Stanford HealthREx, I led a student project on whether a clinical AI tool could work commercially. It covered what clinicians need from the tool, how to position it, and the regulatory questions it would face.",
+      "I led a student project with Aether AI and Stanford HealthREx on whether a clinical AI tool could work commercially. It covered what clinicians need from the tool, how to position it, and the regulatory questions it would face.",
     deliverables: [
       "What clinicians need from it",
       "Commercial strategy and positioning",
@@ -212,7 +212,7 @@ export const industryRoles: Role[] = [
     location: "USA",
     summary: "The device reads signs of health from the eye. My student team worked out how hospitals and clinics would run it.",
     detail:
-      "Healthcare from the Eye (HFTE) uses oculomics: imaging and AI that read signs of health from the eye. I led a student team, with Stanford Medicine and Microsoft, that worked out how it would run in real health systems, from workflow to reimbursement.",
+      "Healthcare from the Eye (HFTE) uses imaging and AI to read signs of health from the eye, which is called oculomics. I led a student team, with Stanford Medicine and Microsoft, that worked out how it would run in real health systems, from workflow to reimbursement.",
     deliverables: [
       "Operations analysis",
       "Coordinating the student team",
@@ -229,7 +229,7 @@ export const industryRoles: Role[] = [
     location: "USA",
     summary: "We had 48 hours to build a health prototype. It took 1st in Social Good and 3rd in brain–computer interfaces.",
     detail:
-      "I led the team that built NeurAgility, an XR and wearable-sensor prototype for prehab, at Stanford XR Hack the Bay in 2024. We won Social Good, placed 3rd in brain–computer interfaces, and were overall finalists.",
+      "At Stanford XR Hack the Bay in 2024 I led the team that built NeurAgility, which is a prehab prototype that uses XR and a wearable sensor. We won Social Good, placed 3rd in brain–computer interfaces, and were overall finalists.",
     deliverables: [
       "1st place, Social Good",
       "3rd place, brain–computer interfaces",
@@ -246,7 +246,7 @@ export const industryRoles: Role[] = [
     location: "Remote",
     summary: "I advise an early-stage company on product and fundraising.",
     detail:
-      "NORA is an early-stage company. I advise them on product and clinical strategy, fundraising, and partnerships.",
+      "NORA is an early-stage company that I advise on product and clinical strategy, fundraising, and partnerships.",
     deliverables: [
       "Memos on product and clinical strategy",
       "The fundraising story",
@@ -265,7 +265,7 @@ export const educationRoles: Role[] = [
     location: "USA",
     summary: "I coached a student team on bringing NOURISH into Stanford Health Care's clinics and menus.",
     detail:
-      "I led the NOURISH project in Stanford's Health Consulting Group course. Our student consultants had to work out how NOURISH could fit into Stanford Health Care's clinical workflow and its food menu.",
+      "In Stanford's Health Consulting Group course I led the NOURISH project, and our student consultants had to work out how it could fit into Stanford Health Care's clinical workflow and its food menu.",
     deliverables: [
       "Coached the student team every week",
       "Background materials, stakeholder context, and access to resources",
@@ -283,7 +283,7 @@ export const educationRoles: Role[] = [
     location: "USA",
     summary: "I mentor master's theses that build on the NOURISH glucose-monitoring study.",
     detail:
-      "I mentor students in Stanford's Community Health and Prevention Research (CHPR) master's program, which I did myself. Their theses build on the NOURISH continuous glucose monitoring (CGM) study.",
+      "I did the Community Health and Prevention Research (CHPR) master's at Stanford myself, and now I mentor students in it whose theses build on the NOURISH continuous glucose monitoring (CGM) study.",
     deliverables: [
       "Scoping projects and writing research plans",
       "Help with CGM study methods and data",
@@ -299,7 +299,7 @@ export const educationRoles: Role[] = [
     location: "USA",
     summary: "I write the nutrition curriculum that NOURISH uses for clinicians in training.",
     detail:
-      "I write the residency curriculum for NOURISH PFEME. It turns nutrition and behavior-change principles into something clinicians in training can use.",
+      "NOURISH PFEME has a residency curriculum and I'm the one writing it, so that clinicians in training get nutrition and behavior-change principles in a form they can use.",
     deliverables: [
       "Curriculum for clinician residents",
       "Nutrition and behavior-change content",
@@ -317,7 +317,7 @@ export const educationRoles: Role[] = [
     location: "Nigeria",
     summary: "Students went from what they're curious about to a pitch, one exercise at a time.",
     detail:
-      "I led a hands-on entrepreneurship bootcamp for TLIA's creative savants in Nigeria, and I built it in stages. Students start by mapping what they're curious about, and by the end they have a thesis they can pitch. On the way they watch how customers work, score the problems they find, and run quick tests.",
+      "I built and led a hands-on entrepreneurship bootcamp in Nigeria for TLIA's creative savants. They start by mapping what they're curious about, then watch how customers work, score the problems they find, and run quick tests, and by the end they have a thesis they can pitch.",
     deliverables: [
       "The curriculum and the order it runs in",
       "Exercises on finding needs, scoring pain points, validation, and pitching",
@@ -334,7 +334,7 @@ export const educationRoles: Role[] = [
     location: "Australia",
     summary: "I taught PhD students how to do evidence synthesis, up to a first-author paper.",
     detail:
-      "I taught and mentored PhD students in evidence synthesis, from meta-analysis through to a first-author paper.",
+      "I taught PhD students how to do evidence synthesis and mentored them from the meta-analysis through to a first-author paper.",
     deliverables: [
       "Research methods teaching",
       "Help with meta-analyses and scoping reviews",
@@ -355,7 +355,7 @@ export const policyRoles: Role[] = [
     location: "Australia",
     summary: "What helps preventive health checks happen in Aboriginal and Torres Strait Islander primary care.",
     detail:
-      "I studied why preventive health checks for chronic disease do or don't happen in Aboriginal and Torres Strait Islander primary care.",
+      "I studied what gets in the way of preventive health checks for chronic disease in Aboriginal and Torres Strait Islander primary care, and what helps them happen.",
     deliverables: [
       "Realist review of what helps or stops preventive health checks",
       "Paper in Health Research Policy and Systems, 2025",
@@ -371,7 +371,7 @@ export const policyRoles: Role[] = [
     location: "Australia",
     summary: "I helped set up a disability research advisory unit and wrote protocols for how policymakers and researchers work together.",
     detail:
-      "I wrote protocols for policymakers and researchers to work together and helped set up a disability research advisory unit. I also advised on turning research into practice, and sat on procurement panels.",
+      "I helped set up a disability research advisory unit, and I wrote the protocols for how policymakers and researchers would work together. I was also there to advise on turning research into practice, and I sat on procurement panels.",
     deliverables: [
       "Protocols for partnerships between policymakers and researchers",
       "Support for a new disability research advisory unit",
@@ -387,7 +387,7 @@ export const policyRoles: Role[] = [
     location: "Australia",
     summary: "I coordinated compliance for policy proposals in the October 2022 NDIS budget and wrote ministerial briefs.",
     detail:
-      "For the October 2022 NDIS budget, I coordinated the compliance of policy proposals with the Office of Best Practice Regulation. I also wrote ministerial briefs and new proposals.",
+      "During the October 2022 NDIS budget it was my job to coordinate with the Office of Best Practice Regulation so that our policy proposals complied, and I wrote ministerial briefs and new proposals as well.",
     deliverables: [
       "Compliance with the Office of Best Practice Regulation",
       "Work on the October 2022 NDIS budget",
@@ -403,7 +403,7 @@ export const policyRoles: Role[] = [
     location: "Australia",
     summary: "I worked with the states and territories so that more survivors of institutional child sexual abuse could get redress.",
     detail:
-      "The aim was to expand redress for survivors of institutional child sexual abuse. I coordinated the work between the Commonwealth, states, and territories, and wrote briefs for senior executives and Attorneys-General.",
+      "The scheme gives redress to survivors of institutional child sexual abuse, and we were working to expand it. That meant coordinating between the Commonwealth, states, and territories, and I wrote briefs for senior executives and Attorneys-General.",
     deliverables: [
       "Work across the Commonwealth, states, and territories",
       "Expanding redress for survivors of institutional child sexual abuse",
@@ -419,7 +419,7 @@ export const policyRoles: Role[] = [
     location: "Australia",
     summary: "Social policy research and briefings for Parliament.",
     detail:
-      "I did research, social policy analysis, and briefings in the Library's Social Policy Division.",
+      "I did research and social policy analysis in the Library's Social Policy Division, and I wrote briefings.",
     deliverables: [
       "Research in the Social Policy Division",
       "Social policy analysis",
