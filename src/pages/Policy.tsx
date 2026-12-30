@@ -6,8 +6,8 @@ export function Policy() {
   return (
     <PageShell>
       <PageIntro
-        title="Public policy, and putting it into practice"
-        description="Three teams at Australia's Department of Social Services, the Parliamentary Library, and research in Indigenous primary care."
+        title="Public policy, from Parliament to primary care"
+        description="At Australia's Department of Social Services, at the Parliamentary Library, and in Indigenous primary care."
       />
 
       <RolesTimeline roles={policyRoles} title="Policy and implementation roles" />

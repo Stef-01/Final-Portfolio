@@ -27,7 +27,7 @@ export const llmsTxt = () =>
                 .map(([path, page]) => `[${name(page.title)}](${SITE}${path}): ${page.description}`),
         ),
         "## Projects",
-        list(projects.map((project) => `[${project.title}](${SITE}/project/${project.id}): ${project.subtitle} ${project.brief.result}`)),
+        list(projects.map((project) => `[${project.title}](${SITE}/project/${project.id}.txt): ${project.subtitle} ${project.brief.result}`)),
         "## Papers",
         list(publications.map((paper) => `[${paper.title}](${paper.paperUrl}): ${paper.journal}, ${paper.year}. ${paper.authorRole}.`)),
         "## Contact",
@@ -79,6 +79,14 @@ const project = (entry: Project) =>
         entry.media.length > 0 && join("### Pictures", list(entry.media.map((media) => `${media.alt}. ${media.caption}`))),
         entry.video && `Video, ${entry.video.title}: ${entry.video.caption}`,
     );
+
+/** One project's full write-up, for the plain-text file its page links to. */
+export const projectTxt = (entry: Project) =>
+    join(
+        `# ${entry.title}, by ${NAME}`,
+        `Written in the first person by ${NAME}. More at ${SITE}/llms-full.txt`,
+        project(entry),
+    ) + "\n";
 
 const talk = (entry: Talk) =>
     `${entry.topic}. ${[entry.title, entry.venue, entry.location, entry.date].filter(Boolean).join(", ")}.${

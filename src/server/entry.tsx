@@ -5,7 +5,7 @@ import { StaticRouter } from "react-router-dom";
 import { App } from "../App";
 import { notFound, pages, projectMeta, SITE } from "../lib/pageMeta";
 import { projects } from "../types/project";
-import { llmsFullTxt, llmsTxt } from "./fullText";
+import { llmsFullTxt, llmsTxt, projectTxt } from "./fullText";
 import { structuredData } from "./structuredData";
 
 /** What the build writes for one address. */
@@ -77,5 +77,9 @@ export const prerender = async (): Promise<{ pages: PrerenderedPage[]; notFound:
         notFound: { path: "/404", module: "", ...notFound, data: {}, html: await render("/404") },
     };
 };
+
+/** Each project's full write-up as a text file next to its page. */
+export const projectFiles = () =>
+    projects.map((project) => ({ path: `/project/${project.id}.txt`, text: projectTxt(project) }));
 
 export { llmsFullTxt, llmsTxt, SITE };

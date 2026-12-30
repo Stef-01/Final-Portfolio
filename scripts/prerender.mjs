@@ -11,10 +11,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const serverBuild = path.join(root, "node_modules/.prerender");
 
-const { prerender, llmsTxt, llmsFullTxt, SITE } = await import(
+const { prerender, projectFiles, llmsTxt, llmsFullTxt, SITE } = await import(
   pathToFileURL(path.join(serverBuild, "entry.js")).href
 );
 const template = await readFile(path.join(dist, "index.html"), "utf8");
+const textFiles = projectFiles();
 const manifest = JSON.parse(await readFile(path.join(dist, ".vite/manifest.json"), "utf8"));
 
 const escape = (text) =>
@@ -61,6 +62,11 @@ const build = (page, { noindex = false } = {}) => {
     html = swap(html, new RegExp(`<meta ${attribute}="${name}"[^>]*>`), `<meta ${attribute}="${name}" content="${value}" />`);
   }
   html = swap(html, /<link rel="canonical"[^>]*>/, noindex ? "" : `<link rel="canonical" href="${url}" />`);
+  // A project page points at its own write-up; every other page keeps the whole site's.
+  const fullText = textFiles.find((file) => file.path === `${page.path}.txt`);
+  if (fullText) {
+    html = swap(html, /<link rel="alternate"[^>]*>/, `<link rel="alternate" type="text/plain" href="${fullText.path}" title="Full write-up of this project" />`);
+  }
   html = swap(html, "</head>", `${head.join("\n      ")}\n    </head>`);
   return swap(html, '<div id="root"></div>', `<div id="root">${page.html}</div>`);
 };
@@ -75,13 +81,14 @@ const { pages, notFound } = await prerender();
 
 await Promise.all([
   ...pages.map((page) => write(path.join(page.path, "index.html"), build(page))),
+  ...textFiles.map((file) => write(file.path, file.text)),
   write("404.html", build(notFound, { noindex: true })),
   write("llms.txt", llmsTxt()),
   write("llms-full.txt", llmsFullTxt()),
   write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`),
   write(
     "sitemap.xml",
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...pages, ...textFiles]
       .map((page) => `  <url><loc>${SITE}${page.path}</loc></url>`)
       .join("\n")}\n</urlset>\n`,
   ),
@@ -91,4 +98,4 @@ await Promise.all([
 await rm(path.join(dist, ".vite"), { recursive: true });
 await rm(serverBuild, { recursive: true });
 
-console.log(`Prerendered ${pages.length} pages, 404.html, llms.txt, llms-full.txt, robots.txt, and sitemap.xml`);
+console.log(`Prerendered ${pages.length} pages, ${textFiles.length} project text files, 404.html, llms.txt, llms-full.txt, robots.txt, and sitemap.xml`);

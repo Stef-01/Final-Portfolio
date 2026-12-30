@@ -41,7 +41,7 @@ const Figure = ({ media, sizes, brief = false }: { media: ProjectMedia; sizes: s
 /** Text beside its picture. Sections without one put the heading in that column. */
 const StorySection = ({ section }: { section: ProjectSection }) => {
     const heading = <h2 className="t-h2 font-bold text-gray-900">{section.title}</h2>;
-    const body = section.body.map((paragraph) => (
+    const body = section.story.map((paragraph) => (
         <p key={paragraph} className="max-w-[62ch] text-lg leading-relaxed text-gray-700">
             {paragraph}
         </p>
@@ -74,22 +74,9 @@ const Fact = ({ label, children }: { label: string; children: React.ReactNode })
     </div>
 );
 
-/** Reading time of the full case study at 220 words a minute. */
-const readingMinutes = ({ description, outcome, highlights, sections, caseStudy }: Project) => {
-    const text = [
-        description,
-        outcome,
-        ...highlights.flatMap((item) => [item.title, item.text]),
-        ...sections.flatMap((section) => [section.title, ...section.body]),
-        ...(caseStudy
-            ? [
-                  caseStudy.question,
-                  caseStudy.framing,
-                  caseStudy.processSummary,
-                  ...caseStudy.steps.flatMap((step) => [step.title, step.rationale, step.execution]),
-              ]
-            : []),
-    ].join(" ");
+/** Reading time of what the case study shows, at 220 words a minute. */
+const readingMinutes = ({ sections }: Project) => {
+    const text = sections.flatMap(({ title, story }) => (story.length > 0 ? [title, ...story] : [])).join(" ");
     return Math.max(1, Math.round(text.split(/\s+/).length / 220));
 };
 
@@ -97,7 +84,12 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
     const next = projects[(projects.indexOf(project) + 1) % projects.length];
     const { brief } = project;
     const upFront = project.media.filter((item) => item.short);
-    const behind = project.media.filter((item) => !item.short);
+    const told = project.sections.filter((section) => section.story.length > 0);
+    // Sections told only in the text file still show their picture here.
+    const behind = [
+        ...project.sections.flatMap((section) => (section.story.length === 0 && section.media ? [section.media] : [])),
+        ...project.media.filter((item) => !item.short),
+    ];
     const fullRef = useRef<HTMLDetailsElement>(null);
 
     // Closing from the bottom removes everything above the button, so the reader
@@ -219,7 +211,7 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
                 <summary className="block cursor-pointer list-none px-3 md:px-5 [&::-webkit-details-marker]:hidden">
                     <span className="mx-auto flex max-w-7xl items-center justify-between gap-6 rounded-[28px] bg-sand px-5 py-6 transition-colors duration-300 hover:bg-tan md:px-14 md:py-9">
                         <span className="t-h2 font-bold text-gray-900">
-                            Full case study{" "}
+                            Case study{" "}
                             <span className="whitespace-nowrap font-medium text-gray-700">
                                 {readingMinutes(project)} min read
                             </span>
@@ -235,93 +227,24 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
 
                 <div className="px-4 md:px-8">
                     <div className="mx-auto max-w-6xl">
-                        <section className="grid gap-10 pt-10 md:pt-14 lg:grid-cols-2 lg:gap-14" aria-label="Overview">
-                            <div className="space-y-4">
-                                <p className="max-w-[60ch] text-lg leading-relaxed text-gray-700">{project.description}</p>
-                                <p className="max-w-[60ch] text-lg leading-relaxed text-gray-700">{project.outcome}</p>
-                                <Tags tags={project.tools} className="pt-3" />
-                            </div>
-                            <dl>
-                                <Fact label="My role in full">{project.role}</Fact>
-                                <Fact label="Partners">{project.client}</Fact>
-                                <Fact label="Timing">{project.duration}</Fact>
+                        <section className="pt-10 md:pt-14" aria-label="At a glance">
+                            <dl className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
                                 {project.stats.map((stat) => (
                                     <Fact key={stat.label} label={stat.label}>
                                         {stat.value}
                                     </Fact>
                                 ))}
                             </dl>
+                            <Tags tags={project.tools} className="pt-6" />
                         </section>
 
-                        <section className="pt-16 md:pt-24">
-                            <h2 className="t-h1 font-bold text-gray-900">What mattered most</h2>
-                            <ul className="mt-8 grid gap-x-10 gap-y-8 md:mt-10 md:grid-cols-[repeat(auto-fit,minmax(17rem,1fr))]">
-                                {project.highlights.map((highlight) => (
-                                    <li key={highlight.title} className="border-t-2 border-gray-900 pt-4">
-                                        <h3 className="text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900">
-                                            {highlight.title}
-                                        </h3>
-                                        <p className="mt-2.5 max-w-[56ch] leading-relaxed text-gray-700">{highlight.text}</p>
-                                    </li>
-                                ))}
-                            </ul>
-                        </section>
-
-                        <div className="space-y-16 pt-20 md:space-y-24 md:pt-32">
-                            {project.sections.map((section) => (
+                        <div className="space-y-16 pt-16 md:space-y-24 md:pt-24">
+                            {told.map((section) => (
                                 <StorySection key={section.title} section={section} />
                             ))}
                         </div>
                     </div>
                 </div>
-
-                {project.caseStudy && (
-                    <section className="mt-16 px-3 md:mt-24 md:px-5">
-                        <div className="mx-auto max-w-7xl rounded-[28px] bg-sand px-5 py-10 md:px-14 md:py-16">
-                            <h2 className="t-h1 max-w-[24ch] font-bold text-gray-900">
-                                {project.caseStudy.question}
-                            </h2>
-                            <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-gray-800">
-                                {project.caseStudy.framing}
-                            </p>
-                        </div>
-                    </section>
-                )}
-
-                {project.caseStudy && (
-                    <section className="mt-20 px-3 md:mt-32 md:px-5">
-                        <div className="mx-auto grid max-w-7xl gap-12 rounded-[28px] bg-white px-5 py-10 md:px-14 md:py-16 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
-                            <div className="self-start lg:sticky lg:top-10">
-                                <h2 className="t-h1 font-bold text-gray-900">
-                                    {project.caseStudy.processHeading}
-                                </h2>
-                                <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-gray-700">
-                                    {project.caseStudy.processSummary}
-                                </p>
-                            </div>
-
-                            <ol className="space-y-12">
-                                {project.caseStudy.steps.map((step, index) => (
-                                    <li key={step.title} className="grid gap-4 sm:grid-cols-[3rem_1fr] sm:gap-6">
-                                        <span
-                                            aria-hidden="true"
-                                            className="grid h-10 w-10 place-items-center rounded-full bg-oxblood text-base font-bold tabular-nums text-white"
-                                        >
-                                            {index + 1}
-                                        </span>
-                                        <div>
-                                            <h3 className="text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900 sm:pt-1.5 md:text-2xl">
-                                                {step.title}
-                                            </h3>
-                                            <p className="mt-3 max-w-[62ch] leading-relaxed text-gray-700">{step.rationale}</p>
-                                            <p className="mt-3 max-w-[62ch] leading-relaxed text-gray-700">{step.execution}</p>
-                                        </div>
-                                    </li>
-                                ))}
-                            </ol>
-                        </div>
-                    </section>
-                )}
 
                 {behind.length > 0 && (
                     <section className="px-4 pt-16 md:px-8 md:pt-24">
@@ -338,7 +261,10 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
                     </section>
                 )}
 
-                <div className="px-4 pt-14 text-center md:pt-20">
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 px-4 pt-14 md:pt-20">
+                    <a href={`/project/${project.id}.txt`} className="text-link inline-flex min-h-11 items-center font-semibold text-gray-900">
+                        Full write-up, plain text
+                    </a>
                     <button type="button" onClick={closeFull} className="btn btn-white">
                         Close the case study
                         <ChevronUp className="h-4 w-4" aria-hidden="true" />

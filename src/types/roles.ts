@@ -369,7 +369,7 @@ export const policyRoles: Role[] = [
     organization: "Department of Social Services, NDIS Outcomes and Research Strategy",
     period: "2022",
     location: "Australia",
-    summary: "I helped set up a disability research advisory unit and wrote protocols for how policymakers and researchers work together.",
+    summary: "I helped set up a disability research advisory unit. I also wrote protocols for how policymakers and researchers work together.",
     detail:
       "I helped set up a disability research advisory unit, and I wrote the protocols for how policymakers and researchers would work together. I was also there to advise on turning research into practice, and I sat on procurement panels.",
     deliverables: [
@@ -401,7 +401,7 @@ export const policyRoles: Role[] = [
     organization: "Department of Social Services, National Redress Scheme",
     period: "2021 – 2022",
     location: "Australia",
-    summary: "I worked with the states and territories so that more survivors of institutional child sexual abuse could get redress.",
+    summary: "I worked with the states and territories to help more survivors of institutional child sexual abuse get redress.",
     detail:
       "The scheme gives redress to survivors of institutional child sexual abuse, and we were working to expand it. That meant coordinating between the Commonwealth, states, and territories, and I wrote briefs for senior executives and Attorneys-General.",
     deliverables: [
