@@ -110,7 +110,7 @@ export const llmsFullTxt = () =>
         "### Programs and training",
         list(programs.map((entry) => `${entry.title}, ${entry.school}, ${entry.period}. ${entry.detail}`)),
         "# Papers",
-        `${scholarMetrics.publications} peer-reviewed papers, ${scholarMetrics.citations} citations, h-index ${scholarMetrics.hIndex} (Google Scholar, ${scholarMetrics.verified}).`,
+        `${scholarMetrics.publications} peer-reviewed papers, ${scholarMetrics.citations} citations, h-index ${scholarMetrics.hIndex}, i10-index ${scholarMetrics.i10Index} (Google Scholar, ${scholarMetrics.verified}).`,
         ...publications.map((paper) =>
             join(
                 `## ${paper.title}`,

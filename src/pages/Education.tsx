@@ -9,15 +9,6 @@ import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
 const TLIA_ID = "tlia-entrepreneurship-bootcamp";
 
-const educationStats = [
-  { value: String(educationRoles.length), label: "roles" },
-  {
-    value: String(educationRoles.filter((role) => role.organization.includes("Stanford")).length),
-    label: "at Stanford",
-  },
-  { value: String(new Set(educationRoles.map((role) => role.location)).size), label: "countries" },
-];
-
 export function Education(): JSX.Element {
   const [showCurriculum, setShowCurriculum] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -48,7 +39,6 @@ export function Education(): JSX.Element {
       <PageIntro
         title="Teaching research methods, nutrition, and how to start a venture"
         description="At Stanford, at the Australian National University, and at a founders' bootcamp in Nigeria."
-        stats={educationStats}
       />
 
       <section className="px-3 pt-16 md:px-8 md:pt-24">

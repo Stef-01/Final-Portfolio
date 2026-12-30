@@ -58,10 +58,6 @@ export function Presentations() {
             <PageIntro
                 title="Talks, posters, and grand rounds"
                 description="On gene-guided prescribing, oculomics, Indigenous health, and biosecurity."
-                stats={[
-                    { value: String(conferenceTalks.length), label: "conference presentations" },
-                    { value: String(invitedTalks.length), label: "invited talks and grand rounds" },
-                ]}
             />
 
             <TalkSection title="Conference presentations" talks={conferenceTalks} />

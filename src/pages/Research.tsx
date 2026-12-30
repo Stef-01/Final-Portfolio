@@ -19,8 +19,6 @@ export function Research() {
         stats={[
           { value: scholarMetrics.publications, label: "publications" },
           { value: scholarMetrics.citations, label: "citations" },
-          { value: scholarMetrics.hIndex, label: "h-index" },
-          { value: scholarMetrics.i10Index, label: "i10-index" },
         ]}
       >
         <a
