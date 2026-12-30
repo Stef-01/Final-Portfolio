@@ -38,8 +38,11 @@ export const ScrollToTop = () => {
         return () => window.removeEventListener("pagehide", persist);
     }, []);
 
-    // Remember the spot for this history entry while it is on screen.
-    useEffect(() => {
+    // Remember the spot for this history entry while it is on screen. This has to
+    // be a layout effect: it stops listening before the next page scrolls to its
+    // top. A plain effect cleans up later, and on a slow phone it would record
+    // that jump as the reader's place on the page they just left.
+    useLayoutEffect(() => {
         const save = () => positions.set(key, window.scrollY);
         window.addEventListener("scroll", save, { passive: true });
         return () => window.removeEventListener("scroll", save);

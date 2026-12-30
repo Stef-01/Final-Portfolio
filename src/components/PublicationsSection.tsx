@@ -127,7 +127,7 @@ const PublicationCard = ({
             target="_blank"
             rel="noreferrer"
             className="inline-flex min-h-11 items-center gap-2 px-2 text-[15px] font-medium text-gray-600 transition-colors hover:text-gray-900"
-            aria-label={`${publication.citations} Google Scholar citations for ${publication.title}`}
+            aria-label={`${publication.citations} Google Scholar ${publication.citations === 1 ? "citation" : "citations"} for ${publication.title}`}
           >
             <BarChart3 className="h-4 w-4" aria-hidden="true" />
             {publication.citations} {publication.citations === 1 ? "citation" : "citations"}

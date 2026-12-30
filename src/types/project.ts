@@ -540,7 +540,7 @@ export const projects: Project[] = [
                 },
                 {
                     title: "Show the muscle working",
-                    rationale: "A health prototype has to show that movement is really being sensed and not just animated. Seeing the signal helps people believe it.",
+                    rationale: "In a health prototype, people have to see that their real movement is being sensed. A live signal helps them believe it.",
                     execution: "Our demo shows the wearable setup and how the signal changes between baseline and activation.",
                 },
                 {
@@ -647,7 +647,7 @@ export const projects: Project[] = [
             },
         ],
         caseStudy: {
-            question: "How does a two-minute retinal scan become dependable care, and not just a good demo?",
+            question: "How does a two-minute retinal scan become care that people can depend on?",
             framing: "The hard part was outside the algorithm. The scan had to fit the working day in primary care, put results in the health record, and trigger the right referral or follow-up. People's incentives had to line up, and someone had to pay for it.",
             processHeading: "From an unmet need to a rollout plan",
             processSummary: "We followed identify, invent, and implement. Each phase removed some doubt and left us with something the team could use in the next one.",
@@ -685,7 +685,7 @@ export const projects: Project[] = [
             { src: hfteStakeholderEcosystem, alt: "Healthcare from the Eye ecosystem map grouping technology, health-care, payer, and patient-engagement partners", caption: "HFTE only works if several organizations move together, so we mapped all of them.", fit: "contain", aspect: "16/9" },
             { src: hfteWorkflowComparison, alt: "Presentation slide comparing a 30-to-50-minute specialist workflow with a two-minute Healthcare from the Eye pathway", caption: "The new pathway puts screening in primary care and keeps the consultation, referral, and follow-up steps.", fit: "contain", aspect: "16/9" },
             { src: hfteScalingChallenges, alt: "Three-column analysis of workflow implementation, adoption, and reimbursement barriers with proposed responses", caption: "Three linked problems: workflow, adoption, and reimbursement.", fit: "contain", aspect: "16/9" },
-            { src: hfteRevenueModel, alt: "Scenario revenue model showing patient volume, payer mix, equipment, cloud, algorithm, and staff-cost assumptions", caption: "Each assumption is on show, so people can test the numbers and not just argue about them.", fit: "contain", aspect: "16/9" },
+            { src: hfteRevenueModel, alt: "Scenario revenue model showing patient volume, payer mix, equipment, cloud, algorithm, and staff-cost assumptions", caption: "Each assumption is on show, so anyone can change the numbers and see what happens.", fit: "contain", aspect: "16/9" },
             { src: hfteDeliverables, alt: "Presentation slide showing the three project deliverables: revenue model, HFTE awareness paper, and strategic action plan", caption: "The three things we handed over.", fit: "contain", aspect: "16/9" },
         ],
         mediaHeading: "From the project deck",
@@ -724,7 +724,7 @@ export const projects: Project[] = [
                 title: "About the program",
                 body: [
                     "Biodesign for Digital Health (BIOE 273 / MED 273) is a small, application-only course run by the Stanford Mussallem Center for Biodesign. Over ten weeks, students from different fields work on one project. They have experienced instructors, need coaches, mentors, and more than 50 digital health and industry experts to draw on.",
-                    "The method matters as much as the name. Stanford Biodesign has been refining it since 2000. Teams start with an important need that nobody has met, not with a technology they like. They come up with responses, screen them, and plan a rollout that can survive clinical, operational, regulatory, payment, and business limits.",
+                    "Stanford Biodesign has been refining its method since 2000. Teams start with an important need that nobody has met, before they think about technology. They come up with responses, screen them, and plan a rollout that can survive clinical, operational, regulatory, payment, and business limits.",
                 ],
             },
             {
@@ -800,7 +800,7 @@ export const projects: Project[] = [
                 },
                 {
                     title: "Prototype the app and the companion",
-                    rationale: "It had to work as care, not as a list of features. Children and stressed adults both needed to understand it.",
+                    rationale: "It had to work as care. Children and stressed adults both needed to understand it.",
                     execution: "We developed PainGone for plans, logs, reminders, questions, flags, and contacting the care team, and paired it with PainGuin. Then we mapped discharge, the daily routine, alerts, and escalation.",
                 },
                 {
