@@ -4,32 +4,29 @@ export const education = [
     institution: "Stanford University",
     period: "2025–2026",
     detail: "GPA 4.075/4.3, QUAD Fellow",
-    note: "Thesis on AI for gene-guided prescribing, advised by Prof. Palaniappan.",
+    note: "My thesis is on AI for gene-guided prescribing. Prof. Palaniappan is my advisor.",
   },
   {
     degree: "Doctor of Medicine",
     institution: "Macquarie University",
     period: "2023–2027",
-    note: "Paused for a year to take the Stanford master's degree.",
+    note: "I took a year out of it for the Stanford master's.",
   },
   {
     degree: "Bachelor of Health Science with First Class Honours",
     institution: "Australian National University",
     period: "2019–2023",
     detail: "GPA 6.92/7.0",
-    note: "Population health, research methods, and health systems.",
   },
 ];
 
-export const researchAreas = [
-  "AI methods for gene-guided prescribing in clinical practice",
-  "How health systems deliver care to Indigenous Australians",
-  "Running oculomics devices in clinics, with Microsoft and Stanford Medicine",
-  "Medical device regulation, and what it does to innovation and equity",
-  "AI for biosecurity and for detecting synthetic bioweapons",
-];
+export interface Award {
+  title: string;
+  period: string;
+  detail?: string;
+}
 
-export const awards = [
+export const awards: Award[] = [
   {
     title: "IIE QUAD Fellowship",
     period: "2025–2026",
@@ -43,17 +40,15 @@ export const awards = [
   {
     title: "Robert Menzies College Academic Scholarship",
     period: "2023",
-    detail: "For university results.",
   },
   {
     title: "ANU Chancellor’s Letter of Commendation",
     period: "2020 and 2022",
-    detail: "For academic results.",
   },
   {
     title: "ANU Plus Award",
     period: "2022",
-    detail: "For 100 hours of volunteering and a program of reflection on community service.",
+    detail: "For 100 hours of volunteering.",
   },
 ];
 
@@ -66,6 +61,7 @@ export const press = [
   },
 ];
 
+/** What search engines are told I know about. The Bio page shows subjects.ts. */
 export const expertise = [
   "Health systems design",
   "Pharmacogenomics",

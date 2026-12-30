@@ -41,7 +41,7 @@ export const chapters: TimelineChapter[] = [
                 period: "2021",
                 logo: imgAustralianNationalUniversity,
                 text: "I interned at Parliament, on the recovery after COVID.",
-                detail: "I interned in policy at the Parliament of Australia, in the Parliamentary Library's Social Policy Division. I turned evidence into recommendations for the recovery after COVID.",
+                detail: "I interned at the Parliament of Australia, in the Parliamentary Library's Social Policy Division, and wrote recommendations for the recovery after COVID.",
             },
             {
                 title: "180 Degrees Consulting",

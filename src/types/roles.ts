@@ -124,7 +124,7 @@ export const industryRoles: Role[] = [
     organization: "Casa",
     period: "Ongoing",
     location: "Remote",
-    summary: "An AI app that turns a craving or a photo into a cooked meal.",
+    summary: "A free app that plans weeknight dinners, with kits made by local restaurants.",
     detail:
       "You give Casa a craving or a photo and it takes you all the way to a cooked meal, using kits from local restaurants. I founded it, and I designed the product, the AI, and the business model.",
     deliverables: [

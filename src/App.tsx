@@ -23,6 +23,11 @@ const ProjectDetail = lazy(() =>
     default: module.ProjectDetail,
   })),
 );
+const ProjectWriteup = lazy(() =>
+  import("./screens/ProjectWriteup").then((module) => ({
+    default: module.ProjectWriteup,
+  })),
+);
 const Resume = lazy(() =>
   import("./pages/Resume").then((module) => ({ default: module.Resume })),
 );
@@ -69,6 +74,7 @@ const AnimatedRoutes = () => {
         <Routes location={location}>
           <Route path="/" element={<ScalehubStartupLp />} />
           <Route path="/project/:id" element={<ProjectDetail />} />
+          <Route path="/project/:id/full" element={<ProjectWriteup />} />
           <Route path="/bio" element={<Resume />} />
           <Route path="/presentations" element={<Presentations />} />
           <Route path="/policy" element={<Policy />} />

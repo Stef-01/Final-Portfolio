@@ -3,9 +3,9 @@ import { Writable } from "node:stream";
 import { renderToPipeableStream } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
 import { App } from "../App";
-import { notFound, pages, projectMeta, SITE } from "../lib/pageMeta";
+import { notFound, pages, projectMeta, SITE, writeupMeta } from "../lib/pageMeta";
 import { projects } from "../types/project";
-import { llmsFullTxt, llmsTxt, projectTxt } from "./fullText";
+import { llmsFullTxt, llmsTxt } from "./fullText";
 import { structuredData } from "./structuredData";
 
 /** What the build writes for one address. */
@@ -67,19 +67,26 @@ export const prerender = async (): Promise<{ pages: PrerenderedPage[]; notFound:
             path,
             module: "src/screens/ProjectDetail.tsx",
             ...meta,
-            data: structuredData(path, meta, project, new URL(project.image, SITE).href),
+            data: structuredData(path, meta, { project, image: new URL(project.image, SITE).href }),
+            html: await render(path),
+        };
+    });
+    const writeupPages = projects.map(async (project) => {
+        const path = `/project/${project.id}/full`;
+        const meta = writeupMeta(project);
+        return {
+            path,
+            module: "src/screens/ProjectWriteup.tsx",
+            ...meta,
+            data: structuredData(path, meta, { project, full: true }),
             html: await render(path),
         };
     });
 
     return {
-        pages: await Promise.all([...listed, ...projectPages]),
+        pages: await Promise.all([...listed, ...projectPages, ...writeupPages]),
         notFound: { path: "/404", module: "", ...notFound, data: {}, html: await render("/404") },
     };
 };
-
-/** Each project's full write-up as a text file next to its page. */
-export const projectFiles = () =>
-    projects.map((project) => ({ path: `/project/${project.id}.txt`, text: projectTxt(project) }));
 
 export { llmsFullTxt, llmsTxt, SITE };

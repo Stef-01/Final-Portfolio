@@ -19,7 +19,7 @@ const aspectClass: Record<NonNullable<ProjectMedia["aspect"]>, string> = {
     "4/3": "aspect-[4/3]",
 };
 
-const Figure = ({ media, sizes, brief = false }: { media: ProjectMedia; sizes: string; brief?: boolean }) => (
+const Figure = ({ media, sizes }: { media: ProjectMedia; sizes: string }) => (
     <figure>
         <div className={`picture-edge ${aspectClass[media.aspect ?? "4/3"]} overflow-hidden rounded-[20px] bg-white`}>
             <ImageWithFallback
@@ -33,7 +33,7 @@ const Figure = ({ media, sizes, brief = false }: { media: ProjectMedia; sizes: s
             />
         </div>
         <figcaption className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-gray-600">
-            {brief ? media.short : media.caption}
+            {media.caption}
         </figcaption>
     </figure>
 );
@@ -83,12 +83,12 @@ const readingMinutes = ({ sections }: Project) => {
 const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
     const next = projects[(projects.indexOf(project) + 1) % projects.length];
     const { brief } = project;
-    const upFront = project.media.filter((item) => item.short);
+    const upFront = project.media.filter((item) => item.upFront);
     const told = project.sections.filter((section) => section.story.length > 0);
-    // Sections told only in the text file still show their picture here.
+    // Sections told only in the full write-up still show their picture here.
     const behind = [
         ...project.sections.flatMap((section) => (section.story.length === 0 && section.media ? [section.media] : [])),
-        ...project.media.filter((item) => !item.short),
+        ...project.media.filter((item) => !item.upFront),
     ];
     const fullRef = useRef<HTMLDetailsElement>(null);
 
@@ -172,7 +172,7 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
                     {upFront.length > 0 && (
                         <div className="grid items-start gap-x-6 gap-y-8 pt-14 md:grid-cols-2 md:gap-x-8 md:pt-20">
                             {upFront.map((item) => (
-                                <Figure key={item.src} media={item} brief sizes="(max-width: 768px) 92vw, 560px" />
+                                <Figure key={item.src} media={item} sizes="(max-width: 768px) 92vw, 560px" />
                             ))}
                         </div>
                     )}
@@ -227,16 +227,7 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
 
                 <div className="px-4 md:px-8">
                     <div className="mx-auto max-w-6xl">
-                        <section className="pt-10 md:pt-14" aria-label="At a glance">
-                            <dl className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
-                                {project.stats.map((stat) => (
-                                    <Fact key={stat.label} label={stat.label}>
-                                        {stat.value}
-                                    </Fact>
-                                ))}
-                            </dl>
-                            <Tags tags={project.tools} className="pt-6" />
-                        </section>
+                        <Tags tags={project.tools} className="pt-10 md:pt-14" />
 
                         <div className="space-y-16 pt-16 md:space-y-24 md:pt-24">
                             {told.map((section) => (
@@ -262,9 +253,9 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
                 )}
 
                 <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 px-4 pt-14 md:pt-20">
-                    <a href={`/project/${project.id}.txt`} className="text-link inline-flex min-h-11 items-center font-semibold text-gray-900">
-                        Full write-up, plain text
-                    </a>
+                    <Link to={`/project/${project.id}/full`} className="text-link inline-flex min-h-11 items-center font-semibold text-gray-900">
+                        Full write-up
+                    </Link>
                     <button type="button" onClick={closeFull} className="btn btn-white">
                         Close the case study
                         <ChevronUp className="h-4 w-4" aria-hidden="true" />

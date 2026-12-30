@@ -54,3 +54,9 @@ export const projectMeta = (project: Project): PageMeta => ({
     title: `${project.title} | ${NAME}`,
     description: `${project.subtitle} ${project.brief.result}`,
 });
+
+/** The same for its full write-up. */
+export const writeupMeta = (project: Project): PageMeta => ({
+    title: `${project.title} in full | ${NAME}`,
+    description: `${project.subtitle} The full write-up: how it works, what I did, and where it stands.`,
+});

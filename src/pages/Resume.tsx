@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Mail } from "lucide-react";
 import { PageIntro, PageShell } from "../components/PageShell";
-import { Tags } from "../components/Tags";
 import { More } from "../components/More";
-import { awards, education, expertise, press, researchAreas, thirdPersonBio } from "../types/bio";
+import { awards, education, press, thirdPersonBio } from "../types/bio";
+import { subjects } from "../types/subjects";
 import { programs } from "../types/timeline";
 import { EMAIL, LINKEDIN_URL, SCHOLAR_URL } from "../lib/contact";
 
@@ -29,7 +29,7 @@ export function Resume(): JSX.Element {
     <PageShell>
       <PageIntro
         title="Stefan Thottunkal"
-        description="Medical student and researcher. I've worked in government, and I build health products."
+        description="I'm a medical student and researcher. I've worked in government, and I build health products."
       >
         <div className="mt-8 flex flex-wrap gap-2.5">
           <a href={`mailto:${EMAIL}`} className="btn btn-ink">
@@ -60,7 +60,7 @@ export function Resume(): JSX.Element {
                     <span className="font-medium text-gray-900">{item.institution}</span>
                     {item.detail ? `, ${item.detail}` : ""}
                   </p>
-                  <p className="mt-2 max-w-[62ch] leading-relaxed text-gray-700">{item.note}</p>
+                  {item.note && <p className="mt-2 max-w-[62ch] leading-relaxed text-gray-700">{item.note}</p>}
                 </Row>
               ))}
             </ul>
@@ -79,11 +79,20 @@ export function Resume(): JSX.Element {
             </More>
           </Section>
 
-          <Section title="Current research">
+          <Section title="Work by subject">
             <ul className={rows}>
-              {researchAreas.map((area) => (
-                <li key={area} className="max-w-none py-4 text-lg leading-snug text-gray-900 md:py-5 md:text-xl">
-                  {area}
+              {subjects.map((subject) => (
+                <li key={subject.name}>
+                  <details className="group/subject">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-medium leading-snug text-gray-900 md:py-5 md:text-xl [&::-webkit-details-marker]:hidden">
+                      <h3>{subject.name}</h3>
+                      <ChevronDown
+                        className="h-5 w-5 shrink-0 text-gray-600 transition-transform duration-300 group-open/subject:rotate-180"
+                        aria-hidden="true"
+                      />
+                    </summary>
+                    <p className="max-w-[62ch] pb-6 leading-relaxed text-gray-700">{subject.record}</p>
+                  </details>
                 </li>
               ))}
             </ul>
@@ -94,7 +103,9 @@ export function Resume(): JSX.Element {
               {awards.map((award) => (
                 <Row key={award.title} when={award.period}>
                   <h3 className="text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900">{award.title}</h3>
-                  <p className="mt-1.5 max-w-[62ch] leading-relaxed text-gray-700">{award.detail}</p>
+                  {award.detail && (
+                    <p className="mt-1.5 max-w-[62ch] leading-relaxed text-gray-700">{award.detail}</p>
+                  )}
                 </Row>
               ))}
             </ul>
@@ -118,10 +129,6 @@ export function Resume(): JSX.Element {
                 </Row>
               ))}
             </ul>
-          </Section>
-
-          <Section title="Methods and subjects">
-            <Tags tags={expertise} className="lg:pt-7" />
           </Section>
 
           <Section title="Bio for events">

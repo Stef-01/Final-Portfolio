@@ -4,6 +4,7 @@ import type { PageMeta } from "../lib/pageMeta";
 import { awards, education, expertise, press, thirdPersonBio } from "../types/bio";
 import type { Project } from "../types/project";
 import { publications } from "../types/publications";
+import { writeups } from "../types/writeups";
 import { conferenceTalks, invitedTalks } from "../types/talks";
 
 const PERSON = `${SITE}/#stefan`;
@@ -94,9 +95,17 @@ const pageType: Record<string, string> = {
     "/bio": "ProfilePage",
 };
 
+interface ProjectPage {
+    project: Project;
+    image?: string;
+    /** Set for the full write-up, which has its own page. */
+    full?: boolean;
+}
+
 /** The JSON-LD for one page. */
-export const structuredData = (path: string, meta: PageMeta, project?: Project, image?: string) => {
+export const structuredData = (path: string, meta: PageMeta, { project, image, full }: Partial<ProjectPage> = {}) => {
     const url = SITE + path;
+    const projectUrl = project && `${SITE}/project/${project.id}`;
     const page = {
         "@type": pageType[path] ?? "WebPage",
         "@id": `${url}#page`,
@@ -105,7 +114,7 @@ export const structuredData = (path: string, meta: PageMeta, project?: Project, 
         description: meta.description,
         isPartOf: { "@id": WEBSITE },
         ...(path === "/bio" ? { mainEntity: me } : { about: me }),
-        ...(project ? { mainEntity: { "@id": `${url}#project` } } : {}),
+        ...(project ? { mainEntity: { "@id": full ? `${url}#article` : `${url}#project` } } : {}),
     };
     const breadcrumbs =
         path === "/"
@@ -115,11 +124,33 @@ export const structuredData = (path: string, meta: PageMeta, project?: Project, 
                       "@type": "BreadcrumbList",
                       itemListElement: [
                           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-                          { "@type": "ListItem", position: 2, name: meta.title.split(" | ")[0], item: url },
+                          ...(project && full
+                              ? [
+                                    { "@type": "ListItem", position: 2, name: project.title, item: projectUrl },
+                                    { "@type": "ListItem", position: 3, name: "Full write-up", item: url },
+                                ]
+                              : [{ "@type": "ListItem", position: 2, name: meta.title.split(" | ")[0], item: url }]),
                       ],
                   },
               ];
-    const work = project
+    const article =
+        project && full
+            ? [
+                  {
+                      "@type": "Article",
+                      "@id": `${url}#article`,
+                      headline: meta.title.split(" | ")[0],
+                      description: project.description,
+                      articleSection: writeups[project.id].map((section) => section.title),
+                      keywords: [...project.tags, ...project.tools],
+                      inLanguage: "en",
+                      url,
+                      author: { ...me, "@type": "Person", name: NAME },
+                      about: { "@id": `${projectUrl}#project` },
+                  },
+              ]
+            : [];
+    const work = project && !full
         ? [
               {
                   "@type": "CreativeWork",
@@ -131,6 +162,7 @@ export const structuredData = (path: string, meta: PageMeta, project?: Project, 
                   keywords: project.tags,
                   url,
                   image,
+                  subjectOf: { "@id": `${url}/full#article` },
                   contributor: { "@type": "Role", roleName: project.brief.role, contributor: me },
               },
           ]
@@ -144,6 +176,7 @@ export const structuredData = (path: string, meta: PageMeta, project?: Project, 
             page,
             ...breadcrumbs,
             ...work,
+            ...article,
             ...(path === "/research" ? papers : []),
             ...(path === "/presentations" ? talks : []),
         ],
