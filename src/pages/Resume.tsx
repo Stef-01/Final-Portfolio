@@ -105,11 +105,10 @@ export function Resume(): JSX.Element {
           </Section>
 
           <Section title="Bio for events">
-            <div className="lg:pt-5">
-              <p className="max-w-[62ch] text-lg leading-relaxed text-gray-700">{thirdPersonBio[0]}</p>
-              <More label="Rest of the bio" className="mt-2">
+            <div className="lg:pt-4">
+              <More label="Read the bio">
                 <div className="space-y-4">
-                  {thirdPersonBio.slice(1).map((paragraph) => (
+                  {thirdPersonBio.map((paragraph) => (
                     <p key={paragraph} className="max-w-[62ch] text-lg leading-relaxed text-gray-700">
                       {paragraph}
                     </p>
