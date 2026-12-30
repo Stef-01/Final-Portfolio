@@ -1,6 +1,7 @@
 import { Suspense, lazy, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useIsClient } from "../hooks/useIsClient";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { DnaHelix } from "./DnaHelix";
 
@@ -12,19 +13,19 @@ const topics = [
     title: "Precision oncology",
     to: "/research#role-han-lab",
     link: "See this role",
-    text: "I annotate tumor burden with the Han Lab at Stanford Medicine. The aim is to turn lung cancer scans into something a clinician can act on.",
+    text: "Measuring tumor burden in lung cancer, with Stanford's Han Lab.",
   },
   {
     title: "Precision nutrition",
     to: "/project/nourish-meal-explorer",
-    link: "Read the case study",
-    text: "NOURISH puts behavior-change design together with meal recommendations, so that eating well lasts.",
+    link: "See the project",
+    text: "Sides that balance a meal people already know, for NOURISH.",
   },
   {
     title: "Pharmacogenomics",
     to: "/project/pgx-llm-copilot",
-    link: "Read the case study",
-    text: "GenieRX takes pharmacogenomic evidence and CPIC guidelines and helps clinicians prescribe more safely while the patient is still in front of them.",
+    link: "See the project",
+    text: "GenieRX puts gene-guided prescribing in front of the clinician.",
   },
 ];
 
@@ -32,6 +33,7 @@ export const PrecisionMedicineSection = () => {
   const [hovered, setHovered] = useState<number | null>(null);
   const [modelFailed, setModelFailed] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const isClient = useIsClient();
 
   const flatHelix = (
     <DnaHelix
@@ -50,7 +52,7 @@ export const PrecisionMedicineSection = () => {
 
         {/* The helix is split in three. Each third lights up with its project. */}
         <div className="relative mt-6 aspect-[5/2] w-full" aria-hidden="true" onMouseLeave={() => setHovered(null)}>
-          {prefersReducedMotion || modelFailed ? (
+          {!isClient || prefersReducedMotion || modelFailed ? (
             flatHelix
           ) : (
             <Suspense fallback={flatHelix}>

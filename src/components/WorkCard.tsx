@@ -62,7 +62,6 @@ export const WorkCard = ({ project, wide = false }: WorkCardProps) => {
                 <p className={`mt-3 max-w-[46ch] text-gray-700 ${wide ? "text-lg leading-snug" : "leading-relaxed"}`}>
                     {project.subtitle}
                 </p>
-                {wide && <p className="mt-4 max-w-[52ch] leading-relaxed text-gray-600">{project.description}</p>}
             </div>
         </Link>
     );

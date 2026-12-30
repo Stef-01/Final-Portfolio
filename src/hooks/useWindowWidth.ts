@@ -1,18 +1,14 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-export function useWindowWidth() {
-    const [screenWidth, setScreenWidth] = useState(() =>
-        typeof window === "undefined" ? 0 : window.innerWidth,
+const subscribe = (onChange: () => void) => {
+    window.addEventListener("resize", onChange);
+    return () => window.removeEventListener("resize", onChange);
+};
+
+/** Window width in px, or 0 while the page is being prerendered. */
+export const useWindowWidth = () =>
+    useSyncExternalStore(
+        subscribe,
+        () => window.innerWidth,
+        () => 0,
     );
-
-    useEffect(() => {
-        function handleResize() {
-            setScreenWidth(window.innerWidth);
-        }
-
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
-
-    return screenWidth;
-}

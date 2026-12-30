@@ -1,0 +1,81 @@
+import type { ReactNode } from "react";
+import { Writable } from "node:stream";
+import { renderToPipeableStream } from "react-dom/server";
+import { StaticRouter } from "react-router-dom";
+import { App } from "../App";
+import { notFound, pages, projectMeta, SITE } from "../lib/pageMeta";
+import { projects } from "../types/project";
+import { llmsFullTxt, llmsTxt } from "./fullText";
+import { structuredData } from "./structuredData";
+
+/** What the build writes for one address. */
+export interface PrerenderedPage {
+    path: string;
+    /** The source file of the page's own chunk, so the HTML can preload it. */
+    module: string;
+    title: string;
+    description: string;
+    data: object;
+    html: string;
+}
+
+const modules: Record<string, string> = {
+    "/": "src/screens/ScalehubStartupLp.tsx",
+    "/research": "src/pages/Research.tsx",
+    "/policy": "src/pages/Policy.tsx",
+    "/industry": "src/pages/Industry.tsx",
+    "/education": "src/pages/Education.tsx",
+    "/presentations": "src/pages/Presentations.tsx",
+    "/bio": "src/pages/Resume.tsx",
+};
+
+const render = (path: string) =>
+    new Promise<string>((resolve, reject) => {
+        const router = ({ children }: { children?: ReactNode }) => (
+            <StaticRouter location={path}>{children}</StaticRouter>
+        );
+        let html = "";
+        const sink = new Writable({
+            write(chunk, _encoding, done) {
+                html += chunk;
+                done();
+            },
+        });
+        sink.on("finish", () => resolve(html));
+        const stream = renderToPipeableStream(<App router={router} />, {
+            // Everything goes in order in one piece. By default React moves long
+            // sections into hidden blocks that a script puts back.
+            progressiveChunkSize: Number.POSITIVE_INFINITY,
+            onAllReady: () => stream.pipe(sink),
+            onError: reject,
+        });
+    });
+
+/** Every page on the site as finished HTML, plus the "not found" page. */
+export const prerender = async (): Promise<{ pages: PrerenderedPage[]; notFound: PrerenderedPage }> => {
+    const listed = Object.entries(pages).map(async ([path, meta]) => ({
+        path,
+        module: modules[path],
+        ...meta,
+        data: structuredData(path, meta),
+        html: await render(path),
+    }));
+    const projectPages = projects.map(async (project) => {
+        const path = `/project/${project.id}`;
+        const meta = projectMeta(project);
+        return {
+            path,
+            module: "src/screens/ProjectDetail.tsx",
+            ...meta,
+            data: structuredData(path, meta, project, new URL(project.image, SITE).href),
+            html: await render(path),
+        };
+    });
+
+    return {
+        pages: await Promise.all([...listed, ...projectPages]),
+        notFound: { path: "/404", module: "", ...notFound, data: {}, html: await render("/404") },
+    };
+};
+
+export { llmsFullTxt, llmsTxt, SITE };

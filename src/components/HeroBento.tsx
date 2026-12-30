@@ -6,7 +6,7 @@ import pgxClinicImage from "../assets/publications/pharmacogenomics-clinicians.w
 import { scholarMetrics } from "../types/publications";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { SiteHeader } from "./SiteHeader";
-import { EASE_OUT } from "../lib/motion";
+import { EASE_OUT, enterAfter } from "../lib/motion";
 
 const CARD = "#FFFFFF";
 const CORNER_RADIUS = 28;
@@ -125,12 +125,6 @@ export function HeroBento({ onContact }: HeroBentoProps) {
     const activeStat = stats[stat.index];
     const activeFeature = features[feature.index];
 
-    const rise = (delay: number) => ({
-        initial: { opacity: 0, y: prefersReducedMotion ? 0 : 24 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.8, delay, ease: EASE_OUT },
-    });
-
     const swap = {
         initial: { opacity: 0, y: prefersReducedMotion ? 0 : 10, filter: "blur(6px)" },
         animate: { opacity: 1, y: 0, filter: "blur(0px)" },
@@ -156,17 +150,9 @@ export function HeroBento({ onContact }: HeroBentoProps) {
             <div className="flex min-h-0 flex-1 flex-col gap-3 md:gap-4 lg:flex-row">
                 {/* Main panel */}
                 <div className="relative h-[74svh] min-h-[540px] lg:h-auto lg:min-h-0 lg:flex-1">
-                    <motion.div
-                        initial={{
-                            opacity: 0,
-                            clipPath: prefersReducedMotion
-                                ? `inset(0% 0% 0% 0% round ${CORNER_RADIUS}px)`
-                                : `inset(4% 3% 4% 3% round ${CORNER_RADIUS}px)`,
-                        }}
-                        animate={{ opacity: 1, clipPath: `inset(0% 0% 0% 0% round ${CORNER_RADIUS}px)` }}
-                        transition={{ duration: 1.1, delay: 0.1, ease: EASE_OUT }}
-                        className="absolute inset-0 overflow-hidden"
-                        style={{ borderRadius: CORNER_RADIUS }}
+                    <div
+                        className="enter-panel absolute inset-0 overflow-hidden"
+                        style={{ ...enterAfter(0.1), borderRadius: CORNER_RADIUS }}
                     >
                         {/* Backdrop sampled from the portrait's studio wall so the
                             photo melts into the panel instead of sitting in a box. */}
@@ -187,13 +173,10 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-black/5"
                         />
-                    </motion.div>
+                    </div>
 
                     {/* Headline cut-out */}
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.6, delay: 0.35 }}
+                    <div
                         className="absolute bottom-0 left-0 z-10 max-w-[90%] p-6 md:max-w-[34rem] md:p-8"
                         style={{
                             backgroundColor: CARD,
@@ -207,35 +190,29 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                         <h1 className="font-bold leading-[0.9] tracking-[-0.04em] text-gray-900 text-[clamp(2.75rem,1.5rem+3.8vw,5rem)]">
                             {["Stefan", "Thottunkal"].map((line, i) => (
                                 <span key={line} className="block overflow-hidden pb-[0.06em]">
-                                    <motion.span
-                                        className="block"
-                                        initial={{ y: prefersReducedMotion ? 0 : "105%", opacity: prefersReducedMotion ? 0 : 1 }}
-                                        animate={{ y: 0, opacity: 1 }}
-                                        transition={{ duration: 1, delay: 0.5 + i * 0.09, ease: EASE_OUT }}
-                                    >
+                                    <span className="enter-word block" style={enterAfter(0.2 + i * 0.09)}>
                                         {line}
-                                    </motion.span>
+                                    </span>
                                 </span>
                             ))}
                         </h1>
 
-                        <motion.p
-                            {...rise(0.7)}
-                            className="mt-3 max-w-[22rem] text-balance text-base leading-snug text-gray-600 md:text-lg"
+                        <p
+                            style={enterAfter(0.4)}
+                            className="enter mt-3 max-w-[22rem] text-balance text-base leading-snug text-gray-600 md:text-lg"
                         >
-                            I work on precision medicine, clinical AI, and global health.
-                        </motion.p>
-
-                    </motion.div>
+                            Medical student and Stanford researcher in precision medicine, clinical AI, and global health.
+                        </p>
+                    </div>
                 </div>
 
                 {/* Side column */}
                 <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:flex lg:w-[clamp(220px,31svh,300px)] lg:shrink-0 lg:flex-col">
                     {/* Stat disc */}
-                    <motion.div
-                        {...rise(0.3)}
+                    <div
                         {...stat.pauseHandlers}
-                        className="@container relative isolate flex aspect-square w-full shrink-0 flex-col items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-tan to-tan-deep p-[10%] text-center text-gray-900"
+                        style={enterAfter(0.2)}
+                        className="enter @container relative isolate flex aspect-square w-full shrink-0 flex-col items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-tan to-tan-deep p-[10%] text-center text-gray-900"
                     >
                         <AnimatePresence mode="wait" initial={false}>
                             <motion.div key={stat.index} {...swap} className="flex flex-col items-center">
@@ -256,14 +233,14 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                                 tone="dark"
                             />
                         </div>
-                    </motion.div>
+                    </div>
 
                     {/* Image card */}
-                    <motion.a
-                        {...rise(0.4)}
+                    <a
                         href="#work"
                         onClick={scrollToWork}
-                        className="group relative isolate block aspect-square w-full overflow-hidden rounded-[28px] transition-[scale] duration-150 active:scale-[0.99] lg:aspect-auto lg:min-h-[140px] lg:flex-[1.15]"
+                        style={enterAfter(0.3)}
+                        className="enter group relative isolate block aspect-square w-full overflow-hidden rounded-[28px] transition-[scale] duration-150 active:scale-[0.99] lg:aspect-auto lg:min-h-[140px] lg:flex-[1.15]"
                     >
                         <img
                             src={pgxClinicImage}
@@ -286,13 +263,13 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
                             </span>
                         </div>
-                    </motion.a>
+                    </a>
 
                     {/* Feature card */}
-                    <motion.div
-                        {...rise(0.5)}
+                    <div
                         {...feature.pauseHandlers}
-                        className="on-ink relative col-span-2 flex min-h-[210px] flex-col justify-between overflow-hidden rounded-[28px] p-5 bg-gradient-to-b from-oxblood to-oxblood-deep text-white md:col-span-1 md:aspect-square md:min-h-0 lg:aspect-auto lg:min-h-[180px] lg:flex-1"
+                        style={enterAfter(0.4)}
+                        className="enter on-ink relative col-span-2 flex min-h-[210px] flex-col justify-between overflow-hidden rounded-[28px] p-5 bg-gradient-to-b from-oxblood to-oxblood-deep text-white md:col-span-1 md:aspect-square md:min-h-0 lg:aspect-auto lg:min-h-[180px] lg:flex-1"
                     >
                         <AnimatePresence mode="wait" initial={false}>
                             <motion.a
@@ -334,7 +311,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                                 />
                             </a>
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </div>
         </section>

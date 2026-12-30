@@ -21,13 +21,14 @@ import {
   Wallet,
 } from "lucide-react";
 import { usePhoneLayout } from "../hooks/usePhoneLayout";
+import { stakeholderRoles } from "../types/stakeholderRoles";
 
 /**
  * StakeholderEcosystem
  * ---------------------------------------------------------------------------
  * Interactive healthcare-stakeholder ecosystem map for the Systems Map
  * section. Hovering / focusing / tapping a stakeholder spotlights it and its
- * connections; stakeholders tied to a real role (see ROLES) reveal a small
+ * connections; stakeholders tied to a real role (see types/stakeholderRoles.ts) reveal a small
  * role label card.
  *
  * Desktop: an inline SVG node-graph (responsive via viewBox, keyboard
@@ -47,12 +48,6 @@ interface NodeDef {
   Icon: LucideIcon;
   label: string[];
   zone: Zone;
-}
-
-// A real role played at a stakeholder: actual title + the institution.
-interface RoleRef {
-  title: string;
-  org: string;
 }
 
 const NODES: NodeDef[] = [
@@ -83,64 +78,6 @@ const EDGES: Array<[string, string]> = [
   ["healthit", "primarycare"], ["tech", "biotech"], ["tech", "pharma"],
   ["research", "meddev"], ["research", "biotech"], ["research", "pharma"],
 ];
-
-// The real roles played at each stakeholder — up to 3 per node, each its own
-// card. Titles and institutions are taken verbatim from the role record; edit
-// here to tweak wording. Keep each entry to a real title + the institution.
-const ROLES: Record<string, RoleRef[]> = {
-  // Financing · Oversight · Public Health
-  // (Investors & Capital intentionally left empty.)
-  regulators: [
-    { title: "Policy Officer", org: "Department of Social Services, NDIS Outcomes and Research Strategy" },
-    { title: "Policy Officer", org: "Department of Social Services, NDIS Financial Policy and Strategy" },
-    { title: "Intern", org: "Parliamentary Library, Parliament of Australia" },
-  ],
-  pubhealth: [
-    { title: "Research Assistant and Consultant", org: "WHO GOARN" },
-    { title: "Research Assistant", org: "NCEPH, Australian National University" },
-  ],
-  // Innovation & Supply
-  // (Pharmaceuticals and Biotech intentionally left empty.)
-  distributor: [
-    { title: "Product and Business Development Intern", org: "Adcem Fidson JV and Stanford Seed" },
-  ],
-  meddev: [
-    { title: "Student Project Manager", org: "Microsoft and Stanford Medicine HFTE" },
-  ],
-  research: [
-    { title: "Research Assistant", org: "Han Lab, Stanford QSU" },
-    { title: "Research Collaborator", org: "Harvard HSIL" },
-  ],
-  tech: [
-    { title: "Program Lead", org: "TLIA Entrepreneurship Bootcamp, Nigeria" },
-    { title: "Mentor", org: "SCPKU Hackathon" },
-    { title: "Finalist and Category Winner", org: "Stanford XR Hack the Bay" },
-  ],
-  healthit: [
-    { title: "GenieRX Team Leader", org: "Harvard HSIL" },
-    { title: "M.S. Thesis", org: "AI in pharmacogenomic prescribing, Stanford" },
-  ],
-  // Care Delivery — Providers
-  hospitals: [
-    { title: "Student Consultant", org: "Stanford Medicine Readmissions project" },
-  ],
-  physicians: [
-    { title: "Clinical Education Project Lead", org: "NOURISH Resident Curriculum" },
-    { title: "Doctor of Medicine Student", org: "Macquarie University" },
-  ],
-  primarycare: [
-    { title: "Lead Research Coordinator", org: "NOURISH, Stanford Medicine" },
-    { title: "Research Officer", org: "ANU, Aboriginal and Torres Strait Islander preventive health" },
-  ],
-  // Patients & Community
-  patients: [
-    { title: "Nursing Assistant", org: "Baxter International, Belconnen Community Health" },
-  ],
-  advocacy: [
-    { title: "Policy Officer", org: "Department of Social Services, National Redress Scheme" },
-    { title: "Treasurer", org: "ANU BIPOC Department" },
-  ],
-};
 
 const ZONES: Array<{ id: Zone; name: string }> = [
   { id: "fin", name: "Funding, oversight, and public health" },
@@ -183,14 +120,14 @@ export function StakeholderEcosystem() {
   if (isPhoneLayout) {
     return (
       <div className="se-wrap">
-        <style>{CSS}</style>
+        <style dangerouslySetInnerHTML={{ __html: CSS }} />
         <div className="se-m">
           {ZONES.map((z) => (
             <div key={z.id} className="se-m-zone">
               <div className="se-m-ztitle">{z.name}</div>
               <ul className="se-m-list">
                 {NODES.filter((n) => n.zone === z.id).map((n) => {
-                  const roles = ROLES[n.id];
+                  const roles = stakeholderRoles[n.id];
                   return (
                     <li key={n.id} className="se-m-row">
                       <n.Icon className="se-m-icon" strokeWidth={1.6} aria-hidden="true" />
@@ -235,7 +172,7 @@ export function StakeholderEcosystem() {
   };
 
   const cardNode = current ? NODE_BY_ID[current] : null;
-  const cardRoles = current ? ROLES[current] : undefined;
+  const cardRoles = current ? stakeholderRoles[current] : undefined;
 
   let cardStyle: CSSProperties = {};
   if (cardNode && cardRoles) {
@@ -253,7 +190,7 @@ export function StakeholderEcosystem() {
 
   return (
     <div className="se-wrap">
-      <style>{CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="se-stage">
         <svg
           className={`se-map${current ? " se-dim" : ""}`}
@@ -298,7 +235,7 @@ export function StakeholderEcosystem() {
               const isActive = current === n.id;
               const isNear = neighbours.has(n.id);
               const cls = "se-node" + (isActive ? " se-active" : "") + (isNear ? " se-near" : "");
-              const roles = ROLES[n.id];
+              const roles = stakeholderRoles[n.id];
               return (
                 <g
                   key={n.id}

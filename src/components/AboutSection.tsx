@@ -22,12 +22,8 @@ export function AboutSection() {
             <div className="mx-auto grid max-w-6xl items-end gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
                 <div>
                     <p className="max-w-[34ch] text-[clamp(1.5rem,1.1rem+1.7vw,2.4rem)] font-semibold leading-[1.2] tracking-[-0.02em] text-gray-900">
-                        Stanford labs, the Australian government, and the clinics that see patients don't talk to each other much. I work across all three.
+                        Labs, government, and clinics don't talk to each other much. I've worked in all three.
                     </p>
-                    <p className="mt-7 max-w-[60ch] text-lg leading-relaxed text-gray-700">
-                        What I care about is getting health technology to the people health systems leave out. That means remote Indigenous clinics, hospitals with few resources, and patients whose medications nobody has checked against each other.
-                    </p>
-                    <p className="mt-7 text-xl font-semibold text-gray-900">Stefan T.</p>
                 </div>
 
                 {/* The topics spread out from their shared center as the section arrives. */}

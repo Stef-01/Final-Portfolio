@@ -11,33 +11,33 @@ const stages = [
   {
     title: "From curiosity to advantage",
     image: tliaCuriosityMap,
-    text: "Students map their interests, strengths, and life experience first. That way an idea starts from an advantage they really have, and nobody has to answer a generic startup prompt.",
+    text: "Students map their interests, strengths, and experience, so ideas start from an advantage they already have.",
   },
   {
     title: "Needs before ideas",
     image: tliaNeedsFinding,
-    text: "They study how customers work, what goes wrong, and what's missing before they settle on a solution.",
+    text: "They study how customers work and what goes wrong before picking a solution.",
   },
   {
     title: "Test before you build",
     image: tliaPainScoring,
-    text: "Each problem gets a score for how urgent it is and how much it matters. Then it becomes a hypothesis and a quick test, before anyone commits real resources.",
+    text: "They score each problem for urgency and importance, then run a quick test.",
   },
   {
     title: "One clear pitch",
     image: tliaPitching,
-    text: "At the end, students bring the customer, the problem, the market, their advantage, and the economics together in a single pitch.",
+    text: "Customer, problem, market, advantage, and economics, in a single pitch.",
   },
 ];
 
-const Slide = ({ src, alt, eager = false }: { src: string; alt: string; eager?: boolean }) => (
+const Slide = ({ src, alt }: { src: string; alt: string }) => (
   <div className="aspect-video overflow-hidden rounded-[20px] bg-paper">
     <ImageWithFallback
       src={src}
       alt={alt}
       wrapperClassName="h-full w-full"
       className="h-full w-full object-cover"
-      loading={eager ? "eager" : "lazy"}
+      loading="lazy"
       decoding="async"
       sizes="(max-width: 768px) 92vw, 560px"
     />
@@ -54,29 +54,13 @@ export function TeachingSection(): JSX.Element {
               Teaching entrepreneurship the way you'd teach design
             </h2>
             <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-gray-700">
-              I led the program, and I wanted students to leave with something they could do again. They watch real people, name the pain, test it cheaply, and pitch it clearly.
+              Watch real people, name the pain, test it cheaply, and pitch it clearly.
             </p>
           </div>
           <Slide
-            eager
             src={tliaTitle}
             alt="Title slide of the TLIA Entrepreneurship Bootcamp, naming Stefan Thottunkal as Entrepreneurship Bootcamp Lead"
           />
-        </div>
-
-        <div className="mt-14 grid gap-8 px-1 md:mt-20 md:grid-cols-2 md:gap-14 md:px-0">
-          <div>
-            <h3 className="t-h2 font-bold text-gray-900">How the bootcamp runs</h3>
-            <p className="mt-3 max-w-[56ch] leading-relaxed text-gray-700">
-              I built it in stages. Students start by mapping what they're curious about, and they finish with a thesis that's ready to pitch. Every stage is a hands-on exercise.
-            </p>
-          </div>
-          <div>
-            <h3 className="t-h2 font-bold text-gray-900">Teaching creative savants</h3>
-            <p className="mt-3 max-w-[56ch] leading-relaxed text-gray-700">
-              Students looked at their own experience and creative strengths and found opportunities they could test.
-            </p>
-          </div>
         </div>
 
         <ol className="mt-12 grid gap-3 md:mt-16 md:grid-cols-2 md:gap-4">

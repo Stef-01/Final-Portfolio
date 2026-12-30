@@ -27,7 +27,7 @@ export const policyInitiatives: PolicyInitiative[] = [
         description: "Policy-oriented analysis developed through parliamentary internship and public-sector exposure, focused on turning complex evidence into concise recommendations relevant to decision-makers navigating post-pandemic recovery and broader public-system questions.",
         role: "Policy analyst and evidence translator",
         scope: "Public service and government advisory environments",
-        period: "2022",
+        period: "2021",
         themes: ["Policy", "Evidence Translation", "Government"],
     },
     {

@@ -22,6 +22,16 @@ const persist = () => {
     }
 };
 
+/** A page opened by its address has no key of its own, so its path stands in. */
+const placeOf = (key: string, pathname: string) => (key === "default" ? pathname : key);
+
+const openedFresh = () => {
+    const [entry] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    return entry?.type === "navigate";
+};
+
+let isFirstPage = true;
+
 /**
  * New pages start at the top. Back and Forward return to where the reader was.
  * Pages load lazily, so the saved spot may not exist yet when the route changes;
@@ -29,7 +39,8 @@ const persist = () => {
  * scrolls for themselves.
  */
 export const ScrollToTop = () => {
-    const { key, hash } = useLocation();
+    const { key, pathname, hash } = useLocation();
+    const place = placeOf(key, pathname);
     const navigationType = useNavigationType();
 
     useEffect(() => {
@@ -43,13 +54,23 @@ export const ScrollToTop = () => {
     // top. A plain effect cleans up later, and on a slow phone it would record
     // that jump as the reader's place on the page they just left.
     useLayoutEffect(() => {
-        const save = () => positions.set(key, window.scrollY);
+        const save = () => positions.set(place, window.scrollY);
         window.addEventListener("scroll", save, { passive: true });
         return () => window.removeEventListener("scroll", save);
-    }, [key]);
+    }, [place]);
 
     useLayoutEffect(() => {
-        const saved = navigationType === "POP" ? positions.get(key) : undefined;
+        const isFirst = isFirstPage;
+        isFirstPage = false;
+        if (isFirst) {
+            // A followed link or a typed address isn't a return visit.
+            if (openedFresh()) positions.delete(place);
+            // The text is on screen before this runs. A reader who has started
+            // scrolling, or was taken to a #section by the browser, stays there.
+            if (window.scrollY > 0) return;
+        }
+
+        const saved = navigationType === "POP" ? positions.get(place) : undefined;
         const findTop = () => {
             if (saved !== undefined) return saved;
             const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
@@ -73,7 +94,7 @@ export const ScrollToTop = () => {
             stop();
             intents.forEach((name) => window.removeEventListener(name, stop));
         };
-    }, [key, hash, navigationType]);
+    }, [place, hash, navigationType]);
 
     return null;
 };

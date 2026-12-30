@@ -1,18 +1,14 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import { Analytics } from '@vercel/analytics/react'
-import App from './App'
-import '@fontsource-variable/schibsted-grotesk/index.css'
-import './index.css'
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { App } from "./App";
+import "@fontsource-variable/schibsted-grotesk/index.css";
+import "./index.css";
 
-const rootElement = document.getElementById('root')
-if (!rootElement) {
-    throw new Error("Root element #root not found in index.html")
-}
+const root = document.getElementById("root");
+if (!root) throw new Error("Root element #root not found in index.html");
 
-ReactDOM.createRoot(rootElement).render(
-    <React.StrictMode>
-        <App />
-        <Analytics />
-    </React.StrictMode>,
-)
+const app = <App router={BrowserRouter} />;
+
+// The build puts each page's finished HTML in #root. The dev server doesn't.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

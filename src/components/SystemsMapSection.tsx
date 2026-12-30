@@ -7,9 +7,8 @@ export const SystemsMapSection = () => (
         Where my work fits in the health system
       </h2>
       <p className="mt-4 max-w-[62ch] px-1 text-lg leading-relaxed text-gray-700 md:px-0">
-        A treatment can fail anywhere between the people who pay for it, approve it, deliver it, and need it.
-        I've worked in most of those places.
-        <span className="hidden md:inline"> Point at a group with a dot to see what I did there.</span>
+        I've worked in most parts of it.
+        <span className="hidden md:inline"> Point at a dot to see what I did there.</span>
       </p>
       <div className="mt-8">
         <StakeholderEcosystem />

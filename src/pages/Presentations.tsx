@@ -54,10 +54,10 @@ const TalkSection = ({ title, talks }: { title: string; talks: Talk[] }) => (
 
 export function Presentations() {
     return (
-        <PageShell title="Talks">
+        <PageShell>
             <PageIntro
                 title="Talks, posters, and grand rounds"
-                description="These are conference and invited talks on precision medicine, pharmacogenomics, oculomics, Indigenous health, and biosecurity."
+                description="On gene-guided prescribing, oculomics, Indigenous health, and biosecurity."
                 stats={[
                     { value: String(conferenceTalks.length), label: "conference presentations" },
                     { value: String(invitedTalks.length), label: "invited talks and grand rounds" },

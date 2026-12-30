@@ -12,10 +12,10 @@ export function Research() {
   const [showPublications, setShowPublications] = useState(false);
 
   return (
-    <PageShell title="Research">
+    <PageShell>
       <PageIntro
         title="Research, from the clinic to whole populations"
-        description="I study gene-guided prescribing, lung cancer, and AI diagnostics. I also look at what helps Indigenous health programs work in practice."
+        description="Gene-guided prescribing, lung cancer, AI diagnostics, and Indigenous health."
         stats={[
           { value: scholarMetrics.publications, label: "publications" },
           { value: scholarMetrics.citations, label: "citations" },
@@ -43,12 +43,7 @@ export function Research() {
       <section className="px-3 pt-20 md:px-8 md:pt-28">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-6 px-1 md:px-0 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <h2 className="t-h1 font-bold text-gray-900">Peer-reviewed publications</h2>
-              <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-gray-700">
-                Ten papers on pharmacogenomics, global health, implementation, and clinical outcomes.
-              </p>
-            </div>
+            <h2 className="t-h1 font-bold text-gray-900">Peer-reviewed publications</h2>
 
             <div className="flex shrink-0 flex-wrap gap-2.5">
               <button
@@ -72,36 +67,37 @@ export function Research() {
           </div>
 
           <div id="publications-panel" className="mt-8 md:mt-10">
-            {showPublications ? (
+            {/* Both stay in the page, so the summaries, authors, and talks can be
+                read by search engines and AI assistants before anyone clicks. */}
+            <div hidden={!showPublications}>
               <PublicationsSection />
-            ) : (
-              <ul className="rounded-[28px] bg-white px-5 md:px-10">
-                {publications.map((paper) => (
-                  <li key={paper.id} className="border-t border-gray-200 first:border-t-0">
-                    <a
-                      href={paper.paperUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group grid grid-cols-[1fr_auto] gap-x-5 gap-y-1 py-5 md:grid-cols-[4.5rem_1fr_auto] md:py-6"
-                    >
-                      <span className="col-span-2 text-gray-600 md:col-span-1 md:pt-px">{paper.year}</span>
-                      <span>
-                        <span className="block max-w-[62ch] text-lg font-semibold leading-snug text-gray-900 transition-colors group-hover:text-oxblood">
-                          {paper.title}
-                        </span>
-                        <span className="mt-1.5 block leading-relaxed text-gray-600">
-                          <span className="italic">{paper.journal}</span>. {paper.authorRole}
-                        </span>
+            </div>
+            <ul hidden={showPublications} className="rounded-[28px] bg-white px-5 md:px-10">
+              {publications.map((paper) => (
+                <li key={paper.id} className="border-t border-gray-200 first:border-t-0">
+                  <a
+                    href={paper.paperUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group grid grid-cols-[1fr_auto] gap-x-5 gap-y-1 py-5 md:grid-cols-[4.5rem_1fr_auto] md:py-6"
+                  >
+                    <span className="col-span-2 text-gray-600 md:col-span-1 md:pt-px">{paper.year}</span>
+                    <span>
+                      <span className="block max-w-[62ch] text-lg font-semibold leading-snug text-gray-900 transition-colors group-hover:text-oxblood">
+                        {paper.title}
                       </span>
-                      <ArrowUpRight
-                        className="mt-1 h-5 w-5 text-gray-500 transition-colors group-hover:text-oxblood"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+                      <span className="mt-1.5 block leading-relaxed text-gray-600">
+                        <span className="italic">{paper.journal}</span>. {paper.authorRole}
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      className="mt-1 h-5 w-5 text-gray-500 transition-colors group-hover:text-oxblood"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

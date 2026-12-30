@@ -1,15 +1,16 @@
-import React, { Suspense, lazy } from "react";
+import React, { StrictMode, Suspense, lazy } from "react";
 import {
-  BrowserRouter as Router,
   Routes,
   Route,
   useLocation,
 } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { EASE_OUT } from "./lib/motion";
 import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { NotFound } from "./components/NotFound";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { useIsClient } from "./hooks/useIsClient";
 
 // Lazy load pages to improve initial load performance
 const ScalehubStartupLp = lazy(() =>
@@ -54,11 +55,14 @@ const LoadingFallback = () => (
 
 const AnimatedRoutes = () => {
   const location = useLocation();
+  // The first page arrives as finished HTML, so it doesn't fade in from nothing.
+  const isClient = useIsClient();
+
   return (
     <AnimatePresence mode="wait">
       <motion.div
         key={location.pathname}
-        initial={{ opacity: 0 }}
+        initial={isClient ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.25, ease: EASE_OUT }}
       >
@@ -91,17 +95,18 @@ const RoutedApp = () => {
   );
 };
 
-const App = (): JSX.Element => {
-  return (
-    // reducedMotion="user" makes every motion component honor the OS
-    // "reduce motion" setting globally — transform/scroll animations are
-    // disabled so content lands without large slides, no per-component wiring.
+/** Everything inside the router. The browser and the build render this same
+ *  tree, each with its own router, so React can take over the prerendered HTML. */
+export const App = ({ router: Router }: { router: React.FC<React.PropsWithChildren> }): JSX.Element => (
+  <StrictMode>
+    {/* reducedMotion="user" makes every motion component honor the OS
+        "reduce motion" setting globally: transform and scroll animations are
+        disabled so content lands without large slides, no per-component wiring. */}
     <MotionConfig reducedMotion="user">
       <Router>
         <RoutedApp />
       </Router>
     </MotionConfig>
-  );
-};
-
-export default App;
+    <Analytics />
+  </StrictMode>
+);

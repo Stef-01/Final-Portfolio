@@ -18,6 +18,8 @@ const elsewhere = [
     { href: `mailto:${EMAIL}`, label: "Email" },
     { href: LINKEDIN_URL, label: "LinkedIn" },
     { href: SCHOLAR_URL, label: "Google Scholar" },
+    // Written by the build. The whole record on one page, for people and AI search.
+    { href: "/llms-full.txt", label: "Plain-text version" },
 ];
 
 const linkClass =

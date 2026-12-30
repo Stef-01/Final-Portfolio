@@ -2,87 +2,10 @@ import type { ReactNode } from "react";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { PageIntro, PageShell } from "../components/PageShell";
 import { Tags } from "../components/Tags";
+import { More } from "../components/More";
+import { awards, education, expertise, researchAreas, thirdPersonBio } from "../types/bio";
+import { programs } from "../types/timeline";
 import { EMAIL, LINKEDIN_URL, SCHOLAR_URL } from "../lib/contact";
-
-const education: Array<{
-  degree: string;
-  institution: string;
-  period: string;
-  detail?: string;
-  note: string;
-}> = [
-  {
-    degree: "M.S. in Community Health and Prevention Research",
-    institution: "Stanford University",
-    period: "2025–2026",
-    detail: "GPA 4.075/4.3, QUAD Fellow 2025–2026",
-    note: "My thesis looks at AI methods for gene-guided prescribing in clinical practice. Prof. Palaniappan is my advisor.",
-  },
-  {
-    degree: "Doctor of Medicine",
-    institution: "Macquarie University",
-    period: "2023–2027",
-    note: "I took a year off from medical school for the Stanford master’s degree.",
-  },
-  {
-    degree: "Bachelor of Health Science with First Class Honours",
-    institution: "Australian National University",
-    period: "2019–2023",
-    detail: "GPA 6.92/7.0",
-    note: "I studied population health, research methods, and health systems.",
-  },
-];
-
-const researchAreas = [
-  "AI methods for gene-guided prescribing in clinical practice",
-  "How health systems deliver care to Indigenous Australians",
-  "Running oculomics devices in clinics, with Microsoft and Stanford Medicine HFTE",
-  "Medical device regulation, and what it does to innovation and equity",
-  "AI for biosecurity and for detecting synthetic bioweapons",
-];
-
-const awards = [
-  {
-    title: "IIE QUAD Fellowship",
-    period: "2024",
-    detail: "One of 100 scholars chosen worldwide.",
-  },
-  {
-    title: "MQ Equity Merit Scholarship",
-    period: "2023",
-    detail: "One of two students in the Macquarie MD to receive it.",
-  },
-  {
-    title: "Robert Menzies College Academic Scholarship",
-    period: "2023",
-    detail: "An academic scholarship for my university results.",
-  },
-  {
-    title: "ANU Chancellor’s Letter of Commendation",
-    period: "2020 and 2022",
-    detail: "For my academic results at ANU.",
-  },
-  {
-    title: "ANU Plus Award",
-    period: "2022",
-    detail: "For 100 hours of volunteering and a program of reflection on community service.",
-  },
-];
-
-const expertise = [
-  "Health systems design",
-  "Pharmacogenomics",
-  "AI in healthcare",
-  "Implementation science",
-  "Indigenous health",
-  "Public health policy",
-  "Precision medicine",
-  "Digital health",
-  "Biosecurity",
-  "Medical device regulation",
-  "Systematic reviews",
-  "Qualitative research",
-];
 
 /** One line of the record: when on the left, what on the right. */
 const Row = ({ when, children }: { when: string; children: ReactNode }) => (
@@ -94,7 +17,7 @@ const Row = ({ when, children }: { when: string; children: ReactNode }) => (
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="grid gap-5 lg:grid-cols-[1fr_2.4fr] lg:gap-16">
-    <h2 className="t-h2 self-start font-bold text-gray-900 lg:sticky lg:top-10 lg:pt-6">{title}</h2>
+    <h2 className="t-h2 self-start font-bold text-gray-900 lg:row-span-2 lg:sticky lg:top-10 lg:pt-6">{title}</h2>
     {children}
   </section>
 );
@@ -103,10 +26,10 @@ const rows = "divide-y divide-gray-300 border-y border-gray-300";
 
 export function Resume(): JSX.Element {
   return (
-    <PageShell title="Bio">
+    <PageShell>
       <PageIntro
         title="Stefan Thottunkal"
-        description="I’m a researcher and medical student. I’ve worked in government, and I build health products. Most of my work is in precision medicine, implementation science, public policy, and new ventures."
+        description="Medical student and researcher. I've worked in government, and I build health products."
       >
         <div className="mt-8 flex flex-wrap gap-2.5">
           <a href={`mailto:${EMAIL}`} className="btn btn-ink">
@@ -141,6 +64,19 @@ export function Resume(): JSX.Element {
                 </Row>
               ))}
             </ul>
+            <More label="Programs and training" className="lg:col-start-2">
+              <ul className="space-y-6">
+                {programs.map((program) => (
+                  <li key={program.title}>
+                    <h3 className="text-lg font-semibold leading-snug text-gray-900">
+                      {program.title}, {program.school}{" "}
+                      <span className="font-normal text-gray-600">{program.period}</span>
+                    </h3>
+                    <p className="mt-1 max-w-[62ch] leading-relaxed text-gray-700">{program.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </More>
           </Section>
 
           <Section title="Current research">
@@ -166,6 +102,21 @@ export function Resume(): JSX.Element {
 
           <Section title="Methods and subjects">
             <Tags tags={expertise} className="lg:pt-7" />
+          </Section>
+
+          <Section title="Bio for events">
+            <div className="lg:pt-5">
+              <p className="max-w-[62ch] text-lg leading-relaxed text-gray-700">{thirdPersonBio[0]}</p>
+              <More label="Rest of the bio" className="mt-2">
+                <div className="space-y-4">
+                  {thirdPersonBio.slice(1).map((paragraph) => (
+                    <p key={paragraph} className="max-w-[62ch] text-lg leading-relaxed text-gray-700">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </More>
+            </div>
           </Section>
         </div>
       </div>

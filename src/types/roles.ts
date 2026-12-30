@@ -4,7 +4,10 @@ export interface Role {
   organization: string;
   period: string;
   location?: string;
+  /** One line, about 20 words at most. This is what people see first. */
   summary: string;
+  /** The full account, shown when the reader opens "What I did". */
+  detail: string;
   deliverables: string[];
   tags: string[];
   link?: string;
@@ -18,7 +21,8 @@ export const researchRoles: Role[] = [
     organization: "NOURISH / Stanford Prevention Research Center",
     period: "Dec 2025 – present",
     location: "USA",
-    summary:
+    summary: "I'm writing our teaching-kitchen paper as lead author. I also run recruitment.",
+    detail:
       "I coordinate the teaching-kitchen manuscript and the precision nutrition work for a community behavior-change program.",
     deliverables: [
       "Teaching-kitchen manuscript in preparation, as lead author",
@@ -35,7 +39,8 @@ export const researchRoles: Role[] = [
     organization: "Han Lab / Stanford School of Medicine",
     period: "Mar 2025 – present",
     location: "USA",
-    summary:
+    summary: "Machine learning for lung cancer. I annotate tumor burden in EGFR cases.",
+    detail:
       "Machine learning for lung cancer with Prof. Summer Han. I annotate tumor burden in EGFR cases and help turn what the model finds into something a clinician can use.",
     deliverables: [
       "Tumor burden annotation pipeline",
@@ -50,8 +55,9 @@ export const researchRoles: Role[] = [
     organization: "Microsoft / Stanford Medicine HFTE Initiative",
     period: "Jan 2025 – present",
     location: "USA",
-    summary:
-      "I led a student team on health-systems operations for an oculomics device, and co-wrote a manuscript on what it could do in ophthalmology and primary care.",
+    summary: "This device reads signs of health from the eye. I led the student team working out how clinics would use it.",
+    detail:
+      "Oculomics means reading signs of health from the eye. I led a student team on how an oculomics device would run in a health system, and co-wrote a manuscript on what it could do in ophthalmology and primary care.",
     deliverables: [
       "Health-systems operations analysis",
       "Coordinating the student team",
@@ -67,8 +73,9 @@ export const researchRoles: Role[] = [
     organization: "ANU National Centre for Epidemiology and Population Health",
     period: "Nov 2022 – Jan 2025",
     location: "Australia",
-    summary:
-      "Preventive chronic-disease care for Aboriginal people, a TB meta-analysis, and research on cancer symptom burden. I also mentored PhD students through to publication.",
+    summary: "This work led to three papers, on Indigenous health, tuberculosis, and cancer. I also mentored PhD students.",
+    detail:
+      "I worked on preventive chronic-disease care for Aboriginal people, a TB meta-analysis, and research on cancer symptom burden. I also mentored PhD students through to publication.",
     deliverables: [
       "3 peer-reviewed publications",
       "Meta-analysis protocols and PRISMA workflows",
@@ -82,8 +89,9 @@ export const researchRoles: Role[] = [
     organization: "WHO Global Outbreak Alert and Response Network",
     period: "Jan 2022 – Nov 2022",
     location: "Remote",
-    summary:
-      "I contributed to GOARN's 2022–26 Strategic Plan and to a WPSAR paper reviewing outbreak-response capacity. I also looked at how machine-learning methods from counterterrorism could help public health surveillance.",
+    summary: "I worked on the network's 2022–26 Strategic Plan and co-wrote a review of how well it can respond to outbreaks.",
+    detail:
+      "I worked on GOARN's 2022–26 Strategic Plan and on a WPSAR paper that reviewed how well the network can respond to outbreaks. I also looked at how machine-learning methods from counterterrorism could help public health surveillance.",
     deliverables: [
       "Contributions to the 2022–26 Strategic Plan",
       "WPSAR paper, published 2024",
@@ -100,7 +108,8 @@ export const industryRoles: Role[] = [
     organization: "Coethia",
     period: "Ongoing",
     location: "Remote",
-    summary: "I work on partnerships and strategy across product, technology, and procurement.",
+    summary: "I do customer discovery, work on a medical consensus project, and write pitch decks for procurement.",
+    detail: "I work on partnerships and strategy across product, technology, and procurement.",
     deliverables: [
       "Concepts for a digest report, and customer discovery",
       "A medical consensus project with the technical team",
@@ -115,7 +124,9 @@ export const industryRoles: Role[] = [
     organization: "Casa",
     period: "Ongoing",
     location: "Remote",
-    summary: "A consumer AI app that turns a craving or a photo into a cooked meal, with kits from local restaurants.",
+    summary: "An AI app that turns a craving or a photo into a cooked meal.",
+    detail:
+      "With Casa you start from a craving or a photo and end up with a cooked meal, using kits from local restaurants. I founded it and designed the product, the AI, and the business model.",
     deliverables: [
       "Craving parser and pairing engine",
       "Step-by-step cooking",
@@ -131,7 +142,9 @@ export const industryRoles: Role[] = [
     organization: "Adcem Fidson JV · Stanford Seed",
     period: "Apr – Dec 2025",
     location: "Nigeria",
-    summary: "Affordable peritoneal dialysis at home, designed for Nigeria.",
+    summary: "I helped plan home dialysis that people in Nigeria could afford.",
+    detail:
+      "I was a Stanford Seed intern with the Adcem Fidson joint venture. We were working out how to make dialysis supplies in Nigeria, and how to offer CR-CAPD, a kind of peritoneal dialysis patients can do at home. I helped plan a pilot at four teaching hospitals.",
     deliverables: [
       "Financial model and partnership documents",
       "Pilot plan and implementation strategy",
@@ -147,9 +160,11 @@ export const industryRoles: Role[] = [
     organization: "Harvard HSIL",
     period: "Apr – Jun 2025",
     location: "USA",
-    summary: "An LLM assistant that uses a patient's genes to guide prescribing.",
+    summary: "An AI assistant for gene-guided prescribing. 2nd in the US and 7th of 3,500 teams worldwide.",
+    detail:
+      "GenieRX is an LLM assistant that helps clinicians prescribe with a patient's genes in mind. I led a team of five to 2nd in the US and 7th of 3,500 teams worldwide at Harvard's Health Systems Innovation Lab, then directed the project through its Venture Incubation Program.",
     deliverables: [
-      "2nd nationally, 7th of 3,500 globally",
+      "2nd in the US, 7th of 3,500 teams worldwide",
       "A build team of five",
       "Director through the Venture Incubation Program",
     ],
@@ -164,6 +179,8 @@ export const industryRoles: Role[] = [
     period: "Mar – Jun 2025",
     location: "USA",
     summary: "How to cut medical readmissions at Stanford Hospital.",
+    detail:
+      "I was on a Stanford Health Consulting Group team looking at how Stanford Hospital could cut medical readmissions. We interviewed people, went through survey results, and reviewed the workflow before we recommended anything.",
     deliverables: [
       "Stakeholder interviews and survey analysis",
       "Workflow review",
@@ -177,7 +194,9 @@ export const industryRoles: Role[] = [
     organization: "Aether AI · Stanford HealthREx",
     period: "Jan – Mar 2025",
     location: "USA",
-    summary: "Could a clinical AI tool work as a business?",
+    summary: "Could a clinical AI tool work as a business? I led the student team that looked into it.",
+    detail:
+      "With Aether AI and Stanford HealthREx, I led a student project on whether a clinical AI tool could work commercially. It covered what clinicians need from the tool, how to position it, and the regulatory questions it would face.",
     deliverables: [
       "What clinicians need from it",
       "Commercial strategy and positioning",
@@ -191,7 +210,9 @@ export const industryRoles: Role[] = [
     organization: "Stanford Medicine HFTE · Microsoft",
     period: "Jan 2025 – present",
     location: "USA",
-    summary: "How an oculomics device, which reads health from the eye, would run inside real health systems.",
+    summary: "The device reads signs of health from the eye. My student team worked out how hospitals and clinics would run it.",
+    detail:
+      "Healthcare from the Eye (HFTE) uses oculomics: imaging and AI that read signs of health from the eye. I led a student team, with Stanford Medicine and Microsoft, that worked out how it would run in real health systems, from workflow to reimbursement.",
     deliverables: [
       "Operations analysis",
       "Coordinating the student team",
@@ -206,7 +227,9 @@ export const industryRoles: Role[] = [
     organization: "Stanford XR Hack the Bay",
     period: "2024",
     location: "USA",
-    summary: "Immersive health prototypes, built in 48 hours.",
+    summary: "We had 48 hours to build a health prototype. It took 1st in Social Good and 3rd in brain–computer interfaces.",
+    detail:
+      "I led the team that built NeurAgility, an XR and wearable-sensor prototype for prehab, at Stanford XR Hack the Bay in 2024. We won Social Good, placed 3rd in brain–computer interfaces, and were overall finalists.",
     deliverables: [
       "1st place, Social Good",
       "3rd place, brain–computer interfaces",
@@ -221,7 +244,9 @@ export const industryRoles: Role[] = [
     organization: "NORA",
     period: "Ongoing",
     location: "Remote",
-    summary: "I advise on product and fundraising while the company is still young.",
+    summary: "I advise an early-stage company on product and fundraising.",
+    detail:
+      "NORA is an early-stage company. I advise them on product and clinical strategy, fundraising, and partnerships.",
     deliverables: [
       "Memos on product and clinical strategy",
       "The fundraising story",
@@ -238,8 +263,9 @@ export const educationRoles: Role[] = [
     organization: "Stanford Health Consulting Group · NOURISH project",
     period: "Sep – Dec 2026",
     location: "USA",
-    summary:
-      "I led the NOURISH project in the Stanford Health Consulting Group course. A team of student consultants worked out how to bring NOURISH into Stanford Health Care's clinical workflow and food menu.",
+    summary: "I coached a student team on bringing NOURISH into Stanford Health Care's clinics and menus.",
+    detail:
+      "I led the NOURISH project in Stanford's Health Consulting Group course. Our student consultants had to work out how NOURISH could fit into Stanford Health Care's clinical workflow and its food menu.",
     deliverables: [
       "Coached the student team every week",
       "Background materials, stakeholder context, and access to resources",
@@ -255,8 +281,9 @@ export const educationRoles: Role[] = [
     organization: "Stanford CHPR Master's Program · NOURISH CGM study",
     period: "Nov 2026 – present",
     location: "USA",
-    summary:
-      "I mentor students in Stanford's Community Health and Prevention Research (CHPR) master's program. Their theses build on the NOURISH continuous glucose monitoring (CGM) study.",
+    summary: "I mentor master's theses that build on the NOURISH glucose-monitoring study.",
+    detail:
+      "I mentor students in Stanford's Community Health and Prevention Research (CHPR) master's program, which I did myself. Their theses build on the NOURISH continuous glucose monitoring (CGM) study.",
     deliverables: [
       "Scoping projects and writing research plans",
       "Help with CGM study methods and data",
@@ -270,7 +297,8 @@ export const educationRoles: Role[] = [
     organization: "NOURISH PFEME · Stanford Medicine",
     period: "Ongoing",
     location: "USA",
-    summary:
+    summary: "I write the nutrition curriculum that NOURISH uses for clinicians in training.",
+    detail:
       "I write the residency curriculum for NOURISH PFEME. It turns nutrition and behavior-change principles into something clinicians in training can use.",
     deliverables: [
       "Curriculum for clinician residents",
@@ -287,8 +315,9 @@ export const educationRoles: Role[] = [
     organization: "TLIA Entrepreneurship Bootcamp",
     period: "2025",
     location: "Nigeria",
-    summary:
-      "A hands-on entrepreneurship bootcamp for TLIA's creative savants. Each part of building a venture became an exercise they could test.",
+    summary: "Students went from what they're curious about to a pitch, one exercise at a time.",
+    detail:
+      "I led a hands-on entrepreneurship bootcamp for TLIA's creative savants in Nigeria, and I built it in stages. Students start by mapping what they're curious about, and by the end they have a thesis they can pitch. On the way they watch how customers work, score the problems they find, and run quick tests.",
     deliverables: [
       "The curriculum and the order it runs in",
       "Exercises on finding needs, scoring pain points, validation, and pitching",
@@ -303,7 +332,8 @@ export const educationRoles: Role[] = [
     organization: "ANU National Centre for Epidemiology and Population Health",
     period: "2022 – 2025",
     location: "Australia",
-    summary:
+    summary: "I taught PhD students how to do evidence synthesis, up to a first-author paper.",
+    detail:
       "I taught and mentored PhD students in evidence synthesis, from meta-analysis through to a first-author paper.",
     deliverables: [
       "Research methods teaching",
@@ -314,11 +344,8 @@ export const educationRoles: Role[] = [
   },
 ];
 
-// Policy & government roles — content taken verbatim-in-spirit from the role
-// record (ground truth). Note: the role document does not state exact dates;
-// the DSS periods below are inferred from context (the Oct 2022 NDIS budget
-// anchors them to ~2021–2022) and should be confirmed. The Parliamentary
-// Library year matches the National Internships entry on the home timeline.
+// Policy and government roles. Stefan confirmed the dates, including 2021 for
+// the Parliamentary Library internship.
 export const policyRoles: Role[] = [
   {
     id: "anu-atsi-implementation",
@@ -326,9 +353,14 @@ export const policyRoles: Role[] = [
     organization: "Australian National University",
     period: "2022 – 2023",
     location: "Australia",
-    summary:
-      "I studied what helps preventive chronic-disease health checks happen in Aboriginal and Torres Strait Islander primary care.",
-    deliverables: [],
+    summary: "What helps preventive health checks happen in Aboriginal and Torres Strait Islander primary care.",
+    detail:
+      "I studied why preventive health checks for chronic disease do or don't happen in Aboriginal and Torres Strait Islander primary care.",
+    deliverables: [
+      "Realist review of what helps or stops preventive health checks",
+      "Paper in Health Research Policy and Systems, 2025",
+      "Talks at the CEI Summit (2023) and the Lowitja conference (2025)",
+    ],
     tags: ["Implementation", "Indigenous Health", "Primary Care"],
   },
   {
@@ -337,9 +369,14 @@ export const policyRoles: Role[] = [
     organization: "Department of Social Services, NDIS Outcomes and Research Strategy",
     period: "2022",
     location: "Australia",
-    summary:
+    summary: "I helped set up a disability research advisory unit and wrote protocols for how policymakers and researchers work together.",
+    detail:
       "I wrote protocols for policymakers and researchers to work together and helped set up a disability research advisory unit. I also advised on turning research into practice, and sat on procurement panels.",
-    deliverables: [],
+    deliverables: [
+      "Protocols for partnerships between policymakers and researchers",
+      "Support for a new disability research advisory unit",
+      "Advice on knowledge translation, and seats on procurement panels",
+    ],
     tags: ["NDIS", "Research Policy", "Knowledge Translation"],
   },
   {
@@ -348,9 +385,14 @@ export const policyRoles: Role[] = [
     organization: "Department of Social Services, NDIS Financial Policy and Strategy",
     period: "2022",
     location: "Australia",
-    summary:
+    summary: "I coordinated compliance for policy proposals in the October 2022 NDIS budget and wrote ministerial briefs.",
+    detail:
       "For the October 2022 NDIS budget, I coordinated the compliance of policy proposals with the Office of Best Practice Regulation. I also wrote ministerial briefs and new proposals.",
-    deliverables: [],
+    deliverables: [
+      "Compliance with the Office of Best Practice Regulation",
+      "Work on the October 2022 NDIS budget",
+      "Ministerial briefs and new policy proposals",
+    ],
     tags: ["NDIS", "Budget", "Ministerial Briefs"],
   },
   {
@@ -359,20 +401,30 @@ export const policyRoles: Role[] = [
     organization: "Department of Social Services, National Redress Scheme",
     period: "2021 – 2022",
     location: "Australia",
-    summary:
-      "I coordinated work between the Commonwealth, states, and territories to expand redress for survivors of institutional child sexual abuse, and wrote briefs for senior executives and Attorneys-General.",
-    deliverables: [],
+    summary: "I worked with the states and territories so that more survivors of institutional child sexual abuse could get redress.",
+    detail:
+      "The aim was to expand redress for survivors of institutional child sexual abuse. I coordinated the work between the Commonwealth, states, and territories, and wrote briefs for senior executives and Attorneys-General.",
+    deliverables: [
+      "Work across the Commonwealth, states, and territories",
+      "Expanding redress for survivors of institutional child sexual abuse",
+      "Briefs for senior executives and Attorneys-General",
+    ],
     tags: ["National Redress", "Intergovernmental", "Briefing"],
   },
   {
     id: "parliamentary-library",
     title: "Intern",
     organization: "Parliamentary Library, Parliament of Australia",
-    period: "2022",
+    period: "2021",
     location: "Australia",
-    summary:
+    summary: "Social policy research and briefings for Parliament.",
+    detail:
       "I did research, social policy analysis, and briefings in the Library's Social Policy Division.",
-    deliverables: [],
+    deliverables: [
+      "Research in the Social Policy Division",
+      "Social policy analysis",
+      "Briefings for Parliament",
+    ],
     tags: ["Parliamentary Research", "Social Policy", "Government"],
   },
 ];

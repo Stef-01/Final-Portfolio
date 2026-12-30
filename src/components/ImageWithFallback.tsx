@@ -70,6 +70,11 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
 
     return (
         <img
+            // The page's HTML arrives before React, so a picture can fail before
+            // onError is listening. This catches the ones that already did.
+            ref={(image) => {
+                if (image?.complete && image.naturalWidth === 0) setFailed(true);
+            }}
             src={responsive.src ?? src}
             srcSet={resolvedSrcSet}
             sizes={resolvedSizes}

@@ -5,16 +5,16 @@ import { industryRoles } from "../types/roles";
 
 const stats = [
   { value: String(industryRoles.length), label: "ventures and advisory roles" },
-  { value: "7th of 3,500", label: "worldwide at Harvard HSIL" },
+  { value: "7th of 3,500", label: "teams worldwide at Harvard HSIL" },
   { value: "1st", label: "for Social Good at Stanford XR Hack the Bay" },
 ];
 
 export function Industry() {
   return (
-    <PageShell title="Industry">
+    <PageShell>
       <PageIntro
         title="Ventures I've founded, built, and advised"
-        description="I founded Casa, and I led GenieRX to 2nd in the US at Harvard HSIL. I've also worked with Coethia, on the Adcem Fidson dialysis joint venture in Nigeria, on Stanford Medicine's HFTE with Microsoft, and on a Stanford XR project."
+        description="Product, strategy, and operations in nutrition, prescribing, diagnostics, and medical devices."
         stats={stats}
       />
 
@@ -28,7 +28,6 @@ export function Industry() {
       <RolesGrid
         roles={industryRoles}
         title="What I did at each one"
-        intro="This was product, strategy, and operations work for companies in nutrition, clinical decision support, diagnostics, and medical devices."
       />
     </PageShell>
   );

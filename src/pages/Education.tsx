@@ -44,10 +44,10 @@ export function Education(): JSX.Element {
   };
 
   return (
-    <PageShell title="Education">
+    <PageShell>
       <PageIntro
         title="Teaching research methods, nutrition, and how to start a venture"
-        description="I led a Stanford Health Consulting Group project, and I mentor thesis students in Stanford's CHPR program. I've taught research methods at ANU and run the TLIA entrepreneurship bootcamp. I also write the residency curriculum for NOURISH PFEME."
+        description="At Stanford, at the Australian National University, and at a founders' bootcamp in Nigeria."
         stats={educationStats}
       />
 
@@ -79,7 +79,7 @@ export function Education(): JSX.Element {
                   ) : (
                     role.link && (
                       <Link to={role.link} className="btn btn-ink">
-                        Read the case study
+                        See the project
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </Link>
                     )
@@ -92,17 +92,13 @@ export function Education(): JSX.Element {
       </section>
 
       <div id="tlia-bootcamp-detail" ref={panelRef} className="scroll-mt-2" hidden={!showCurriculum}>
-        {showCurriculum && (
-          <>
-            <TeachingSection />
-            <div className="px-4 pt-8 text-center">
-              <button type="button" onClick={closeFromEnd} className="btn btn-white">
-                Hide the curriculum
-                <ChevronUp className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </>
-        )}
+        <TeachingSection />
+        <div className="px-4 pt-8 text-center">
+          <button type="button" onClick={closeFromEnd} className="btn btn-white">
+            Hide the curriculum
+            <ChevronUp className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </PageShell>
   );

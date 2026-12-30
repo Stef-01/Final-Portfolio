@@ -44,7 +44,7 @@ const RAW: Venture[] = [
     id: "coethia",
     label: "Coethia",
     name: "Coethia",
-    role: "Partnerships and Strategy Officer, working across product, technology, and procurement",
+    role: "Partnerships and Strategy Officer",
     cat: "Building",
     Icon: Handshake,
   },
@@ -60,7 +60,7 @@ const RAW: Venture[] = [
     id: "genierx",
     label: "GenieRX",
     name: "GenieRX",
-    role: "Team Leader, then Director. 2nd in the US, 7th of 3,500 globally",
+    role: "Team Leader, then Director. 2nd in the US, 7th of 3,500 teams worldwide",
     cat: "Building",
     Icon: Pill,
   },
@@ -68,7 +68,7 @@ const RAW: Venture[] = [
     id: "adcem",
     label: "Adcem Fidson",
     name: "Adcem Fidson JV",
-    role: "Product and business development intern, on home dialysis for Nigeria",
+    role: "Product intern, on home dialysis for Nigeria",
     cat: "Building",
     Icon: Droplets,
   },
@@ -76,7 +76,7 @@ const RAW: Venture[] = [
     id: "aether",
     label: "Aether AI",
     name: "Aether AI",
-    role: "Student Project Manager, asking if clinical AI works as a business",
+    role: "Student Project Manager, on clinical AI as a business",
     cat: "Consulting",
     Icon: Bot,
   },
@@ -92,7 +92,7 @@ const RAW: Venture[] = [
     id: "consulting",
     label: "Stanford Consulting",
     name: "Stanford Health Consulting",
-    role: "Student Consultant, looking at how to cut readmissions",
+    role: "Student Consultant, on cutting readmissions",
     cat: "Consulting",
     Icon: Building2,
   },
@@ -131,8 +131,9 @@ const layout = (compact: boolean) => {
   const { rx, ry } = compact ? NARROW : WIDE;
   return UNITS.map((v) => ({
     ...v,
-    left: 50 + rx * v.cos,
-    top: 50 + ry * v.sin,
+    // Rounded, because Node and browsers can differ in the last digit.
+    left: Number((50 + rx * v.cos).toFixed(3)),
+    top: Number((50 + ry * v.sin).toFixed(3)),
   }));
 };
 
@@ -162,7 +163,7 @@ export function VentureOrbit() {
 
   return (
     <div className="vo-wrap">
-      <style>{CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div
         className={`vo-stage${compact ? " vo-compact" : ""}${cur ? " vo-dim" : ""}`}
         style={{ aspectRatio: compact ? NARROW.aspect : WIDE.aspect }}

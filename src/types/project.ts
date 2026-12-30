@@ -67,6 +67,9 @@ export interface ProjectMedia {
     src: string;
     alt: string;
     caption: string;
+    /** A few words. Set it to show the picture up front; without it the
+     *  picture only appears in the full case study. */
+    short?: string;
     fit?: "cover" | "contain";
     aspect?: "4/3" | "16/9" | "8/5" | "9/16";
 }
@@ -106,10 +109,22 @@ export interface ProjectLink {
     url: string;
 }
 
+/** What the page shows first. Keep each line under about 20 words: the rest of
+ *  the record below is the full case study, one click away. */
+export interface ProjectBrief {
+    role: string;
+    when: string;
+    with: string;
+    result: string;
+    status?: string;
+    points: ProjectHighlight[];
+}
+
 export interface Project {
     id: string;
     title: string;
     subtitle: string;
+    brief: ProjectBrief;
     description: string;
     image: string;
     heroFit?: "cover" | "contain";
@@ -135,7 +150,18 @@ export const projects: Project[] = [
     {
         id: "casa",
         title: "Casa",
-        subtitle: "Culinary medicine for weeknights: meal advice that fits your household, and kits from restaurants you already know.",
+        subtitle: "A free app that plans your weeknight dinners. Local restaurants make the kits.",
+        brief: {
+            role: "Founder and product lead",
+            when: "2026, ongoing",
+            with: "My own venture, pre-seed",
+            result: "A full design for the app, its AI, the restaurant system, and the business model.",
+            points: [
+                { title: "Dinner is the hard part", text: "After work you still have to choose, shop, and cook. Casa takes the first two off you." },
+                { title: "It gets to know your tastes", text: "What you order, and what you skip, shapes the next suggestion." },
+                { title: "Restaurants have the time", text: "They'd use the slow hours between lunch and dinner, so Casa doesn't need a kitchen of its own." },
+            ],
+        },
         description: "Casa is a free app, an AI layer, and a restaurant operating system that run as one service. It learns what a household likes and suggests meals people will really cook. Restaurants get the planning software they need to make kits on a regular schedule.",
         image: casaPitchCover,
         heroFit: "contain",
@@ -241,17 +267,28 @@ export const projects: Project[] = [
             ],
         },
         media: [
-            { src: casaTwoSidedProblem, alt: "Casa two-sided problem frame comparing household dinner friction with restaurant operating friction", caption: "Two needs that fit together: households want dinner to be easier, and restaurants want demand they can count on.", fit: "contain", aspect: "16/9" },
-            { src: casaAiInputs, alt: "Casa AI model connecting household signals, restaurant capacity, trend intelligence, and creator content", caption: "The AI draws on household habits, restaurant capacity, food trends, and creator content.", fit: "contain", aspect: "16/9" },
-            { src: casaBusinessModel, alt: "Casa business model showing meal-kit subscriptions, brand consulting, and restaurant software", caption: "Guidance is free. Money comes from kits and from services for restaurants and brands.", fit: "contain", aspect: "16/9" },
-            { src: casaGoToMarket, alt: "Casa go-to-market loop connecting clinician referral, app onboarding, and patient use", caption: "The first plan for finding customers: start with clinicians, who can refer the people who need it, then open it up to everyone else.", fit: "contain", aspect: "16/9" },
+            { src: casaTwoSidedProblem, alt: "Casa two-sided problem frame comparing household dinner friction with restaurant operating friction", short: "Two needs that fit: easier dinners and steadier demand.", caption: "Two needs that fit together: households want dinner to be easier, and restaurants want demand they can count on.", fit: "contain", aspect: "16/9" },
+            { src: casaAiInputs, alt: "Casa AI model connecting household signals, restaurant capacity, trend intelligence, and creator content", short: "What the AI listens to.", caption: "The AI draws on household habits, restaurant capacity, food trends, and creator content.", fit: "contain", aspect: "16/9" },
+            { src: casaBusinessModel, alt: "Casa business model showing meal-kit subscriptions, brand consulting, and restaurant software", short: "Guidance is free. Kits and services pay for it.", caption: "Guidance is free. Money comes from kits and from services for restaurants and brands.", fit: "contain", aspect: "16/9" },
+            { src: casaGoToMarket, alt: "Casa go-to-market loop connecting clinician referral, app onboarding, and patient use", short: "Clinicians refer the first users.", caption: "The first plan for finding customers: start with clinicians, who can refer the people who need it, then open it up to everyone else.", fit: "contain", aspect: "16/9" },
         ],
         mediaHeading: "How the product, the AI, and the market fit together",
     },
     {
         id: "swaad",
         title: "SWAAD",
-        subtitle: "Precision nutrition for Indian vegetarian communities, built around the food they already eat.",
+        subtitle: "Meal plans for Indian vegetarian families managing diabetes, made from food they already cook.",
+        brief: {
+            role: "Product lead, designer, and researcher",
+            when: "Ongoing",
+            with: "Members of the Indian community in Logan",
+            result: "A working prototype with a meal planner, games, and a produce explorer.",
+            points: [
+                { title: "Most diet advice assumes Western food", text: "SWAAD starts with what these families already buy and cook." },
+                { title: "You learn as you go", text: "You pick things up from the meals, the swaps, and the games." },
+                { title: "It does the counting", text: "SWAAD works out the glycemic load, fiber, and sodium. You just pick from a few options." },
+            ],
+        },
         description: "SWAAD connects local produce with meals that suit people managing diabetes, and it teaches through play.",
         image: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=2070&auto=format&fit=crop",
         tags: ["Health Tech", "Nutrition", "Community Health"],
@@ -303,17 +340,29 @@ export const projects: Project[] = [
             },
         ],
         media: [
-            { src: swaadBranding, alt: "SWAAD branding", caption: "The branding is meant to make metabolic health feel warm and familiar." },
-            { src: swaadMealExplorer, alt: "SWAAD recipe flow", caption: "Finding a meal by taste, what's in the pantry, and health goals." },
-            { src: swaadNutriserve, alt: "SWAAD educational game", caption: "A serving game that teaches nutrition as you play." },
-            { src: swaadGame, alt: "SWAAD game screen", caption: "The game shows the trade-offs in everyday food choices so they stick." },
+            { src: swaadBranding, alt: "SWAAD branding", short: "Made to feel warm and familiar.", caption: "The branding is meant to make metabolic health feel warm and familiar." },
+            { src: swaadMealExplorer, alt: "SWAAD recipe flow", short: "Find a meal by taste, pantry, or health goal.", caption: "Finding a meal by taste, what's in the pantry, and health goals." },
+            { src: swaadNutriserve, alt: "SWAAD educational game", short: "A serving game that teaches nutrition.", caption: "A serving game that teaches nutrition as you play." },
+            { src: swaadGame, alt: "SWAAD game screen", short: "Everyday trade-offs, made playable.", caption: "The game shows the trade-offs in everyday food choices so they stick." },
         ],
         mediaHeading: "Screens",
     },
     {
         id: "nourish-meal-explorer",
         title: "NOURISH Meal Pairer AI",
-        subtitle: "Type in a meal you know and get sides that balance the plate. Made for people at any level of health literacy.",
+        subtitle: "Tell it what you're having, and it suggests sides to balance the plate.",
+        brief: {
+            role: "Concept, design, and code",
+            when: "In development",
+            with: "NOURISH, Stanford Medicine",
+            result: "A working app, now being embedded in the Stanford Medicine NOURISH site.",
+            status: "For now the recipes are placeholders, because the team's reviewed library isn't ready yet.",
+            points: [
+                { title: "You don't have to give up your dish", text: "The app leaves the main alone and works on what goes next to it." },
+                { title: "One choice at a time", text: "You see photos and short labels, and you can swap any side you don't like." },
+                { title: "It looks at the whole plate", text: "It won't judge a plate until the vegetables, protein, and carbs are all on it." },
+            ],
+        },
         description: "I built this from start to finish: the idea, the AI-assisted pairing, the interaction design, accessibility, and the code. It currently runs on placeholder recipes while the NOURISH team prepares a reviewed library for launch.",
         image: nourishGeneratedPairing,
         heroFit: "contain",
@@ -418,10 +467,10 @@ export const projects: Project[] = [
             ],
         },
         media: [
-            { src: nourishMealDiscovery, alt: "NOURISH Meal Pairer search interface with a familiar-meal prompt and example dishes", caption: "You start with a meal you know. The examples save you from having to think one up.", fit: "contain", aspect: "8/5" },
-            { src: nourishDishDetail, alt: "Dish-detail dialog showing a side dish, compact nutrition categories, a recipe link, and a swap action", caption: "Details and the swap button appear where you're making the choice, so you never leave the page.", fit: "contain", aspect: "8/5" },
-            { src: nourishPlateBalance, alt: "Whole-plate evaluation showing the main dish and sides across vegetables, protein, and carbohydrate categories", caption: "The finished plate, sorted into vegetables, protein, and carbohydrates.", fit: "contain", aspect: "8/5" },
-            { src: nourishShareablePlate, alt: "Share dialog offering download, copy, and share actions for the completed meal pairing", caption: "Download, copy, or share the result.", fit: "contain", aspect: "8/5" },
+            { src: nourishMealDiscovery, alt: "NOURISH Meal Pairer search interface with a familiar-meal prompt and example dishes", short: "Start with a meal you know.", caption: "You start with a meal you know. The examples save you from having to think one up.", fit: "contain", aspect: "8/5" },
+            { src: nourishDishDetail, alt: "Dish-detail dialog showing a side dish, compact nutrition categories, a recipe link, and a swap action", short: "Swap a side without leaving the page.", caption: "Details and the swap button appear where you're making the choice, so you never leave the page.", fit: "contain", aspect: "8/5" },
+            { src: nourishPlateBalance, alt: "Whole-plate evaluation showing the main dish and sides across vegetables, protein, and carbohydrate categories", short: "See the balance of the whole plate.", caption: "The finished plate, sorted into vegetables, protein, and carbohydrates.", fit: "contain", aspect: "8/5" },
+            { src: nourishShareablePlate, alt: "Share dialog offering download, copy, and share actions for the completed meal pairing", short: "Save it or share it.", caption: "Download, copy, or share the result.", fit: "contain", aspect: "8/5" },
             { src: nourishMobileDiscovery, alt: "Mobile NOURISH Meal Pairer search screen with a touch-friendly meal field and example dishes", caption: "The same search on a phone, sized for thumbs.", fit: "contain", aspect: "9/16" },
         ],
         mediaHeading: "Screens",
@@ -429,7 +478,18 @@ export const projects: Project[] = [
     {
         id: "pgx-llm-copilot",
         title: "Pharmacogenomics LLM Copilot",
-        subtitle: "An LLM assistant for gene-guided prescribing. It placed 2nd in the US and 7th of 3,500 globally at Harvard HSIL.",
+        subtitle: "An AI assistant that helps clinicians prescribe by a patient's genes. 2nd in the US at Harvard HSIL.",
+        brief: {
+            role: "GenieRX team leader, then director",
+            when: "April–June 2025",
+            with: "Harvard HSIL and Stanford Medicine",
+            result: "2nd in the US and 7th of 3,500 teams worldwide, then Harvard's Venture Incubation Program.",
+            points: [
+                { title: "The evidence is scattered", text: "Guidance on genes and drugs exists, but it's hard to use against the clock." },
+                { title: "It all fits on one screen", text: "You see the patient, the evidence, and what GenieRX suggests, side by side." },
+                { title: "The clinician decides", text: "Each suggestion shows where it came from, so a clinician can check it or ignore it." },
+            ],
+        },
         description: "It turns a patient's genotype into safer prescribing for common medications. Five of us built it at the Harvard HSIL hackathon and then took it through the lab's Venture Incubation Program. It rests on Stanford research into prescribing with CPIC guidelines.",
         image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop",
         tags: ["Pharmacogenomics", "Clinical Decision Support", "LLM"],
@@ -437,16 +497,16 @@ export const projects: Project[] = [
         client: "Harvard Health Systems Innovation Lab · Stanford Medicine",
         duration: "Hackathon and venture incubation; Stanford research ongoing",
         tools: ["LLM prompting", "CPIC guideline logic", "Clinical workflow mapping", "Figma"],
-        outcome: "I led a team of five to 2nd nationally and 7th of 3,500 globally, then directed GenieRX through the HSIL Venture Incubation Program. The clinical workflow draws on Stanford research into prescribing with CPIC guidelines.",
+        outcome: "I led a team of five to 2nd nationally and 7th of 3,500 teams worldwide, then directed GenieRX through the HSIL Venture Incubation Program. The clinical workflow draws on Stanford research into prescribing with CPIC guidelines.",
         stats: [
-            { label: "Recognition", value: "2nd in the US, 7th of 3,500 globally" },
+            { label: "Recognition", value: "2nd in the US, 7th of 3,500 teams worldwide" },
             { label: "Team", value: "Five people" },
             { label: "Field", value: "Pharmacogenomics, or gene-guided prescribing" },
             { label: "Built on", value: "CPIC guidelines and Stanford research on LLM decision support" },
         ],
         highlights: [
             { title: "The gap", text: "Pharmacogenomic guidance exists. It's scattered, though, and hard to use when you're prescribing against the clock." },
-            { title: "2nd in the US", text: "The judges at Harvard HSIL placed us 2nd nationally and 7th of 3,500 globally. That got us into the Venture Incubation Program." },
+            { title: "2nd in the US", text: "The judges at Harvard HSIL placed us 2nd nationally and 7th of 3,500 teams worldwide. That got us into the Venture Incubation Program." },
             { title: "Built on research", text: "It comes out of Stanford work on prescribing with CPIC guidelines and getting pharmacogenomics into everyday clinic work." },
         ],
         sections: [
@@ -482,7 +542,19 @@ export const projects: Project[] = [
     {
         id: "neuragility-xr-prehab",
         title: "NeurAgility XR Prehab",
-        subtitle: "A wearable sensor and XR training prototype for prehab. Social Good winner at Stanford XR Hack the Bay.",
+        subtitle: "A headset and a wearable muscle sensor that coach people through prehab. We won Social Good at Stanford XR.",
+        brief: {
+            role: "Team lead: concept, interaction design, and build",
+            when: "48 hours, 2024",
+            with: "Stanford XR Hack the Bay",
+            result: "We took 1st in Social Good and 3rd in brain–computer interfaces, and we were overall finalists.",
+            status: "A hackathon prototype. It hasn't been clinically validated.",
+            points: [
+                { title: "See the muscle work", text: "The sensor picks up muscle activity and shows it to you as you move." },
+                { title: "Exercise gets a target", text: "In XR there's always something to reach for." },
+                { title: "No charts to read", text: "The scene shows you what to do next, so you never have to read a biosignal chart." },
+            ],
+        },
         description: "Sensors show people which muscles are working, and an XR world turns repetitive exercise into a task with a goal. It's still a hackathon prototype and hasn't been clinically validated.",
         image: neuragilityHero,
         heroFit: "contain",
@@ -562,25 +634,36 @@ export const projects: Project[] = [
         },
         media: [
             { src: neuragilityHero, alt: "NeurAgility title frame reading Precision Prehab Made Easy", caption: "The title card from our demo: precision prehab made easy.", fit: "contain", aspect: "16/9" },
-            { src: neuragilityWearable, alt: "Person wearing an XR headset and biosignal setup during the NeurAgility demo", caption: "The headset and the biosignal sensors, worn together.", fit: "cover", aspect: "16/9" },
+            { src: neuragilityWearable, alt: "Person wearing an XR headset and biosignal setup during the NeurAgility demo", short: "Headset and muscle sensor, worn together.", caption: "The headset and the biosignal sensors, worn together.", fit: "cover", aspect: "16/9" },
             { src: neuragilitySignalBaseline, alt: "Baseline biosignal dashboard from the NeurAgility demo", caption: "The signal at baseline.", fit: "contain", aspect: "16/9" },
-            { src: neuragilitySignalActivation, alt: "Biosignal dashboard showing activation during the NeurAgility demo", caption: "The same screen once the muscle activates.", fit: "contain", aspect: "16/9" },
+            { src: neuragilitySignalActivation, alt: "Biosignal dashboard showing activation during the NeurAgility demo", short: "The signal when a muscle fires.", caption: "The same screen once the muscle activates.", fit: "contain", aspect: "16/9" },
             { src: neuragilityShoulderContext, alt: "Shoulder anatomy and digital interface visual from the NeurAgility demo", caption: "The prototype focuses on shoulder movement and prehab.", fit: "cover", aspect: "16/9" },
-            { src: neuragilityXrTraining, alt: "First-person XR environment with movement targets in the NeurAgility prototype", caption: "Inside the headset, exercise becomes a set of targets in space.", fit: "cover", aspect: "16/9" },
-            { src: neuragilityMovementDemo, alt: "Split-screen NeurAgility demo showing XR environment beside the person performing movement", caption: "The clearest moment in the demo: the person moves in the room while the XR world shows the training task.", fit: "cover", aspect: "16/9" },
+            { src: neuragilityXrTraining, alt: "First-person XR environment with movement targets in the NeurAgility prototype", short: "Exercise as targets in space.", caption: "Inside the headset, exercise becomes a set of targets in space.", fit: "cover", aspect: "16/9" },
+            { src: neuragilityMovementDemo, alt: "Split-screen NeurAgility demo showing XR environment beside the person performing movement", short: "The movement and the XR world, side by side.", caption: "The clearest moment in the demo: the person moves in the room while the XR world shows the training task.", fit: "cover", aspect: "16/9" },
         ],
         mediaHeading: "From the demo",
         video: {
             src: "/videos/neuragility-demo.mp4",
             poster: neuragilityHero,
             title: "NeurAgility demo video",
-            caption: "This is the full video we submitted. It covers the idea, the wearable, the signals, the XR world, and how someone moves through it.",
+            caption: "Our full submission: the idea, the sensor, and the XR world.",
         },
     },
     {
         id: "healthcare-from-the-eye",
         title: "Healthcare from the Eye",
-        subtitle: "A plan for getting AI-based diabetic retinopathy screening into primary care.",
+        subtitle: "Getting AI eye scans for people with diabetes into primary care clinics.",
+        brief: {
+            role: "Student project manager",
+            when: "2025",
+            with: "Microsoft and Stanford Medicine",
+            result: "We wrote a revenue model, an awareness paper, and a staged action plan.",
+            points: [
+                { title: "The AI was the easy part", text: "AI can already grade a scan. The trouble is that rural and under-resourced patients still miss out on getting one." },
+                { title: "Scan people at their usual clinic", text: "The scan takes two minutes. We mapped everything that has to happen after it." },
+                { title: "Someone has to pay for it", text: "At 4,000–8,000 patients, our model projects $275,000 to $571,000 a year. That still has to be tested." },
+            ],
+        },
         description: "I was student project manager on a Microsoft and Stanford MED 232 project. I led a team from finding the need through workflow design, stakeholder strategy, reimbursement analysis, and a business model built on scenarios.",
         image: hfteDeviceWorkflow,
         heroFit: "contain",
@@ -682,10 +765,10 @@ export const projects: Project[] = [
         media: [
             { src: hfteNeed, alt: "Presentation slide explaining diabetic-retinopathy screening need, retinal damage, screening rates, and rural access disparities", caption: "Where the case starts: people lose sight they could have kept, because screening reaches them too late.", fit: "contain", aspect: "16/9" },
             { src: hfteBiodesignFramework, alt: "Stanford Biodesign framework showing identify, invent, and implement phases from needs finding through business planning", caption: "The Biodesign phases took us from needs finding to a practical plan.", fit: "contain", aspect: "16/9" },
-            { src: hfteStakeholderEcosystem, alt: "Healthcare from the Eye ecosystem map grouping technology, health-care, payer, and patient-engagement partners", caption: "HFTE only works if several organizations move together, so we mapped all of them.", fit: "contain", aspect: "16/9" },
-            { src: hfteWorkflowComparison, alt: "Presentation slide comparing a 30-to-50-minute specialist workflow with a two-minute Healthcare from the Eye pathway", caption: "The new pathway puts screening in primary care and keeps the consultation, referral, and follow-up steps.", fit: "contain", aspect: "16/9" },
-            { src: hfteScalingChallenges, alt: "Three-column analysis of workflow implementation, adoption, and reimbursement barriers with proposed responses", caption: "Three linked problems: workflow, adoption, and reimbursement.", fit: "contain", aspect: "16/9" },
-            { src: hfteRevenueModel, alt: "Scenario revenue model showing patient volume, payer mix, equipment, cloud, algorithm, and staff-cost assumptions", caption: "Each assumption is on show, so anyone can change the numbers and see what happens.", fit: "contain", aspect: "16/9" },
+            { src: hfteStakeholderEcosystem, alt: "Healthcare from the Eye ecosystem map grouping technology, health-care, payer, and patient-engagement partners", short: "Everyone who has to move together.", caption: "HFTE only works if several organizations move together, so we mapped all of them.", fit: "contain", aspect: "16/9" },
+            { src: hfteWorkflowComparison, alt: "Presentation slide comparing a 30-to-50-minute specialist workflow with a two-minute Healthcare from the Eye pathway", short: "The specialist route and ours.", caption: "The new pathway puts screening in primary care and keeps the consultation, referral, and follow-up steps.", fit: "contain", aspect: "16/9" },
+            { src: hfteScalingChallenges, alt: "Three-column analysis of workflow implementation, adoption, and reimbursement barriers with proposed responses", short: "What slows it down, and our answers.", caption: "Three linked problems: workflow, adoption, and reimbursement.", fit: "contain", aspect: "16/9" },
+            { src: hfteRevenueModel, alt: "Scenario revenue model showing patient volume, payer mix, equipment, cloud, algorithm, and staff-cost assumptions", short: "Every assumption can be changed.", caption: "Each assumption is on show, so anyone can change the numbers and see what happens.", fit: "contain", aspect: "16/9" },
             { src: hfteDeliverables, alt: "Presentation slide showing the three project deliverables: revenue model, HFTE awareness paper, and strategic action plan", caption: "The three things we handed over.", fit: "contain", aspect: "16/9" },
         ],
         mediaHeading: "From the project deck",
@@ -693,7 +776,19 @@ export const projects: Project[] = [
     {
         id: "ent-readmission-platform",
         title: "PainGone PainGuin",
-        subtitle: "Help at home for children after tonsil or adenoid surgery, with one side for parents and one for the child.",
+        subtitle: "An app for parents and a penguin for the child, for the first week home after tonsil surgery.",
+        brief: {
+            role: "Team member and service designer",
+            when: "10 weeks, 2025",
+            with: "Stanford Biodesign for Digital Health",
+            result: "Designs for the app and the penguin, a map of recovery at home, and a plan for testing them.",
+            status: "A concept. It hasn't been clinically validated.",
+            points: [
+                { title: "The first week is rough", text: "Pain can peak just when a child won't eat or drink, and a paper sheet may be all the parents have to go on." },
+                { title: "Parents get a plan", text: "PainGone keeps track of fluids, pain, and medicine, and tells parents when to call." },
+                { title: "Kids get a penguin", text: "When the child drinks, eats, or takes medicine, PainGuin feels better too." },
+            ],
+        },
         description: "We built this concept in Stanford's Biodesign for Digital Health program. Parents get guidance and watch for risks. The child gets a companion that encourages drinking, eating, taking medicine, and managing pain through the first seven days at home.",
         image: entPainGonePainGuinConcept,
         heroFit: "contain",
@@ -814,18 +909,30 @@ export const projects: Project[] = [
             { src: stanfordBiodesignProcess, alt: "Official Stanford Biodesign innovation-process framework showing the iterative Identify, Invent, and Implement phases", caption: "Stanford's own diagram of the process: identify the need, invent against clear criteria, and plan the rollout. Source: Stanford Mussallem Center for Biodesign.", fit: "contain", aspect: "16/9" },
             { src: stanfordBiodesignClassroom, alt: "Stanford Biodesign for Digital Health classroom with a student team presenting a mobile-health concept", caption: "The course mixes teaching, expert critique, and team projects. This is an official Stanford photo of the class, not our team.", fit: "cover", aspect: "16/9" },
             { src: entDischargeResearch, alt: "Research slide showing pediatric ENT anatomy and evidence that caregivers can misunderstand post-operative instructions about hydration, pain, and when to seek help", caption: "Discharge instructions exist. We looked at whether families can understand them and act on them at home.", fit: "contain", aspect: "16/9" },
-            { src: entNeedStatement, alt: "Stanford Biodesign need statement for improving home recovery after pediatric tonsillectomy or adenoidectomy", caption: "The 40% cut in readmissions was a target we designed toward. It isn't a result.", fit: "contain", aspect: "16/9" },
-            { src: entProductWorkflow, alt: "Four-stage PainGone PainGuin workflow from discharge setup through daily tracking, child engagement, and caregiver alerts", caption: "The first week in four stages: setup at discharge, daily tracking, the child's companion, and alerts for parents.", fit: "contain", aspect: "16/9" },
-            { src: entGapAnalysis, alt: "Gap analysis comparing parent-only, reactive, and generic pediatric tools with the proposed two-sided ENT-specific system", caption: "How it differs from other approaches: it works on the child's behavior, acts early, is specific to ENT, and helps parents understand instructions.", fit: "contain", aspect: "16/9" },
+            { src: entNeedStatement, alt: "Stanford Biodesign need statement for improving home recovery after pediatric tonsillectomy or adenoidectomy", short: "The need we designed for. 40% is a target.", caption: "The 40% cut in readmissions was a target we designed toward. It isn't a result.", fit: "contain", aspect: "16/9" },
+            { src: entProductWorkflow, alt: "Four-stage PainGone PainGuin workflow from discharge setup through daily tracking, child engagement, and caregiver alerts", short: "The first week, in four stages.", caption: "The first week in four stages: setup at discharge, daily tracking, the child's companion, and alerts for parents.", fit: "contain", aspect: "16/9" },
+            { src: entGapAnalysis, alt: "Gap analysis comparing parent-only, reactive, and generic pediatric tools with the proposed two-sided ENT-specific system", short: "What other tools leave out.", caption: "How it differs from other approaches: it works on the child's behavior, acts early, is specific to ENT, and helps parents understand instructions.", fit: "contain", aspect: "16/9" },
             { src: entValueProposition, alt: "Stakeholder value proposition for pediatric ENT departments, children and caregivers, and insurers", caption: "What families, hospitals, and insurers might each gain.", fit: "contain", aspect: "16/9" },
-            { src: entPathToPayment, alt: "Proposed path from a Stanford CHARIOT pilot to hospital purchasing and later reimbursement or insurer partnerships", caption: "Evidence comes first. Purchasing and reimbursement are later possibilities.", fit: "contain", aspect: "16/9" },
+            { src: entPathToPayment, alt: "Proposed path from a Stanford CHARIOT pilot to hospital purchasing and later reimbursement or insurer partnerships", short: "Evidence first, then payment.", caption: "Evidence comes first. Purchasing and reimbursement are later possibilities.", fit: "contain", aspect: "16/9" },
         ],
         mediaHeading: "From the project deck",
     },
     {
         id: "dialysis-device-gtm",
         title: "Adcem Fidson Dialysis Access",
-        subtitle: "Making dialysis supplies in Nigeria, and a way for patients to have peritoneal dialysis at home.",
+        subtitle: "A plan to make dialysis supplies in Nigeria so that people can have treatment at home.",
+        brief: {
+            role: "Product and business development intern",
+            when: "April–December 2025",
+            with: "Adcem Fidson joint venture, Stanford Seed",
+            result: "We have a pilot plan, financial models, partnership documents, and a supply-chain strategy.",
+            status: "In planning. The pilot hasn't started.",
+            points: [
+                { title: "There aren't enough centers", text: "Nigeria has fewer than 250 dialysis centers, and most of them are in cities." },
+                { title: "Make the supplies in Nigeria", text: "Only the inputs would be imported. That cuts freight, currency, and middleman costs." },
+                { title: "Supplies alone aren't enough", text: "The plan covers training, infection prevention, and 24/7 support." },
+            ],
+        },
         description: "As a Stanford Seed intern I supported product management and business development for the Adcem Fidson joint venture. The work covered manufacturing costs, a home-therapy model called CR-CAPD, clinical rollout, study design, and how to scale.",
         image: adcemLocalManufacturing,
         heroFit: "contain",
@@ -925,8 +1032,8 @@ export const projects: Project[] = [
             ],
         },
         media: [
-            { src: adcemDialysisMarket, alt: "Joint-venture proposal slide summarizing chronic kidney disease and dialysis demand estimates in Nigeria and across Africa", caption: "Estimates of dialysis need in Nigeria and across Africa, from the proposal.", fit: "contain", aspect: "16/9" },
-            { src: adcemMarketPainPoints, alt: "Four-part analysis of Nigeria's fragmented medical-supply market, import reliance, limited local production, and sector complexity", caption: "Four problems in the market: scattered suppliers, reliance on imports, little local production, and a complicated sector.", fit: "contain", aspect: "16/9" },
+            { src: adcemDialysisMarket, alt: "Joint-venture proposal slide summarizing chronic kidney disease and dialysis demand estimates in Nigeria and across Africa", short: "The need in Nigeria and across Africa.", caption: "Estimates of dialysis need in Nigeria and across Africa, from the proposal.", fit: "contain", aspect: "16/9" },
+            { src: adcemMarketPainPoints, alt: "Four-part analysis of Nigeria's fragmented medical-supply market, import reliance, limited local production, and sector complexity", short: "Four problems in the supply market.", caption: "Four problems in the market: scattered suppliers, reliance on imports, little local production, and a complicated sector.", fit: "contain", aspect: "16/9" },
             { src: adcemLocalManufacturing, alt: "Current-state and future-state model showing the shift from imported finished dialysis goods to local Nigerian manufacturing", caption: "The plan on one slide: import the inputs, manufacture locally, and pass the savings on to patients.", fit: "contain", aspect: "16/9" },
         ],
         mediaHeading: "From the proposal",

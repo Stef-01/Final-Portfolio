@@ -2,8 +2,7 @@ import { useEffect, useId, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion } from "motion/react";
 import { ContactModal } from "./ContactModal";
-import { EASE_OUT, SPRING } from "../lib/motion";
-import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+import { enterAfter, SPRING } from "../lib/motion";
 
 // The header is on every page; its entrance plays once per visit, not on
 // every route change.
@@ -30,7 +29,7 @@ function NavPill({ className, label }: { className: string; label: string }) {
     const { pathname } = useLocation();
     const indicatorId = useId();
     const [hovered, setHovered] = useState<string | null>(null);
-    const activeTo = navItems.find((item) => pathname.startsWith(item.to))?.to ?? null;
+    const activeTo = navItems.find((item) => pathname === item.to)?.to ?? null;
     const highlighted = hovered ?? activeTo;
 
     return (
@@ -39,6 +38,7 @@ function NavPill({ className, label }: { className: string; label: string }) {
                 <NavLink
                     key={item.to}
                     to={item.to}
+                    end
                     onMouseEnter={() => setHovered(item.to)}
                     onFocus={() => setHovered(item.to)}
                     onBlur={() => setHovered(null)}
@@ -62,7 +62,6 @@ function NavPill({ className, label }: { className: string; label: string }) {
 
 /** Logo, section pill, and Contact button shared by every page. */
 export function SiteHeader({ onContact, mobileNav = false }: SiteHeaderProps) {
-    const prefersReducedMotion = usePrefersReducedMotion();
     const [isContactOpen, setIsContactOpen] = useState(false);
     const [playEntrance] = useState(() => !headerHasEntered);
     const openContact = onContact ?? (() => setIsContactOpen(true));
@@ -71,22 +70,15 @@ export function SiteHeader({ onContact, mobileNav = false }: SiteHeaderProps) {
         headerHasEntered = true;
     }, []);
 
-    const rise = (delay: number) =>
-        playEntrance
-            ? {
-                  initial: { opacity: 0, y: prefersReducedMotion ? 0 : 16 },
-                  animate: { opacity: 1, y: 0 },
-                  transition: { duration: 0.7, delay, ease: EASE_OUT },
-              }
-            : {};
+    const enter = playEntrance ? "enter" : "";
 
     return (
         <>
             <header className="flex h-14 shrink-0 items-center justify-between gap-4">
-                <motion.div {...rise(0)}>
+                <div className={enter}>
                     <Link
                         to="/"
-                        className="group flex items-center gap-2.5 rounded-full"
+                        className="group flex min-h-11 items-center gap-2.5 rounded-full"
                     >
                         <span className="grid h-10 w-10 place-items-center rounded-full bg-gray-900 text-[13px] font-bold tracking-tight text-white transition-transform duration-300 ease-out group-hover:rotate-[-8deg]">
                             ST
@@ -100,26 +92,26 @@ export function SiteHeader({ onContact, mobileNav = false }: SiteHeaderProps) {
                             </span>
                         </span>
                     </Link>
-                </motion.div>
+                </div>
 
-                <motion.div {...rise(0.08)} className="hidden md:block">
+                <div className={`${enter} hidden md:block`} style={enterAfter(0.08)}>
                     <NavPill label="Primary" className="flex items-center gap-0.5 rounded-full bg-sand p-1" />
-                </motion.div>
+                </div>
 
-                <motion.div {...rise(0.16)}>
+                <div className={enter} style={enterAfter(0.16)}>
                     <button type="button" onClick={openContact} className="btn btn-ink">
                         Contact
                     </button>
-                </motion.div>
+                </div>
             </header>
 
             {mobileNav && (
-                <motion.div {...rise(0.12)} className="mt-2 md:hidden">
+                <div className={`${enter} mt-2 md:hidden`} style={enterAfter(0.12)}>
                     <NavPill
                         label="Sections"
                         className="flex rounded-full bg-sand p-1"
                     />
-                </motion.div>
+                </div>
             )}
 
             {!onContact && (

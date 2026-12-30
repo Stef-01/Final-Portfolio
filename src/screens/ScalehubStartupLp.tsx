@@ -9,10 +9,10 @@ import { ContactModal } from "../components/ContactModal";
 import { ContactSection } from "../components/ContactSection";
 import { FloatingSocials } from "../components/FloatingSocials";
 import { TimelineSection } from "../components/TimelineSection";
-import { usePageTitle } from "../hooks/usePageTitle";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 export const ScalehubStartupLp = (): JSX.Element => {
-  usePageTitle();
+  usePageMeta();
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   // The floating social icons would sit on top of the hero's bento cards and
   // the footer's links, so they only show between the two.

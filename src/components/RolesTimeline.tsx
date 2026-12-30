@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Role } from "../types/roles";
 import { Spine, SpineDot } from "./Spine";
-import { Tags } from "./Tags";
+import { RoleDetail } from "./RoleDetail";
 
 interface RolesTimelineProps {
     roles: Role[];
@@ -24,27 +24,15 @@ export const RolesTimeline = ({ roles, title }: RolesTimelineProps) => (
                             </h3>
                             <p className="mt-2 leading-snug text-gray-600">
                                 <span className="font-medium text-gray-900">{role.organization}</span>
-                                {role.location ? `, ${role.location}` : ""}
                                 <br />
                                 {role.period}
                             </p>
-                            <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-gray-700">{role.summary}</p>
-
-                            {role.deliverables.length > 0 && (
-                                <ul className="mt-4 max-w-[62ch] list-disc space-y-1.5 pl-5 text-gray-600 marker:text-tan-deep">
-                                    {role.deliverables.map((item) => (
-                                        <li key={item} className="pl-1 leading-relaxed">
-                                            {item}
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-
-                            <Tags tags={role.tags} className="mt-5" />
+                            <p className="mt-4 max-w-[46ch] text-lg leading-snug text-gray-800">{role.summary}</p>
+                            <RoleDetail role={role} />
 
                             {role.link && (
-                                <Link to={role.link} className="btn btn-ink mt-6">
-                                    Read the case study
+                                <Link to={role.link} className="btn btn-ink mt-3">
+                                    See the project
                                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                                 </Link>
                             )}

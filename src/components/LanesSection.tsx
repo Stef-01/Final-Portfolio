@@ -1,16 +1,17 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { scholarMetrics } from "../types/publications";
 
 const lanes = [
   {
     to: "/research",
     title: "Research",
-    text: "Gene-guided prescribing, lung cancer, AI diagnostics, and Indigenous health.",
+    text: `${scholarMetrics.publications} papers, from gene-guided prescribing to Indigenous health.`,
   },
   {
     to: "/policy",
     title: "Policy",
-    text: "Disability and redress policy for the Australian government, and preventive care in practice.",
+    text: "Disability and redress policy for the Australian government.",
   },
   {
     to: "/industry",
@@ -20,7 +21,7 @@ const lanes = [
   {
     to: "/education",
     title: "Education",
-    text: "From research methods for PhD students to a bootcamp for founders.",
+    text: "From PhD research methods to a bootcamp for founders.",
   },
 ];
 

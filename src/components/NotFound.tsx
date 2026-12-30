@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { PageShell } from "./PageShell";
 
 export const NotFound = (): JSX.Element => (
-    <PageShell title="Page not found">
+    <PageShell>
         <div className="px-4 pb-10 pt-24 md:px-8 md:pt-36">
             <div className="mx-auto max-w-6xl">
                 <h1 className="t-display font-bold text-gray-900">This page doesn't exist.</h1>

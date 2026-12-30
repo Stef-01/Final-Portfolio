@@ -35,4 +35,9 @@ export default tseslint.config(
       'react-hooks/purity': 'warn',
     },
   },
+  {
+    // Runs in the build only, so fast refresh doesn't apply.
+    files: ['src/server/**'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 );
