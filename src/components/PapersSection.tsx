@@ -85,7 +85,7 @@ export const PapersSection = () => (
                                                 href={item.url}
                                                 target="_blank"
                                                 rel="noreferrer"
-                                                className="text-link font-medium text-gray-900"
+                                                className="text-link py-3 font-medium text-gray-900"
                                             >
                                                 Read the conference version
                                             </a>
@@ -97,7 +97,7 @@ export const PapersSection = () => (
                     </ul>
                     <p className="mt-5 text-gray-700">
                         I've also given{" "}
-                        <Link to="/presentations" className="text-link font-semibold text-gray-900">
+                        <Link to="/presentations" className="text-link py-3 font-semibold text-gray-900">
                             nine talks
                         </Link>{" "}
                         on this work.

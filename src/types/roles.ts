@@ -124,12 +124,12 @@ export const industryRoles: Role[] = [
     organization: "Casa",
     period: "Ongoing",
     location: "Remote",
-    summary: "A free app that plans weeknight dinners, with kits made by local restaurants.",
+    summary: "A design for a free app that plans weeknight dinners. Local restaurants would make the kits.",
     detail:
-      "You give Casa a craving or a photo and it takes you all the way to a cooked meal, using kits from local restaurants. I founded it, and I designed the product, the AI, and the business model.",
+      "You'd give Casa a craving or a photo and it'd take you all the way to a cooked meal, using kits from local restaurants. I founded it, and I've designed the product, the AI, and the business model. It hasn't been built yet.",
     deliverables: [
-      "Craving parser and pairing engine",
-      "Step-by-step cooking",
+      "Designs for a craving parser and a pairing engine",
+      "Step-by-step cooking screens",
       "A skill tree that grows as people cook",
     ],
     tags: ["Consumer AI", "Product", "Vision"],

@@ -74,7 +74,7 @@ export const FindingsSection = () => {
                                     href={paper.paperUrl}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="text-link font-medium text-gray-900"
+                                    className="text-link py-3 font-medium text-gray-900"
                                 >
                                     {paper.journal.split(",")[0]}
                                     <ArrowUpRight className="mb-0.5 ml-1 inline h-4 w-4" aria-hidden="true" />
@@ -88,7 +88,7 @@ export const FindingsSection = () => {
 
                 <p className="mt-6 max-w-[62ch] leading-relaxed text-gray-600">
                     In the news:{" "}
-                    <a href={news.url} target="_blank" rel="noreferrer" className="text-link font-medium text-gray-900">
+                    <a href={news.url} target="_blank" rel="noreferrer" className="text-link py-3 font-medium text-gray-900">
                         {news.title}
                         <ArrowUpRight className="mb-0.5 ml-1 inline h-4 w-4" aria-hidden="true" />
                     </a>

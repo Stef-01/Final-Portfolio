@@ -26,7 +26,7 @@ const Entry = ({ title, place, when, children }: { title: string; place?: string
             {when && <p className="whitespace-nowrap tabular-nums text-gray-600">{when}</p>}
         </div>
         {place && <p className="leading-snug text-gray-700">{place}</p>}
-        {children && <div className="mt-1 max-w-[68ch] leading-snug text-gray-600">{children}</div>}
+        {children && <div className="mt-1 max-w-[62ch] print:max-w-none leading-snug text-gray-600">{children}</div>}
     </li>
 );
 
@@ -100,16 +100,16 @@ export function Cv(): JSX.Element {
                             {scholarMetrics.hIndex} (Google Scholar, {scholarMetrics.verified})
                         </li>
                         {publications.map((paper) => (
-                            <li key={paper.id} className="cv-entry max-w-[76ch] leading-snug text-gray-600">
+                            <li key={paper.id} className="cv-entry max-w-[62ch] print:max-w-none leading-snug text-gray-600">
                                 <Authors names={paper.authors} />{" "}
-                                <a href={paper.paperUrl} className="text-link font-medium text-gray-900">
+                                <a href={paper.paperUrl} className="text-link py-3 font-medium text-gray-900">
                                     {paper.title}
                                 </a>
                                 {/[?.]$/.test(paper.title) ? "" : "."} <span className="italic">{paper.journal}</span>, {paper.year}.
                             </li>
                         ))}
                         {researchPipeline.map((item) => (
-                            <li key={item.title} className="cv-entry max-w-[76ch] leading-snug text-gray-600">
+                            <li key={item.title} className="cv-entry max-w-[62ch] print:max-w-none leading-snug text-gray-600">
                                 <span className="font-medium text-gray-900">{item.title}.</span> {item.status}, {item.venue}.
                             </li>
                         ))}
@@ -121,7 +121,7 @@ export function Cv(): JSX.Element {
 
                     <Section title="Talks">
                         {[...invitedTalks, ...conferenceTalks].map((talk) => (
-                            <li key={`${talk.title}-${talk.topic}`} className="cv-entry max-w-[76ch] leading-snug text-gray-600">
+                            <li key={`${talk.title}-${talk.topic}`} className="cv-entry max-w-[62ch] print:max-w-none leading-snug text-gray-600">
                                 <span className="font-medium text-gray-900">{talk.topic}</span>
                                 {/[?.]$/.test(talk.topic) ? "" : "."} {[talk.title, talk.venue, talk.date].filter(Boolean).join(", ")}.
                             </li>
@@ -137,7 +137,7 @@ export function Cv(): JSX.Element {
                     </Section>
 
                     <Section title="Programs">
-                        <li className="cv-entry max-w-[76ch] leading-snug text-gray-600">
+                        <li className="cv-entry max-w-[62ch] print:max-w-none leading-snug text-gray-600">
                             {programs.map((program, index) => (
                                 <Fragment key={program.title}>
                                     <span className="font-medium text-gray-900">{program.title}</span>, {program.period}
@@ -149,8 +149,8 @@ export function Cv(): JSX.Element {
 
                     <Section title="Press">
                         {press.map((item) => (
-                            <li key={item.url} className="cv-entry max-w-[76ch] leading-snug text-gray-600">
-                                <a href={item.url} className="text-link font-medium text-gray-900">
+                            <li key={item.url} className="cv-entry max-w-[62ch] print:max-w-none leading-snug text-gray-600">
+                                <a href={item.url} className="text-link py-3 font-medium text-gray-900">
                                     {item.title}
                                 </a>
                                 . {item.outlet}, {item.date}.

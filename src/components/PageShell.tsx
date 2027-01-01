@@ -4,6 +4,7 @@ import { ContactSection } from "./ContactSection";
 import { ReturningHeader } from "./ReturningHeader";
 import { SiteHeader } from "./SiteHeader";
 import { RevealText } from "./RevealText";
+import { fitLongestWord } from "../lib/fitLongestWord";
 import { enterAfter } from "../lib/motion";
 import { usePageMeta } from "../hooks/usePageMeta";
 import type { PageMeta } from "../lib/pageMeta";
@@ -45,8 +46,11 @@ interface PageIntroProps {
 export function PageIntro({ title, description, stats, children }: PageIntroProps) {
     return (
         <div className="px-4 pt-14 md:px-8 md:pt-24">
-            <div className="mx-auto max-w-6xl">
-                <h1 className="t-display max-w-4xl font-bold text-gray-900">
+            <div className="@container mx-auto max-w-6xl">
+                <h1
+                    className="t-display max-w-4xl font-bold text-gray-900"
+                    style={fitLongestWord(title, "0rem", "100cqw")}
+                >
                     <RevealText text={title} delay={0.05} />
                 </h1>
                 {description && (

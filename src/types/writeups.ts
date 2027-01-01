@@ -11,7 +11,7 @@ export const writeups: Record<string, WriteupSection[]> = {
         {
             title: "Where dinner goes wrong",
             body: [
-                "Picture a Tuesday. You need a recipe, and the feeds you'd look in are tuned for clicks. If you find one, there's nothing to tell you whether it suits your body or the food you grew up with. You shop, guessing at what's in the pantry, and some of what you buy gets thrown out. Making the dish healthier without ruining it takes knowledge most people don't have. Then you have to cook it, tired, and that's where most people give up and order takeaway.",
+                "It's Tuesday and you need a recipe. You look in the feeds, and the feeds are tuned for clicks. If you find a recipe, there's nothing to tell you if it suits your body or the food you grew up with. You go to the shop and guess at what's in the pantry, and some of what you buy gets thrown out. If you want to make the recipe healthier you need to know how to do that without ruining it, and most people don't. Then you have to cook it, and you're tired, and that's where most people give up and order takeaway.",
                 "I designed Casa to take all of that off you except the cooking, and it helps you with that.",
             ],
         },
@@ -39,7 +39,7 @@ export const writeups: Record<string, WriteupSection[]> = {
         {
             title: "What restaurants get",
             body: [
-                "If the kitchen can't make a meal the same way twice there's no point recommending it. So restaurants get their own system, where they'd find the build sheets and batch plans, print the labels, and see what sold and what's likely to sell next. There's a product studio under that, which is where the recipes, nutrition data, and packaging are kept consistent.",
+                "If the kitchen can't make a meal the same way twice, there's no point recommending the meal. So the restaurant gets a system of its own. It's got the build sheets and the batch plans, it prints the labels, and it shows the restaurant what sold and what's likely to sell next. Under that there's a product studio, and that's where the recipes, the nutrition data, and the packaging are kept the same from one kit to the next.",
             ],
         },
         {
@@ -57,7 +57,7 @@ export const writeups: Record<string, WriteupSection[]> = {
         {
             title: "Where it stands",
             body: [
-                "Casa is pre-seed and I'm the founder. I've designed all of it, from the app and the AI to the restaurant system and the business model, but the income and the restaurant numbers are still assumptions that have to be tested.",
+                "Casa is pre-seed and I'm the founder. I've designed all of it, from the app and the AI to the restaurant system and the business model. It hasn't been built yet, and the income and the restaurant numbers are assumptions I still have to test.",
             ],
         },
     ],

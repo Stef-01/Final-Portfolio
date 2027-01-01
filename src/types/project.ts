@@ -167,22 +167,27 @@ export const projects: Project[] = [
         ],
         sections: [
             {
-                title: "The problem",
+                title: "Why genes matter",
                 story: [
-                    "A clinician has a prescription to write and not much time. There's good evidence on how this patient's genes affect the drug. It's spread over guidelines and databases.",
+                    "Two people can take the same dose of the same drug and one of them does badly on it, because their genes change how they respond. For a lot of common drugs there are already guidelines on what to do about that. They're hard to get to in the middle of an appointment.",
                 ],
             },
             {
                 title: "How it works",
                 story: [
-                    "GenieRX starts from the patient's genotype. The context, the evidence, and a recommended action are all on one screen.",
-                    "The clinician can check where it came from and what it trades off in dose or drug choice, and override it if they don't agree.",
+                    "You put in the patient's genotype. GenieRX puts the patient's context and the evidence on one screen with a recommended action, and that might be a different dose or a different drug. You can see where it got that from and what you'd be trading off, and you can override it.",
                 ],
             },
             {
-                title: "The team and the research",
+                title: "The competition",
                 story: [
-                    "There were five of us. The research behind it is Stanford work on how CPIC guidelines play out in practice, and I was first author on the 2025 paper.",
+                    "It ran for ten weeks and four rounds. Coming 7th got us into a four-week course taught by venture capitalists and by faculty from Harvard's business and public health schools.",
+                ],
+            },
+            {
+                title: "The research behind it",
+                story: [
+                    "In 2025 I was first author on a paper about what clinicians run into when they prescribe this way. The gene test reports are too long, they can miss genes that matter, and they aren't linked to the health record.",
                 ],
             },
         ],
@@ -467,7 +472,7 @@ export const projects: Project[] = [
             {
                 title: "The gap after discharge",
                 story: [
-                    "A child comes home after tonsil surgery and won't drink. The parents have a sheet of paper. They may not know how much is enough, if the pain is normal, or when to call.",
+                    "A child comes home after tonsil surgery and won't drink. The parents have a sheet of paper, and it may not tell them how much is enough, if this much pain is normal, or when to call.",
                 ],
             },
             {
@@ -614,7 +619,7 @@ export const projects: Project[] = [
     {
         id: "casa",
         title: "Casa",
-        subtitle: "A design for a free app that plans weeknight dinners, with kits made by local restaurants.",
+        subtitle: "A design for a free app that plans weeknight dinners. Local restaurants would make the kits.",
         brief: {
             role: "Founder",
             did: "I designed all of it: the app, the AI, the restaurant side, and the business model.",

@@ -146,7 +146,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                         style={enterAfter(0.4)}
                         className="enter on-ink group relative col-span-2 flex flex-col justify-between gap-4 overflow-hidden rounded-[28px] bg-gradient-to-b from-oxblood to-oxblood-deep p-5 text-white transition-[scale] duration-150 active:scale-[0.99] md:col-span-1 md:aspect-square lg:aspect-auto lg:min-h-[180px] lg:flex-1"
                     >
-                        <span className="text-pretty text-xl font-bold leading-[1.15] tracking-tight md:text-[1.375rem]">
+                        <span className="text-pretty text-xl font-bold leading-[1.3] tracking-tight md:text-[1.375rem]">
                             Worked on disability and redress policy for the Australian government
                         </span>
                         <span className="flex items-end justify-between gap-4">
