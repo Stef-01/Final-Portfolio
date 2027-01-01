@@ -163,7 +163,7 @@ export const writeups: Record<string, WriteupSection[]> = {
             title: "How well a language model does",
             body: [
                 "We've tested the idea at Stanford, in a 2025 paper for an online conference on personalized medicine. We ran GPT-4.5 in Stanford's SecureGPT, gave it the CPIC guidelines to look things up in, and had it write consult notes for made-up patients. An expert wrote a note for each of the same patients, so we had something to compare with.",
-                "People scored the model's notes 0.91 out of 1 on average. We had another language model score them as well, and it was tougher and gave them 0.71. It couldn't account for other drugs changing how your genes behave, which is called phenoconversion, and it had trouble when a drug depends on more than one gene. We're now working with real patient data and writing it up for a journal.",
+                "People scored the model's notes 0.91 on average. We had another language model score them as well, and it was tougher and gave them 0.71. It couldn't account for other drugs changing how your genes behave, which is called phenoconversion, and it had trouble when a drug depends on more than one gene. We're now working with real patient data and writing it up for a journal.",
             ],
         },
     ],

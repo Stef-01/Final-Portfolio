@@ -55,11 +55,17 @@ const render = (path: string) =>
         });
     });
 
-/** public/og holds one picture per project, drawn from its cover. */
+/** public/og holds one picture per drawing in assets/covers. */
 const shareImage = (project: Project) => ({
     url: `${SITE}/og/${project.id}.jpg`,
     alt: `Drawing for ${project.title}`,
 });
+
+const pagesWithDrawings = ["/research", "/policy", "/education", "/presentations"];
+const pageImage = (path: string, title: string) =>
+    pagesWithDrawings.includes(path)
+        ? { url: `${SITE}/og${path}.jpg`, alt: `Drawing for the ${title.split(" | ")[0].toLowerCase()} page` }
+        : undefined;
 
 /** Every page on the site as finished HTML, plus the "not found" page. */
 export const prerender = async (): Promise<{ pages: PrerenderedPage[]; notFound: PrerenderedPage }> => {
@@ -67,6 +73,7 @@ export const prerender = async (): Promise<{ pages: PrerenderedPage[]; notFound:
         path,
         module: modules[path],
         ...meta,
+        image: pageImage(path, meta.title),
         data: structuredData(path, meta),
         html: await render(path),
     }));

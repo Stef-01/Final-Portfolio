@@ -149,7 +149,7 @@ export const projects: Project[] = [
             result: "2nd in the US and 7th of 3,500 teams worldwide, then a place in Harvard's Venture Incubation Program.",
             status: "So far we've only tested the idea on made-up cases.",
             points: [
-                { title: "Good evidence, hard to find in time", text: "There's plenty of guidance on genes and drugs, and it's hard to use when you're short on time." },
+                { title: "Good evidence, hard to find in time", text: "There's plenty of guidance on genes and drugs. Nobody has time to read it in the middle of an appointment." },
                 { title: "Everything on one screen", text: "We designed it to show the patient on one side, with the evidence and a suggestion next to them." },
                 { title: "The clinician has the last word", text: "If you don't agree with a suggestion, you can see where it came from and ignore it." },
             ],
@@ -170,7 +170,7 @@ export const projects: Project[] = [
             {
                 title: "Why genes matter",
                 story: [
-                    "Two people can take the same dose of the same drug and one of them does badly on it, because their genes change how they respond. For a lot of common drugs there are already guidelines on what to do about that. They're hard to get to in the middle of an appointment.",
+                    "Two people can take the same dose of the same drug and one of them does badly on it, because of their genes. There are guidelines on what to do about that for a lot of common drugs, but it's hard to go and find them with a patient in front of you.",
                 ],
             },
             {
@@ -188,14 +188,14 @@ export const projects: Project[] = [
             {
                 title: "The research behind it",
                 story: [
-                    "In 2025 I was first author on a paper about what clinicians run into when they prescribe this way. The gene test reports are too long, they can miss genes that matter, and they aren't linked to the health record.",
+                    "In 2025 I was first author on a paper about what clinicians run into when they prescribe this way. The gene test reports are too long and they aren't linked to the health record, and they can miss genes that matter.",
                 ],
             },
             {
                 title: "Does it work?",
                 story: [
-                    "At Stanford we gave GPT-4.5 the prescribing guidelines and a set of made-up cases, and compared its notes with an expert's. People scored the notes 0.91 out of 1. An AI judge was tougher and gave them 0.71.",
-                    "It still had trouble with drugs that depend on more than one gene. Real patient data comes next.",
+                    "At Stanford we gave GPT-4.5 the prescribing guidelines and a set of made-up cases, and compared its notes with an expert's. People scored the notes 0.91 on average. An AI judge was tougher and gave them 0.71.",
+                    "It still had trouble when a drug depends on more than one gene. We're working with real patient data now.",
                 ],
             },
         ],
@@ -437,7 +437,7 @@ export const projects: Project[] = [
     {
         id: "ent-readmission-platform",
         title: "PainGone PainGuin",
-        subtitle: "A concept for the first week home after a child's tonsil surgery: an app and a penguin.",
+        subtitle: "An idea for the first week home after a child has their tonsils out. It's an app and a penguin.",
         brief: {
             role: "Service designer",
             did: "I did the service design, as one of a student team.",
@@ -748,10 +748,10 @@ export const projects: Project[] = [
             },
         ],
         media: [
-            { src: swaadBranding, alt: "SWAAD branding", upFront: true, caption: "Logo and stickers.", aspect: "16/9" },
-            { src: swaadMealExplorer, alt: "SWAAD recipe flow", upFront: true, caption: "You start with what you're craving, and it finds a meal.", aspect: "16/9" },
-            { src: swaadNutriserve, alt: "SWAAD educational game", upFront: true, caption: "NutriServe Chef. Gaurav has diabetes and he's in a rush. What goes on his plate?", aspect: "16/9" },
-            { src: swaadGame, alt: "SWAAD game screen", upFront: true, caption: "Nutrient Challenge: pick the dish with the lowest carbs.", aspect: "16/9" },
+            { src: swaadBranding, alt: "SWAAD branding", upFront: true, caption: "Logo and stickers.", aspect: "8/5" },
+            { src: swaadMealExplorer, alt: "SWAAD recipe flow", upFront: true, caption: "You start with what you're craving, and it finds a meal.", aspect: "8/5" },
+            { src: swaadNutriserve, alt: "SWAAD educational game", upFront: true, caption: "NutriServe Chef. Gaurav has diabetes and he's in a rush. What goes on his plate?", fit: "contain", aspect: "16/9" },
+            { src: swaadGame, alt: "SWAAD game screen", upFront: true, caption: "Nutrient Challenge: pick the dish with the lowest carbs.", fit: "contain", aspect: "16/9" },
         ],
         mediaHeading: "Screens",
     },

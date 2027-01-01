@@ -105,7 +105,7 @@ export const llmsFullTxt = () =>
         "### Awards",
         list(awards.map((award) => `${award.title}, ${award.period}.${award.detail ? ` ${award.detail}` : ""}`)),
         "### In the press",
-        list(press.map((item) => `[${item.title}](${item.url}): ${item.outlet}, ${item.date}`)),
+        list(press.map((item) => `[${item.title}](${item.url}): ${item.outlet}, ${item.date}, ${item.about}`)),
         "### Programs and training",
         list(programs.map((entry) => `${entry.title}, ${entry.period}. ${entry.detail}`)),
         "# Work by subject",

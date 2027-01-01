@@ -73,7 +73,7 @@ export function PageIntro({ title, description, stats, picture, children }: Page
                     <dl style={enterAfter(0.32)} className="enter mt-8 flex flex-wrap gap-x-10 gap-y-3">
                         {stats.map((stat) => (
                             <div key={stat.label} className="flex flex-row-reverse items-baseline justify-end gap-2">
-                                <dt className="text-base text-gray-600">{stat.label}</dt>
+                                <dt className="text-pretty text-base text-gray-600">{stat.label}</dt>
                                 <dd className="whitespace-nowrap text-xl font-bold text-gray-900">{stat.value}</dd>
                             </div>
                         ))}

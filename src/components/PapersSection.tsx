@@ -3,11 +3,12 @@ import { Link } from "react-router-dom";
 import { googleScholarUrl, publications, researchPipeline, scholarMetrics } from "../types/publications";
 import type { Publication } from "../types/publications";
 import { Authors } from "./Authors";
+import { PaperFigure } from "./PaperFigure";
 
 const citations = (count: number) => `${count} ${count === 1 ? "citation" : "citations"}`;
 
 const Paper = ({ paper }: { paper: Publication }) => (
-    <li className="grid gap-x-8 gap-y-1 border-t border-gray-200 py-7 first:border-t-0 md:grid-cols-[4.5rem_1fr] md:py-9">
+    <li className="grid gap-x-8 gap-y-1 border-t border-gray-200 py-7 first:border-t-0 md:grid-cols-[4.5rem_1fr] md:py-9 lg:grid-cols-[4.5rem_1fr_20rem]">
         <p className="tabular-nums text-gray-600 md:pt-0.5">{paper.year}</p>
         <div>
             <h3 className="max-w-[60ch] text-pretty text-lg font-bold leading-snug tracking-[-0.01em] text-gray-900 md:text-xl">
@@ -25,7 +26,7 @@ const Paper = ({ paper }: { paper: Publication }) => (
             </p>
             <p className="mt-1 flex flex-wrap items-center gap-x-5 text-gray-600">
                 <span>
-                    {paper.authorRole}, {citations(paper.citations)}
+                    {[paper.authorRole, paper.kind, citations(paper.citations)].filter(Boolean).join(", ")}
                 </span>
                 {paper.documentUrl && paper.documentUrl !== paper.paperUrl && (
                     <a
@@ -40,6 +41,11 @@ const Paper = ({ paper }: { paper: Publication }) => (
                 )}
             </p>
         </div>
+        {paper.headline && (
+            <div className="hidden items-start gap-8 self-center pl-4 lg:flex">
+                <PaperFigure paper={paper} narrow />
+            </div>
+        )}
     </li>
 );
 

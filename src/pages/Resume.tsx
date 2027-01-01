@@ -18,7 +18,7 @@ const Row = ({ when, children }: { when: string; children: ReactNode }) => (
 );
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+  <section className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-x-16">
     <h2 className="t-h2 self-start font-bold text-gray-900 lg:row-span-2 lg:sticky lg:top-10 lg:pt-6">{title}</h2>
     {children}
   </section>

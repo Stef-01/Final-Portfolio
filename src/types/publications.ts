@@ -19,9 +19,9 @@ export interface Publication {
   journal: string;
   /** What it found, in plain words. Checked against the published abstract. */
   summary: string;
-  /** Set on the papers the home page shows. */
   /** Set when the paper isn't a study, so nobody takes it for one. */
   kind?: "commentary";
+  /** Set on the papers the home page shows. */
   headline?: {
     finding: string;
     shares?: Share[];
