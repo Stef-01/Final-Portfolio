@@ -21,7 +21,7 @@ export const researchRoles: Role[] = [
     organization: "NOURISH / Stanford Prevention Research Center",
     period: "Dec 2025 – present",
     location: "USA",
-    summary: "I'm writing our teaching-kitchen paper as lead author. I also run recruitment.",
+    summary: "NOURISH is a nutrition program at Stanford Medicine. I'm writing its teaching-kitchen paper as lead author, and I run recruitment.",
     detail:
       "I coordinate the teaching-kitchen manuscript and the precision nutrition work for a community behavior-change program.",
     deliverables: [
@@ -52,10 +52,10 @@ export const researchRoles: Role[] = [
   {
     id: "microsoft-hfte",
     title: "Student Project Manager",
-    organization: "Microsoft / Stanford Medicine HFTE Initiative",
+    organization: "Healthcare from the Eye, Microsoft and Stanford Medicine",
     period: "Jan 2025 – present",
     location: "USA",
-    summary: "This device reads signs of health from the eye. I led the student team working out how clinics would use it.",
+    summary: "A camera and AI that check the eye for damage from diabetes. I led the student team working out how clinics would use it.",
     detail:
       "Oculomics is when you read signs of health from the eye. I led a student team that looked at how an oculomics device would run in a health system, and I co-wrote a manuscript on what it could do in ophthalmology and primary care.",
     deliverables: [
@@ -157,7 +157,7 @@ export const industryRoles: Role[] = [
   {
     id: "genierx-hsil",
     title: "GenieRX Team Leader, then Director",
-    organization: "Harvard HSIL",
+    organization: "Harvard Health Systems Innovation Lab",
     period: "Apr – Jun 2025",
     location: "USA",
     summary: "An AI assistant for gene-guided prescribing. 2nd in the US and 7th of 3,500 teams worldwide.",
@@ -207,10 +207,10 @@ export const industryRoles: Role[] = [
   {
     id: "microsoft-hfte-industry",
     title: "Student Project Manager",
-    organization: "Stanford Medicine HFTE · Microsoft",
+    organization: "Healthcare from the Eye, Microsoft and Stanford Medicine",
     period: "Jan 2025 – present",
     location: "USA",
-    summary: "The device reads signs of health from the eye. My student team worked out how hospitals and clinics would run it.",
+    summary: "A camera and AI that check the eye for damage from diabetes. My student team worked out how hospitals and clinics would run it.",
     detail:
       "Healthcare from the Eye (HFTE) uses imaging and AI to read signs of health from the eye, which is called oculomics. I led a student team, with Stanford Medicine and Microsoft, that worked out how it would run in real health systems, from workflow to reimbursement.",
     deliverables: [
@@ -278,7 +278,7 @@ export const educationRoles: Role[] = [
   {
     id: "chpr-thesis-mentor",
     title: "Student Thesis Mentor",
-    organization: "Stanford CHPR Master's Program · NOURISH CGM study",
+    organization: "Stanford Community Health and Prevention Research master's",
     period: "Nov 2026 – present",
     location: "USA",
     summary: "I mentor master's theses that build on the NOURISH glucose-monitoring study.",

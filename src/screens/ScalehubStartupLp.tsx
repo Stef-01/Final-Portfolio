@@ -1,68 +1,35 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { HeroBento } from "../components/HeroBento";
 import { IntroSection } from "../components/IntroSection";
-import { AboutSection } from "../components/AboutSection";
-import { LanesSection } from "../components/LanesSection";
+import { FindingsSection } from "../components/FindingsSection";
 import { LatestWorkSection } from "../components/LatestWorkSection";
+import { TimelineSection } from "../components/TimelineSection";
+import { LanesSection } from "../components/LanesSection";
 import { ContactModal } from "../components/ContactModal";
 import { ContactSection } from "../components/ContactSection";
-import { FloatingSocials } from "../components/FloatingSocials";
-import { TimelineSection } from "../components/TimelineSection";
+import { ReturningHeader } from "../components/ReturningHeader";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export const ScalehubStartupLp = (): JSX.Element => {
   usePageMeta();
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
-  // The floating social icons would sit on top of the hero's bento cards and
-  // the footer's links, so they only show between the two.
-  const heroRef = useRef<HTMLDivElement>(null);
-  const footerRef = useRef<HTMLDivElement>(null);
-  const [heroInView, setHeroInView] = useState(true);
-  const [footerInView, setFooterInView] = useState(false);
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    const footer = footerRef.current;
-    if (!hero || !footer) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.target === hero) setHeroInView(entry.isIntersecting);
-          else setFooterInView(entry.isIntersecting);
-        }
-      },
-      { threshold: 0.15 },
-    );
-    observer.observe(hero);
-    observer.observe(footer);
-    return () => observer.disconnect();
-  }, []);
+  const openContact = () => setIsContactModalOpen(true);
 
   return (
     // `clip`, not `hidden`: hidden turns this wrapper into its own scroller, and
     // on phones it swallowed the first swipe so the page appeared stuck.
     <div className="flex w-full flex-col overflow-x-clip bg-paper">
+      <ReturningHeader onContact={openContact} />
       <main>
-        <div ref={heroRef}>
-          <HeroBento onContact={() => setIsContactModalOpen(true)} />
-        </div>
+        <HeroBento onContact={openContact} />
         <IntroSection />
-        <LanesSection />
-        <TimelineSection />
+        <FindingsSection />
         <LatestWorkSection />
-        <AboutSection />
+        <TimelineSection />
+        <LanesSection />
       </main>
-
-      <div ref={footerRef}>
-        <ContactSection />
-      </div>
-
-      <ContactModal
-        isOpen={isContactModalOpen}
-        onClose={() => setIsContactModalOpen(false)}
-      />
-
-      {!heroInView && !footerInView && <FloatingSocials />}
+      <ContactSection />
+      <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
     </div>
   );
 };

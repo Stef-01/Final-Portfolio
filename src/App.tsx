@@ -31,6 +31,9 @@ const ProjectWriteup = lazy(() =>
 const Resume = lazy(() =>
   import("./pages/Resume").then((module) => ({ default: module.Resume })),
 );
+const Cv = lazy(() =>
+  import("./pages/Cv").then((module) => ({ default: module.Cv })),
+);
 const Presentations = lazy(() =>
   import("./pages/Presentations").then((module) => ({
     default: module.Presentations,
@@ -76,6 +79,7 @@ const AnimatedRoutes = () => {
           <Route path="/project/:id" element={<ProjectDetail />} />
           <Route path="/project/:id/full" element={<ProjectWriteup />} />
           <Route path="/bio" element={<Resume />} />
+          <Route path="/cv" element={<Cv />} />
           <Route path="/presentations" element={<Presentations />} />
           <Route path="/policy" element={<Policy />} />
           <Route path="/research" element={<Research />} />

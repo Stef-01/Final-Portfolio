@@ -155,7 +155,7 @@ export const writeups: Record<string, WriteupSection[]> = {
         {
             title: "The research behind it",
             body: [
-                "GenieRX draws on research at Stanford into prescribing with CPIC guidelines. In 2025 I was first author on a paper in the Journal of Personalized Medicine that asked clinicians what using it is like, and where workflow, evidence, and adoption still get in the way. My master's thesis is on AI for gene-guided prescribing, and Prof. Palaniappan is my advisor. I'm also working on a manuscript that compares what a language model writes with physicians' own notes on pharmacogenomics.",
+                "GenieRX draws on research at Stanford into prescribing with CPIC guidelines. In 2025 I was first author on a paper in the Journal of Personalized Medicine about what clinicians run into when they use it. The gene test reports are too long and can miss genes that matter, and they aren't linked to the health record. We said what to fix first: shorter reports, an alert at the moment you prescribe, and a way for clinics to get paid for it. My master's thesis is on AI for gene-guided prescribing, and Prof. Palaniappan is my advisor. I'm also working on a manuscript that compares what a language model writes with physicians' own notes on pharmacogenomics.",
                 "I gave three talks on this in 2025: grand rounds at the Stanford Prevention Research Center, a CPIC webinar for junior investigators, and a panel at the Stanford CARE Lung Cancer Summit on using pharmacogenomics to manage medications in cancer care.",
             ],
         },

@@ -1,6 +1,7 @@
 export interface Talk {
     title: string;
     venue?: string;
+    /** My part in it, as a sentence without the full stop. */
     role?: string;
     topic: string;
     collaborators?: string;
@@ -15,7 +16,7 @@ export const conferenceTalks: Talk[] = [
     {
         title: "TETHICON",
         venue: "Stanford McCoy Family Center for Ethics in Society",
-        role: "Co-presenter",
+        role: "I co-presented",
         topic: "Detecting AI-Engineered Biothreats with Dynamic Threat Modelling",
         collaborators: "Mathew E., Thottunkal S., Saravanan V., Nguyen T.",
         location: "Stanford, CA",
@@ -24,7 +25,7 @@ export const conferenceTalks: Talk[] = [
     },
     {
         title: "Lowitja Indigenous Health and Wellbeing Conference",
-        role: "Presenter",
+        role: "I presented the poster",
         topic: "What influences the implementation of health checks in the prevention and early detection of chronic diseases among Aboriginal and Torres Strait Islander people in Australian primary health care?",
         collaborators: "Yadav U., Thottunkal S., Agostino J.",
         location: "Australia",
@@ -34,7 +35,7 @@ export const conferenceTalks: Talk[] = [
     {
         title: "Stanford Center for Innovation in Global Health Conference",
         venue: "Stanford University",
-        role: "Presenter",
+        role: "I presented",
         topic: "Microsoft Healthcare from the Eye: A New Paradigm in Oculomics",
         collaborators: "Thottunkal S., Chang K., Nag A., Fan J.",
         location: "Stanford, CA",
@@ -43,7 +44,7 @@ export const conferenceTalks: Talk[] = [
     },
     {
         title: "AMSA Global Health Conference",
-        role: "Presenter",
+        role: "I presented",
         topic: "A Scoping Review of Syndemic Factors Impacting Marginalized Communities with NCDs",
         collaborators:
             "Thottunkal S., Pathak N., Thottunkal J., Philip P. V., Ji J., Mallam M., Dandekar T., Yang S., Madan M., Yadav U. N.",
@@ -53,7 +54,7 @@ export const conferenceTalks: Talk[] = [
     },
     {
         title: "CEI Evidence and Implementation Summit",
-        role: "Presenter",
+        role: "I presented the poster",
         topic: "Implementation of Preventive Chronic Disease Health Checks for Indigenous Australians: A Realist Review",
         collaborators: "Yadav U., Thottunkal S., Agostino J.",
         location: "Australia",
@@ -79,7 +80,7 @@ export const invitedTalks: Talk[] = [
     {
         title: "Stanford CARE Lung Cancer Summit",
         venue: "Stanford University",
-        role: "Junior investigator and panelist",
+        role: "I was on the panel, as a junior investigator",
         topic: "Pharmacogenomics Applications for Medication Management in Precision Oncology",
         date: "2025",
         file: "CARE_Lung_Cancer_PGx_Presentation.pdf",

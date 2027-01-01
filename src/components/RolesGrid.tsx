@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { projectLabel } from "../lib/projectLabel";
 import type { Role } from "../types/roles";
 import { RoleCard } from "./RoleCard";
 
@@ -20,7 +21,7 @@ export const RolesGrid = ({ roles, title }: RolesGridProps) => (
             action={
               role.link && (
                 <Link to={role.link} className="btn btn-ink">
-                  See the project
+                  {projectLabel(role.link)}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               )

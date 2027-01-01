@@ -4,7 +4,7 @@ import { VentureOrbit } from "../components/VentureOrbit";
 import { industryRoles } from "../types/roles";
 
 const stats = [
-  { value: "7th of 3,500", label: "teams worldwide at Harvard HSIL" },
+  { value: "7th of 3,500", label: "teams in Harvard's health innovation competition" },
   { value: "1st", label: "for Social Good at Stanford XR Hack the Bay" },
 ];
 

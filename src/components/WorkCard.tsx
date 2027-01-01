@@ -5,7 +5,6 @@ import { EASE_OUT } from "../lib/motion";
 import { fitLongestWord } from "../lib/fitLongestWord";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import type { Project } from "../types/project";
-import { ImageWithFallback } from "./ImageWithFallback";
 
 interface WorkCardProps {
     project: Project;
@@ -15,13 +14,14 @@ interface WorkCardProps {
 
 export const WorkCard = ({ project, wide = false }: WorkCardProps) => {
     const prefersReducedMotion = usePrefersReducedMotion();
-    const contain = project.heroFit === "contain";
 
     return (
         <Link
             to={`/project/${project.id}`}
             className={`group grid h-full overflow-hidden rounded-[28px] bg-white p-3 transition-transform duration-300 active:scale-[0.99] ${
-                wide ? "md:grid-cols-[1.35fr_1fr]" : "content-start"
+                wide
+                    ? "md:grid-cols-[1.35fr_1fr]"
+                    : "grid-cols-[7.5rem_1fr] items-center md:grid-cols-1 md:content-start md:items-stretch"
             }`}
         >
             {/* The picture opens from a slight inset, echoing the hero panel. */}
@@ -30,36 +30,44 @@ export const WorkCard = ({ project, wide = false }: WorkCardProps) => {
                 whileInView={{ clipPath: "inset(0% 0% 0% 0% round 20px)" }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.9, ease: EASE_OUT }}
-                className={`picture-edge aspect-video overflow-hidden rounded-[20px] bg-paper ${wide ? "md:self-center" : ""}`}
+                className={`picture-edge overflow-hidden rounded-[20px] bg-paper ${
+                    wide ? "aspect-video md:self-center" : "aspect-square md:aspect-video"
+                }`}
             >
-                <ImageWithFallback
-                    src={project.image}
+                <img
+                    src={project.cover}
                     alt=""
-                    wrapperClassName="h-full w-full"
-                    // One shape for every card, so titles line up across a row. The
-                    // taller 8:5 pictures lose a sliver at the bottom.
-                    className={`h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
-                        contain && project.heroAspect !== "8/5" ? "object-contain" : "object-cover object-top"
-                    }`}
+                    width={1280}
+                    height={720}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     loading="lazy"
                     decoding="async"
-                    sizes={wide ? "(max-width: 768px) 92vw, 720px" : "(max-width: 768px) 92vw, 600px"}
                 />
             </motion.div>
 
-            <div className={`flex flex-col px-3 pb-3 pt-6 md:px-4 ${wide ? "md:justify-center md:px-9 md:py-6" : ""}`}>
+            <div className={`flex flex-col ${
+                    wide ? "px-3 pb-3 pt-6 md:justify-center md:px-9 md:py-6" : "py-1 pl-4 pr-2 md:px-4 md:pb-3 md:pt-6"
+                }`}>
                 <div className="flex items-start justify-between gap-5">
                     <h3
                         className={`min-w-0 font-bold text-gray-900 ${wide ? "t-h1" : "t-card"}`}
-                        style={fitLongestWord(project.title, "8.75rem")}
+                        style={fitLongestWord(project.title, wide ? "8.75rem" : "11.5rem")}
                     >
                         {project.title}
                     </h3>
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gray-900 text-white transition-[rotate,background-color] duration-300 ease-out group-hover:-rotate-45 group-hover:bg-oxblood">
+                    <span
+                        className={`h-11 w-11 shrink-0 place-items-center rounded-full bg-gray-900 text-white transition-[rotate,background-color] duration-300 ease-out group-hover:-rotate-45 group-hover:bg-oxblood ${
+                            wide ? "grid" : "hidden md:grid"
+                        }`}
+                    >
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </span>
                 </div>
-                <p className={`mt-3 max-w-[46ch] text-gray-700 ${wide ? "text-lg leading-snug" : "leading-relaxed"}`}>
+                <p
+                    className={`max-w-[46ch] text-gray-700 ${
+                        wide ? "mt-3 text-lg leading-snug" : "mt-1.5 leading-snug md:mt-3 md:leading-relaxed"
+                    }`}
+                >
                     {project.subtitle}
                 </p>
             </div>

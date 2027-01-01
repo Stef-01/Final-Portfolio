@@ -16,25 +16,33 @@ const lanes = [
   {
     to: "/industry",
     title: "Industry",
-    text: "Nine ventures I founded, helped build, or advised.",
+    text: "Nine ventures and projects I founded, helped build, or advised.",
   },
   {
     to: "/education",
-    title: "Education",
+    title: "Teaching",
     text: "From PhD research methods to a bootcamp for founders.",
   },
 ];
 
-/** The four ways into the site, as one list with room for a line each. */
+/** The rest of the site, one line for each part. */
 export function LanesSection() {
   return (
-    <nav aria-label="Areas of work" className="px-3 md:px-5">
-      <ul className="mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-white">
+    <nav aria-labelledby="lanes-title" className="px-3 pt-24 md:px-8 md:pt-36">
+      <h2
+        id="lanes-title"
+        className="mx-auto max-w-6xl px-1 text-[clamp(1.75rem,1.2rem+2.3vw,3.25rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-gray-900 md:px-0"
+      >
+        <span className="block max-w-[26ch]">
+          I've worked in labs, government, and clinics, and they don't talk to each other much.
+        </span>
+      </h2>
+      <ul className="mx-auto mt-9 max-w-6xl overflow-hidden rounded-[28px] bg-white md:mt-14">
         {lanes.map((lane) => (
           <li key={lane.to} className="border-t border-gray-200 first:border-t-0">
             <Link
               to={lane.to}
-              className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1.5 px-5 py-6 transition-colors duration-300 -outline-offset-4 hover:bg-sand md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] md:px-10 md:py-9"
+              className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1.5 px-5 py-6 transition-colors duration-300 -outline-offset-4 hover:bg-sand md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] md:px-10 md:py-8"
             >
               <span className="text-[clamp(1.9rem,1.2rem+2.8vw,3.5rem)] font-bold leading-none tracking-[-0.04em] text-gray-900">
                 {lane.title}

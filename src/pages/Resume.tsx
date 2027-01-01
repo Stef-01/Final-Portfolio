@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight, ChevronDown, Mail } from "lucide-react";
+import { ArrowUpRight, ChevronDown, FileText, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
 import { PageIntro, PageShell } from "../components/PageShell";
 import { More } from "../components/More";
 import { awards, education, press, thirdPersonBio } from "../types/bio";
 import { subjects } from "../types/subjects";
 import { programs } from "../types/timeline";
-import { EMAIL, LINKEDIN_URL, SCHOLAR_URL } from "../lib/contact";
+import { EMAIL, LINKEDIN_URL, SCHOLAR_URL, STANFORD_PROFILE_URL } from "../lib/contact";
 
 /** One line of the record: when on the left, what on the right. */
 const Row = ({ when, children }: { when: string; children: ReactNode }) => (
@@ -29,12 +30,20 @@ export function Resume(): JSX.Element {
     <PageShell>
       <PageIntro
         title="Stefan Thottunkal"
-        description="I'm a medical student and researcher. I've worked in government, and I build health products."
+        description="I'm a medical student at Macquarie University and a researcher at Stanford. I work on gene-guided prescribing, lung cancer, and nutrition. Before that I was a policy officer in the Australian government."
       >
         <div className="mt-8 flex flex-wrap gap-2.5">
-          <a href={`mailto:${EMAIL}`} className="btn btn-ink">
+          <Link to="/cv" className="btn btn-ink">
+            <FileText className="h-4 w-4" aria-hidden="true" />
+            See my CV
+          </Link>
+          <a href={`mailto:${EMAIL}`} className="btn btn-white">
             <Mail className="h-4 w-4" aria-hidden="true" />
             Write an email
+          </a>
+          <a href={STANFORD_PROFILE_URL} target="_blank" rel="noreferrer" className="btn btn-white">
+            Stanford profile
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
           <a href={SCHOLAR_URL} target="_blank" rel="noreferrer" className="btn btn-white">
             Google Scholar
@@ -69,7 +78,7 @@ export function Resume(): JSX.Element {
                 {programs.map((program) => (
                   <li key={program.title}>
                     <h3 className="text-lg font-semibold leading-snug text-gray-900">
-                      {program.title}, {program.school}{" "}
+                      {program.title}{" "}
                       <span className="font-normal text-gray-600">{program.period}</span>
                     </h3>
                     <p className="mt-1 max-w-[62ch] leading-relaxed text-gray-700">{program.detail}</p>

@@ -7,11 +7,11 @@ export interface Subject {
 export const subjects: Subject[] = [
     {
         name: "Pharmacogenomics and clinical AI",
-        record: "In 2025 I was first author on a paper in the Journal of Personalized Medicine that asked clinicians what it's like to prescribe with a patient's genes in mind. My Stanford master's thesis is on AI for gene-guided prescribing. I also led the team behind GenieRX, an AI assistant for it that came 2nd in the US and 7th of 3,500 teams at Harvard's Health Systems Innovation Lab. I've spoken about the work at Stanford Prevention Research Center Grand Rounds, in a CPIC webinar, and at the Stanford CARE Lung Cancer Summit.",
+        record: "In 2025 I was first author on a paper in the Journal of Personalized Medicine on what clinicians run into when they prescribe with a patient's genes in mind. My Stanford master's thesis is on AI for gene-guided prescribing. I also led the team behind GenieRX, an AI assistant for it that came 2nd in the US and 7th of 3,500 teams at Harvard's Health Systems Innovation Lab. I've spoken about the work at Stanford Prevention Research Center Grand Rounds, in a CPIC webinar, and at the Stanford CARE Lung Cancer Summit.",
     },
     {
         name: "Precision oncology",
-        record: "I annotate tumor burden in EGFR-mutated lung cancer for Prof. Summer Han's machine-learning group at Stanford. I'm also a co-author on a 2026 paper in JCO Precision Oncology that tests a measure of tumor burden as a way to decide who should get EGFR-targeted therapy.",
+        record: "I annotate tumor burden in EGFR-mutated lung cancer for Prof. Summer Han's machine-learning group at Stanford. I'm also a co-author on a 2026 paper in JCO Precision Oncology on how the amount of tumor a patient starts with helps predict survival on EGFR-targeted drugs.",
     },
     {
         name: "AI diagnostics and oculomics",
@@ -47,6 +47,6 @@ export const subjects: Subject[] = [
     },
     {
         name: "Health ventures",
-        record: "I've founded, helped build, or advised nine ventures. Casa is mine. I led the team on GenieRX, and I worked with teams on home dialysis with Adcem Fidson in Nigeria and on PainGone PainGuin, a Stanford Biodesign app for the week after a child's tonsil surgery. NeurAgility, which we built in 48 hours, won Social Good at Stanford XR Hack the Bay. I also built and led an entrepreneurship bootcamp in Nigeria.",
+        record: "I've founded, helped build, or advised nine ventures and projects. Casa is mine. I led the team on GenieRX, and I worked with teams on home dialysis with Adcem Fidson in Nigeria and on PainGone PainGuin, a Stanford Biodesign app for the week after a child's tonsil surgery. NeurAgility, which we built in 48 hours, won Social Good at Stanford XR Hack the Bay. I also built and led an entrepreneurship bootcamp in Nigeria.",
     },
 ];

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { Authors } from "../components/Authors";
 import { PageIntro, PageShell } from "../components/PageShell";
 import { conferenceTalks, invitedTalks } from "../types/talks";
 import type { Talk } from "../types/talks";
@@ -35,7 +36,12 @@ const TalkSection = ({ title, talks }: { title: string; talks: Talk[] }) => (
                             </p>
                             {(talk.role || talk.collaborators) && (
                                 <p className="mt-1 max-w-[62ch] leading-relaxed text-gray-600">
-                                    {[talk.role, talk.collaborators].filter(Boolean).join(": ")}
+                                    {talk.role && `${talk.role}. `}
+                                    {talk.collaborators && (
+                                        <>
+                                            Authors: <Authors names={talk.collaborators} />
+                                        </>
+                                    )}
                                 </p>
                             )}
                             {url && (

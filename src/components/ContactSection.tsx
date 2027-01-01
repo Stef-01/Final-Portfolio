@@ -2,22 +2,24 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { ContactModal } from "./ContactModal";
-import { EMAIL, LINKEDIN_URL, SCHOLAR_URL } from "../lib/contact";
+import { EMAIL, LINKEDIN_URL, SCHOLAR_URL, STANFORD_PROFILE_URL, UPDATED } from "../lib/contact";
 
 const links = [
     { to: "/", label: "Home" },
     { to: "/research", label: "Research" },
     { to: "/policy", label: "Policy" },
     { to: "/industry", label: "Industry" },
-    { to: "/education", label: "Education" },
+    { to: "/education", label: "Teaching" },
     { to: "/presentations", label: "Talks" },
     { to: "/bio", label: "Bio" },
+    { to: "/cv", label: "CV" },
 ];
 
 const elsewhere = [
     { href: `mailto:${EMAIL}`, label: "Email" },
     { href: LINKEDIN_URL, label: "LinkedIn" },
     { href: SCHOLAR_URL, label: "Google Scholar" },
+    { href: STANFORD_PROFILE_URL, label: "Stanford profile" },
     // Written by the build. The whole record on one page, for people and AI search.
     { href: "/llms-full.txt", label: "Plain-text version" },
 ];
@@ -32,7 +34,7 @@ export const ContactSection: React.FC = () => {
     return (
         <>
             <footer className="px-3 pb-3 pt-20 md:px-5 md:pb-5 md:pt-32">
-                <div className="on-ink grid gap-12 rounded-[28px] bg-gray-900 px-6 py-10 text-white md:grid-cols-[1fr_auto] md:items-end md:px-10 md:py-12">
+                <div className="on-ink grid gap-12 rounded-[28px] bg-gray-900 px-6 py-10 text-white md:grid-cols-[1fr_auto] md:px-10 md:py-12">
                     <div>
                         <h2 className="text-[clamp(2.75rem,1.6rem+4.6vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.04em]">
                             Get in <span className="text-sand">touch.</span>
@@ -44,6 +46,7 @@ export const ContactSection: React.FC = () => {
                         >
                             Contact me
                         </button>
+                        <p className="mt-10 text-[15px] text-white/70 md:mt-16">Updated {UPDATED}</p>
                     </div>
 
                     <div className="flex gap-14 md:gap-16">

@@ -5,11 +5,13 @@ import { projects } from "../types/project";
 import type { Project, ProjectMedia, ProjectSection } from "../types/project";
 import { PageShell } from "../components/PageShell";
 import { NotFound } from "../components/NotFound";
+import { FollowingLink } from "../components/FollowingLink";
+import { ProjectFigures } from "../components/ProjectFigures";
 import { ImageWithFallback } from "../components/ImageWithFallback";
-import { ProjectPopout } from "../components/ProjectPopout";
 import { RevealText } from "../components/RevealText";
 import { Tags } from "../components/Tags";
 import { fitLongestWord } from "../lib/fitLongestWord";
+import { enterAfter } from "../lib/motion";
 import { projectMeta } from "../lib/pageMeta";
 
 const aspectClass: Record<NonNullable<ProjectMedia["aspect"]>, string> = {
@@ -19,7 +21,7 @@ const aspectClass: Record<NonNullable<ProjectMedia["aspect"]>, string> = {
     "4/3": "aspect-[4/3]",
 };
 
-const Figure = ({ media, sizes }: { media: ProjectMedia; sizes: string }) => (
+const Figure = ({ media }: { media: ProjectMedia }) => (
     <figure>
         <div className={`picture-edge ${aspectClass[media.aspect ?? "4/3"]} overflow-hidden rounded-[20px] bg-white`}>
             <ImageWithFallback
@@ -29,7 +31,6 @@ const Figure = ({ media, sizes }: { media: ProjectMedia; sizes: string }) => (
                 className={`h-full w-full ${media.fit === "contain" ? "object-contain" : "object-cover"}`}
                 loading="lazy"
                 decoding="async"
-                sizes={sizes}
             />
         </div>
         <figcaption className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-gray-600">
@@ -55,7 +56,7 @@ const StorySection = ({ section }: { section: ProjectSection }) => {
                         {heading}
                         {body}
                     </div>
-                    <Figure media={section.media} sizes="(max-width: 1024px) 92vw, 560px" />
+                    <Figure media={section.media} />
                 </>
             ) : (
                 <>
@@ -70,7 +71,7 @@ const StorySection = ({ section }: { section: ProjectSection }) => {
 const Fact = ({ label, children }: { label: string; children: React.ReactNode }) => (
     <div className="border-t border-gray-300 py-4">
         <dt className="text-[15px] text-gray-600">{label}</dt>
-        <dd className="mt-1 max-w-[48ch] font-medium leading-snug text-gray-900">{children}</dd>
+        <dd className="mt-1.5 max-w-[48ch] font-medium leading-snug text-gray-900">{children}</dd>
     </div>
 );
 
@@ -83,6 +84,7 @@ const readingMinutes = ({ sections }: Project) => {
 const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
     const next = projects[(projects.indexOf(project) + 1) % projects.length];
     const { brief } = project;
+    const live = project.links?.find((link) => link.follows);
     const upFront = project.media.filter((item) => item.upFront);
     const told = project.sections.filter((section) => section.story.length > 0);
     // Sections told only in the full write-up still show their picture here.
@@ -102,52 +104,50 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
         full.scrollIntoView({ behavior: "instant", block: "start" });
     };
 
-    const heroShape = project.heroAspect ? aspectClass[project.heroAspect] : "aspect-[4/3] md:aspect-[2/1]";
-
     return (
         <PageShell meta={projectMeta(project)}>
-            <header className="px-4 pt-14 md:px-8 md:pt-24">
-                <div className="mx-auto max-w-6xl">
-                    <h1
-                        className="t-display max-w-4xl font-bold text-gray-900"
-                        style={fitLongestWord(project.title, "2rem")}
-                    >
-                        <RevealText text={project.title} delay={0.05} />
-                    </h1>
-                    <p className="mt-6 max-w-[44ch] text-xl leading-snug text-gray-700 md:text-2xl">
-                        {project.subtitle}
-                    </p>
-                    {project.links && project.links.length > 0 && (
-                        <div className="mt-7 flex flex-wrap gap-2.5">
-                            {project.links.map((link) => (
-                                <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="btn btn-ink">
-                                    {link.label}
-                                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                                </a>
-                            ))}
-                        </div>
-                    )}
+            <header className="px-4 pt-12 md:px-8 md:pt-20">
+                <div className="mx-auto grid max-w-6xl items-center gap-x-14 gap-y-9 lg:grid-cols-2">
+                    <div className="@container">
+                        <h1
+                            className="t-display font-bold text-gray-900"
+                            style={fitLongestWord(project.title, "0rem", "100cqw")}
+                        >
+                            <RevealText text={project.title} delay={0.05} />
+                        </h1>
+                        <p className="mt-5 max-w-[36ch] text-xl leading-snug text-gray-700 md:text-2xl">
+                            {project.subtitle}
+                        </p>
+                        {project.links && project.links.length > 0 && (
+                            <div className="mt-7 flex flex-wrap gap-2.5">
+                                {project.links.map((link) => (
+                                    <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="btn btn-ink">
+                                        {link.label}
+                                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                                    </a>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                    <img
+                        src={project.cover}
+                        alt=""
+                        width={1280}
+                        height={720}
+                        className="enter h-auto w-full rounded-[28px]"
+                        style={enterAfter(0.15)}
+                        decoding="async"
+                    />
                 </div>
             </header>
 
-            <div className="mt-10 px-3 md:mt-14 md:px-5">
-                <div className="picture-edge mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-white">
-                    <ImageWithFallback
-                        src={project.image}
-                        alt={`${project.title}, main image`}
-                        wrapperClassName={`w-full ${heroShape}`}
-                        className={`w-full ${heroShape} ${project.heroFit === "contain" ? "object-contain" : "object-cover"}`}
-                        loading="eager"
-                        decoding="async"
-                        sizes="(max-width: 1280px) 96vw, 1280px"
-                    />
-                </div>
-            </div>
-
             <div className="px-4 md:px-8">
                 <div className="mx-auto max-w-6xl">
-                    <dl className="grid gap-x-10 pt-10 sm:grid-cols-2 md:pt-16 lg:grid-cols-[1fr_1fr_1fr_1.6fr]">
-                        <Fact label="My role">{brief.role}</Fact>
+                    <dl className="grid gap-x-10 pt-10 sm:grid-cols-2 md:pt-14 lg:grid-cols-[1.5fr_1fr_1fr_1.5fr]">
+                        <Fact label="What I did">
+                            {brief.role}
+                            <span className="mt-1.5 block font-normal text-gray-700">{brief.did}</span>
+                        </Fact>
                         <Fact label="When">{brief.when}</Fact>
                         <Fact label="With">{brief.with}</Fact>
                         <Fact label="Result">
@@ -169,10 +169,12 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
                         ))}
                     </ul>
 
+                    {project.figures && <ProjectFigures figures={project.figures} />}
+
                     {upFront.length > 0 && (
                         <div className="grid items-start gap-x-6 gap-y-8 pt-14 md:grid-cols-2 md:gap-x-8 md:pt-20">
                             {upFront.map((item) => (
-                                <Figure key={item.src} media={item} sizes="(max-width: 768px) 92vw, 560px" />
+                                <Figure key={item.src} media={item} />
                             ))}
                         </div>
                     )}
@@ -180,8 +182,8 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
             </div>
 
             {project.video && (
-                <section className="mt-14 px-3 md:mt-20 md:px-5">
-                    <div className="on-ink mx-auto grid max-w-7xl overflow-hidden rounded-[28px] bg-gray-900 xl:grid-cols-[0.3fr_0.7fr]">
+                <section className="mt-14 px-3 md:mt-20 md:px-8">
+                    <div className="on-ink mx-auto grid max-w-6xl overflow-hidden rounded-[28px] bg-gray-900 xl:grid-cols-[0.3fr_0.7fr]">
                         <div className="flex flex-col items-start justify-between gap-8 p-6 text-white md:p-10">
                             <div>
                                 <h2 className="t-h2 font-bold">{project.video.title}</h2>
@@ -208,8 +210,8 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
             )}
 
             <details ref={fullRef} className="group/full scroll-mt-4 pt-14 md:pt-20">
-                <summary className="block cursor-pointer list-none px-3 md:px-5 [&::-webkit-details-marker]:hidden">
-                    <span className="mx-auto flex max-w-7xl items-center justify-between gap-6 rounded-[28px] bg-sand px-5 py-6 transition-colors duration-300 hover:bg-tan md:px-14 md:py-9">
+                <summary className="block cursor-pointer list-none px-3 md:px-8 [&::-webkit-details-marker]:hidden">
+                    <span className="mx-auto flex max-w-6xl items-center justify-between gap-6 rounded-[28px] bg-sand px-5 py-6 transition-colors duration-300 hover:bg-tan md:px-14 md:py-9">
                         <span className="t-h2 font-bold text-gray-900">
                             Case study{" "}
                             <span className="whitespace-nowrap font-medium text-gray-700">
@@ -245,7 +247,7 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
                             </h2>
                             <div className="mt-8 grid items-start gap-x-6 gap-y-10 md:grid-cols-2 md:gap-x-8 md:gap-y-12">
                                 {behind.map((item) => (
-                                    <Figure key={item.src} media={item} sizes="(max-width: 768px) 92vw, 560px" />
+                                    <Figure key={item.src} media={item} />
                                 ))}
                             </div>
                         </div>
@@ -263,10 +265,10 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
                 </div>
             </details>
 
-            <div className="px-3 pt-20 md:px-5 md:pt-32">
+            <div className="px-3 pt-20 md:px-8 md:pt-32">
                 <Link
                     to={`/project/${next.id}`}
-                    className="group mx-auto flex max-w-7xl items-center justify-between gap-6 rounded-[28px] bg-white px-5 py-7 transition-colors duration-300 hover:bg-sand md:px-14 md:py-10"
+                    className="group mx-auto flex max-w-6xl items-center justify-between gap-6 rounded-[28px] bg-white px-5 py-7 transition-colors duration-300 hover:bg-sand md:px-14 md:py-10"
                 >
                     <span
                         className="t-h1 min-w-0 font-bold text-gray-900"
@@ -283,9 +285,7 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
                 </Link>
             </div>
 
-            {project.popout && (
-                <ProjectPopout {...project.popout} image={project.media[1]?.src ?? project.image} />
-            )}
+            {live?.follows && <FollowingLink label={live.follows} url={live.url} />}
         </PageShell>
     );
 };

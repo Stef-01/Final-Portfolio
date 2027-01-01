@@ -39,7 +39,6 @@ const Slide = ({ src, alt }: { src: string; alt: string }) => (
       className="h-full w-full object-cover"
       loading="lazy"
       decoding="async"
-      sizes="(max-width: 768px) 92vw, 560px"
     />
   </div>
 );

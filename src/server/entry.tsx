@@ -5,6 +5,7 @@ import { StaticRouter } from "react-router-dom";
 import { App } from "../App";
 import { notFound, pages, projectMeta, SITE, writeupMeta } from "../lib/pageMeta";
 import { projects } from "../types/project";
+import type { Project } from "../types/project";
 import { llmsFullTxt, llmsTxt } from "./fullText";
 import { structuredData } from "./structuredData";
 
@@ -16,6 +17,8 @@ export interface PrerenderedPage {
     title: string;
     description: string;
     data: object;
+    /** The picture shown when someone shares the page. The site's own one when missing. */
+    image?: { url: string; alt: string };
     html: string;
 }
 
@@ -27,6 +30,7 @@ const modules: Record<string, string> = {
     "/education": "src/pages/Education.tsx",
     "/presentations": "src/pages/Presentations.tsx",
     "/bio": "src/pages/Resume.tsx",
+    "/cv": "src/pages/Cv.tsx",
 };
 
 const render = (path: string) =>
@@ -51,6 +55,12 @@ const render = (path: string) =>
         });
     });
 
+/** public/og holds one picture per project, drawn from its cover. */
+const shareImage = (project: Project) => ({
+    url: `${SITE}/og/${project.id}.jpg`,
+    alt: `Drawing for ${project.title}`,
+});
+
 /** Every page on the site as finished HTML, plus the "not found" page. */
 export const prerender = async (): Promise<{ pages: PrerenderedPage[]; notFound: PrerenderedPage }> => {
     const listed = Object.entries(pages).map(async ([path, meta]) => ({
@@ -67,7 +77,8 @@ export const prerender = async (): Promise<{ pages: PrerenderedPage[]; notFound:
             path,
             module: "src/screens/ProjectDetail.tsx",
             ...meta,
-            data: structuredData(path, meta, { project, image: new URL(project.image, SITE).href }),
+            image: shareImage(project),
+            data: structuredData(path, meta, { project, image: shareImage(project).url }),
             html: await render(path),
         };
     });
@@ -78,6 +89,7 @@ export const prerender = async (): Promise<{ pages: PrerenderedPage[]; notFound:
             path,
             module: "src/screens/ProjectWriteup.tsx",
             ...meta,
+            image: shareImage(project),
             data: structuredData(path, meta, { project, full: true }),
             html: await render(path),
         };

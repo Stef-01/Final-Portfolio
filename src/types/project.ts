@@ -1,17 +1,17 @@
+import casaCover from "../assets/covers/casa.svg";
+import dialysisCover from "../assets/covers/dialysis.svg";
+import eyeCover from "../assets/covers/eye.svg";
+import neuragilityCover from "../assets/covers/neuragility.svg";
+import nourishCover from "../assets/covers/nourish.svg";
+import penguinCover from "../assets/covers/penguin.svg";
+import pgxCover from "../assets/covers/pgx.svg";
+import swaadCover from "../assets/covers/swaad.svg";
 import swaadBranding from "../assets/swaad-branding.png";
 import swaadGame from "../assets/swaad-game.png";
 import swaadMealExplorer from "../assets/swaad-recipe-finder.png";
 import swaadNutriserve from "../assets/swaad-nutriserve.png";
-import hfteBiodesignFramework from "../assets/hfte/hfte-biodesign-framework.png";
 import hfteDeviceWorkflow from "../assets/hfte/hfte-device-and-diagnostic-workflow.png";
 import hfteNeed from "../assets/hfte/hfte-diabetic-retinopathy-need.png";
-import hfteRevenueModel from "../assets/hfte/hfte-revenue-model.png";
-import hfteScalingChallenges from "../assets/hfte/hfte-scaling-challenges.png";
-import hfteStakeholderEcosystem from "../assets/hfte/hfte-stakeholder-ecosystem.png";
-import hfteWorkflowComparison from "../assets/hfte/hfte-workflow-comparison.png";
-import adcemDialysisMarket from "../assets/adcem/adcem-dialysis-market-context.png";
-import adcemLocalManufacturing from "../assets/adcem/adcem-local-manufacturing-model.png";
-import adcemMarketPainPoints from "../assets/adcem/adcem-market-pain-points.png";
 import entDischargeResearch from "../assets/ent/ent-discharge-research.png";
 import entGapAnalysis from "../assets/ent/ent-gap-analysis.png";
 import entNeedStatement from "../assets/ent/ent-need-statement.png";
@@ -39,7 +39,6 @@ import casaAiIntelligenceLoop from "../assets/casa/casa-ai-intelligence-loop.png
 import casaBusinessModel from "../assets/casa/casa-business-model.png";
 import casaGoToMarket from "../assets/casa/casa-go-to-market.png";
 import casaIntentToDinnerGap from "../assets/casa/casa-intent-to-dinner-gap.png";
-import casaPitchCover from "../assets/casa/casa-pitch-cover.png";
 import casaProductStack from "../assets/casa/casa-product-stack.png";
 import casaRestaurantCapacity from "../assets/casa/casa-restaurant-capacity.png";
 import casaSolutionPillars from "../assets/casa/casa-solution-pillars.png";
@@ -76,24 +75,37 @@ export interface ProjectVideo {
     caption: string;
 }
 
-export interface ProjectPopout {
-    url: string;
-    heading: string;
-    description: string;
-    ctaLabel: string;
-    collapsedLabel: string;
-    accessibleLabel: string;
-}
-
 export interface ProjectLink {
     label: string;
     url: string;
+    /** Label for the small button that follows the reader down the page, for something live they can try. */
+    follows?: string;
 }
+
+/** Two ways of doing the same thing, step by step. */
+export interface ProjectRoutes {
+    kind: "routes";
+    title: string;
+    routes: Array<{ name: string; steps: string[]; end?: string }>;
+    note?: string;
+}
+
+/** Labels and amounts, one to a line. The last line can be the total. */
+export interface ProjectLedger {
+    kind: "ledger";
+    title: string;
+    rows: Array<{ label: string; value: string; total?: boolean }>;
+    note?: string;
+}
+
+export type ProjectFigure = ProjectRoutes | ProjectLedger;
 
 /** What the page shows first. Keep each line under about 20 words: the rest of
  *  the record below is the case study, one click away. */
 export interface ProjectBrief {
     role: string;
+    /** What I did myself, in one or two sentences. */
+    did: string;
     when: string;
     with: string;
     result: string;
@@ -107,9 +119,8 @@ export interface Project {
     subtitle: string;
     brief: ProjectBrief;
     description: string;
-    image: string;
-    heroFit?: "cover" | "contain";
-    heroAspect?: "16/9" | "8/5";
+    /** The project's drawing, from scripts/covers.mjs. */
+    cover: string;
     tags: string[];
     role: string;
     client: string;
@@ -117,255 +128,43 @@ export interface Project {
     tools: string[];
     outcome: string;
     sections: ProjectSection[];
+    /** Drawn by the site, ahead of the pictures. */
+    figures?: ProjectFigure[];
     media: ProjectMedia[];
     mediaHeading?: string;
     video?: ProjectVideo;
     links?: ProjectLink[];
-    popout?: ProjectPopout;
 }
 
 export const projects: Project[] = [
-    {
-        id: "casa",
-        title: "Casa",
-        subtitle: "A free app that plans weeknight dinners, with kits made by local restaurants.",
-        brief: {
-            role: "Founder and product lead",
-            when: "2026, ongoing",
-            with: "My own venture, pre-seed",
-            result: "A full design, from the app and its AI to the restaurant side and how it makes money.",
-            points: [
-                { title: "Dinner is the hard part", text: "After work you still have to choose, shop, and cook. Casa takes the first two off you." },
-                { title: "It gets to know your tastes", text: "Skip a meal and it learns from that too." },
-                { title: "Restaurants have the time", text: "It's quiet between lunch and dinner. That's when they'd make the kits." },
-            ],
-        },
-        description: "Casa is a free app, an AI layer, and a restaurant operating system working together as one service. It learns what a household likes and suggests meals people will really cook. Restaurants get the planning software they need to make kits on a regular schedule.",
-        image: casaPitchCover,
-        heroFit: "contain",
-        heroAspect: "16/9",
-        tags: ["Culinary Medicine", "AI Product Strategy", "Marketplace Design"],
-        role: "Founder and product lead; also designed the business model",
-        client: "Pre-seed venture concept",
-        duration: "2026 · ongoing",
-        tools: ["Service blueprinting", "Consumer journey mapping", "Preference graph design", "AI and ML product architecture", "Recommendation systems", "Restaurant workflow design", "Marketplace business modeling", "Clinician referral pathway"],
-        outcome: "I did the full product design: the app, the AI layer, how restaurants run it, and how the marketplace earns money.",
-        sections: [
-            {
-                title: "What goes wrong at dinner",
-                story: [
-                    "It's dinnertime, you're tired, and you still have to find a recipe you trust, check the cupboard, go to the shop, and cook.",
-                    "I mapped that whole evening because I wanted to find the point where people give up and order takeaway.",
-                ],
-                media: { src: casaIntentToDinnerGap, alt: "Casa journey map showing five points where eating well at home breaks down", caption: "From the pitch deck.", fit: "contain", aspect: "16/9" },
-            },
-            {
-                title: "Free recipes, and help cooking them",
-                story: [
-                    "You don't pay for recipes. The app takes you through each one a step at a time while you cook, and it keeps track of what's in your pantry.",
-                ],
-                media: { src: casaSolutionPillars, alt: "Casa solution architecture showing health-optimized recipes, guided cooking, smart pantry, and meal kits", caption: "What you get with the app.", fit: "contain", aspect: "16/9" },
-            },
-            {
-                title: "Picking a dinner for you",
-                story: [
-                    "Say you're vegetarian and you get home late on Tuesdays. Casa learns that, and an AI agent goes looking for a meal or a restaurant kit that fits.",
-                ],
-                media: { src: casaUnderstandMatchDeliver, alt: "Casa experience flow from understanding a user to matching meals and delivering meal kits", caption: "How a suggestion gets made.", fit: "contain", aspect: "16/9" },
-            },
-            {
-                title: "What sits behind the app",
-                story: [],
-                media: { src: casaProductStack, alt: "Casa product stack showing the consumer app, AI intelligence layer, restaurant OS, and product studio", caption: "The app, the AI, the restaurant system, and the product studio.", fit: "contain", aspect: "16/9" },
-            },
-            {
-                title: "How the AI learns",
-                story: [],
-                media: { src: casaAiIntelligenceLoop, alt: "Casa AI intelligence loop connecting meal planning, personalization, trend signals, orders, and restaurant recipe redesign", caption: "What the AI learns from orders and from restaurants.", fit: "contain", aspect: "16/9" },
-            },
-            {
-                title: "Who makes the kits",
-                story: [
-                    "Restaurants are busiest at lunch and dinner. In between, the staff are there and the kitchen's mostly free.",
-                    "Casa would have its kits made in those hours. The restaurant could earn a second income, and Casa wouldn't have to pay for a central kitchen.",
-                ],
-                media: { src: casaRestaurantCapacity, alt: "Casa capacity model showing meal-kit preparation between restaurant lunch and dinner peaks", caption: "The hours between lunch and dinner.", fit: "contain", aspect: "16/9" },
-            },
-        ],
-        media: [
-            { src: casaTwoSidedProblem, alt: "Casa two-sided problem frame comparing household dinner friction with restaurant operating friction", upFront: true, caption: "What's hard at home, and what's hard in the restaurant.", fit: "contain", aspect: "16/9" },
-            { src: casaAiInputs, alt: "Casa AI model connecting household signals, restaurant capacity, trend intelligence, and creator content", upFront: true, caption: "What the AI draws on: homes, kitchens, trends, and creators.", fit: "contain", aspect: "16/9" },
-            { src: casaBusinessModel, alt: "Casa business model showing meal-kit subscriptions, brand consulting, and restaurant software", upFront: true, caption: "The advice is free. Kits and services for restaurants and brands would pay for it.", fit: "contain", aspect: "16/9" },
-            { src: casaGoToMarket, alt: "Casa go-to-market loop connecting clinician referral, app onboarding, and patient use", upFront: true, caption: "The first users would come from clinicians.", fit: "contain", aspect: "16/9" },
-        ],
-        mediaHeading: "How the product, the AI, and the market fit together",
-    },
-    {
-        id: "swaad",
-        title: "SWAAD",
-        subtitle: "Meal plans for Indian vegetarian families managing diabetes.",
-        brief: {
-            role: "Product lead and designer",
-            when: "Ongoing",
-            with: "Members of the Indian community in Logan",
-            result: "A working prototype with a meal finder and two games. You can try it.",
-            points: [
-                { title: "It starts with their own food", text: "You don't have to give up dal and rice." },
-                { title: "You learn as you go", text: "You don't sit through lessons. You swap an ingredient or play a game, and you learn from that." },
-                { title: "It does the counting", text: "It works out the glycemic load, the fiber, and the sodium. You just pick a meal." },
-            ],
-        },
-        description: "SWAAD connects local produce with meals that suit people managing diabetes, and it teaches people as they play.",
-        image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?q=80&w=2070&auto=format&fit=crop",
-        tags: ["Health Tech", "Nutrition", "Community Health"],
-        role: "Product lead, UX designer, and public health researcher",
-        client: "My own venture, built with members of the Indian community in Logan",
-        duration: "Ongoing; the first design took 4 months",
-        tools: ["Figma", "React", "Supabase", "OpenAI API", "Airtable"],
-        outcome: "So far I have a concept and a working prototype that pair meal planning for this community with interactive lessons on chronic disease.",
-        popout: {
-            url: "https://bud-hub-29-10.vercel.app/",
-            heading: "Try SWAAD yourself",
-            description: "This is the working prototype, so you can click through it.",
-            ctaLabel: "Open SWAAD",
-            collapsedLabel: "Try SWAAD",
-            accessibleLabel: "SWAAD live prototype",
-        },
-        sections: [
-            {
-                title: "The problem",
-                story: [
-                    "If you have diabetes you get told to “eat better” all the time. The advice is generic, and it often comes from a different food culture.",
-                    "What you eat at home depends on what your family likes, what's in the shops, and how much time and money you've got. Few nutrition apps take any of that seriously.",
-                ],
-            },
-            {
-                title: "What SWAAD does",
-                story: [
-                    "Pick a meal, swap an ingredient, or play one of the games. You learn while you're doing it. I left out a lesson section.",
-                ],
-            },
-            {
-                title: "Why it matters",
-                story: [
-                    "I don't think people use an app because they've been told to. They use it when it fits how they already eat, and SWAAD is how I'm testing that.",
-                ],
-            },
-        ],
-        media: [
-            { src: swaadBranding, alt: "SWAAD branding", upFront: true, caption: "Logo and stickers.", aspect: "16/9" },
-            { src: swaadMealExplorer, alt: "SWAAD recipe flow", upFront: true, caption: "You start with what you're craving, and it finds a meal.", aspect: "16/9" },
-            { src: swaadNutriserve, alt: "SWAAD educational game", upFront: true, caption: "NutriServe Chef. Gaurav has diabetes and he's in a rush. What goes on his plate?", aspect: "16/9" },
-            { src: swaadGame, alt: "SWAAD game screen", upFront: true, caption: "Nutrient Challenge: pick the dish with the lowest carbs.", aspect: "16/9" },
-        ],
-        mediaHeading: "Screens",
-    },
-    {
-        id: "nourish-meal-explorer",
-        title: "NOURISH Meal Pairer AI",
-        subtitle: "Suggests sides that balance the meal you're having.",
-        brief: {
-            role: "Concept, design, and code",
-            when: "In development",
-            with: "NOURISH, Stanford Medicine",
-            result: "A working app, now being embedded in the Stanford Medicine NOURISH site.",
-            status: "For now the recipes are placeholders, because the team's reviewed library isn't ready yet.",
-            points: [
-                { title: "You don't have to give up your dish", text: "The app leaves the main alone and works on what goes next to it." },
-                { title: "One choice at a time", text: "You see photos and short labels, and you can swap any side you don't like." },
-                { title: "It looks at the whole plate", text: "It won't judge a plate until the vegetables, protein, and carbs are all on it." },
-            ],
-        },
-        description: "I built this from start to finish, including the idea, the AI-assisted pairing, the interaction design, the accessibility work, and the code. For now it runs on placeholder recipes while the NOURISH team gets a reviewed library ready for launch.",
-        image: nourishGeneratedPairing,
-        heroFit: "contain",
-        heroAspect: "8/5",
-        tags: ["AI Meal Pairing", "Nutrition Education", "Product Engineering"],
-        role: "Creator, UX/UI designer, and lead developer",
-        client: "NOURISH · Stanford Medicine",
-        duration: "In development; release planned in the coming months",
-        tools: ["Human-centered design", "Nutrition research synthesis", "Low-health-literacy design", "Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Fuse.js", "Accessible interaction design"],
-        outcome: "I handed over the working version, and a technical specialist is embedding it in the Stanford Medicine NOURISH site now.",
-        links: [
-            { label: "Try it live", url: "https://nourish-meal-explorer.vercel.app/" },
-            { label: "Source code", url: "https://github.com/Stef-01/nourish-meal-explorer" },
-        ],
-        popout: {
-            url: "https://nourish-meal-explorer.vercel.app/",
-            heading: "Build a plate",
-            description: "Pick a main dish, add sides, see how the plate balances, and share it. The recipes are still placeholders.",
-            ctaLabel: "Open Meal Pairer",
-            collapsedLabel: "Try Meal Pairer",
-            accessibleLabel: "NOURISH Meal Pairer live version",
-        },
-        sections: [
-            {
-                title: "The problem",
-                story: [
-                    "You open a nutrition app and it gives you a list of restrictions, or a swap you don't recognize. It's easy to give up there.",
-                    "I'd rather ask “What can I add to the meal I already know?” than “What should I stop eating?”",
-                ],
-            },
-            {
-                title: "Designing for every level of health literacy",
-                story: [
-                    "The first thing you see is a search box with familiar examples. You only have to recognize a dish.",
-                    "Then it's one decision at a time, in everyday words, with pictures of the plate. The nutrition reasoning is there if you open it.",
-                    "Once I had a working app I could see where people needed more explanation, or more control.",
-                ],
-            },
-            {
-                title: "How it works",
-                story: [
-                    "You pick a dish and the app suggests sides that belong with it. Swap one, and the rest of the plate stays as it was.",
-                    "It doesn't mention balance until the vegetables, protein, and carbohydrates are all there. Then you can download the plate, copy it, or share it.",
-                ],
-            },
-            {
-                title: "What I built",
-                story: [
-                    "It's built with Next.js, React, TypeScript, Tailwind CSS, Framer Motion, and Fuse.js. It works from a keyboard and with a screen reader, and if you've asked your device for reduced motion it respects that.",
-                ],
-            },
-            {
-                title: "What we don't know yet",
-                story: [
-                    "There's no evidence on health outcomes yet, and we don't know how many people will use it.",
-                ],
-            },
-        ],
-        media: [
-            { src: nourishMealDiscovery, alt: "NOURISH Meal Pairer search interface with a familiar-meal prompt and example dishes", upFront: true, caption: "Start with a meal you know.", fit: "contain", aspect: "8/5" },
-            { src: nourishDishDetail, alt: "Dish-detail dialog showing a side dish, compact nutrition categories, a recipe link, and a swap action", upFront: true, caption: "Swap a side without leaving the page.", fit: "contain", aspect: "8/5" },
-            { src: nourishPlateBalance, alt: "Whole-plate evaluation showing the main dish and sides across vegetables, protein, and carbohydrate categories", upFront: true, caption: "See the balance of the whole plate.", fit: "contain", aspect: "8/5" },
-            { src: nourishShareablePlate, alt: "Share dialog offering download, copy, and share actions for the completed meal pairing", upFront: true, caption: "Save it or share it.", fit: "contain", aspect: "8/5" },
-            { src: nourishMobileDiscovery, alt: "Mobile NOURISH Meal Pairer search screen with a touch-friendly meal field and example dishes", caption: "The same search on a phone, sized for thumbs.", fit: "contain", aspect: "9/16" },
-        ],
-        mediaHeading: "Screens",
-    },
     {
         id: "pgx-llm-copilot",
         title: "Pharmacogenomics LLM Copilot",
         subtitle: "An AI assistant for prescribing by a patient's genes.",
         brief: {
-            role: "GenieRX team leader, and later director",
+            role: "Team leader, then director",
+            did: "I led our team of five through the competition, then directed GenieRX in the incubation program.",
             when: "April–June 2025",
-            with: "Harvard HSIL and Stanford Medicine",
-            result: "We came 2nd in the US and 7th worldwide, out of 3,500 teams. Then we got into Harvard's Venture Incubation Program.",
+            with: "Harvard Health Systems Innovation Lab, Stanford Medicine",
+            result: "2nd in the US and 7th of 3,500 teams worldwide, then a place in Harvard's Venture Incubation Program.",
             points: [
                 { title: "Good evidence, hard to find in time", text: "There's plenty of guidance on genes and drugs, and it's hard to use when you're short on time." },
-                { title: "It all fits on one screen", text: "You see the patient on one side, with the evidence and GenieRX's suggestion next to them." },
+                { title: "Everything on one screen", text: "We designed it to show the patient on one side, with the evidence and a suggestion next to them." },
                 { title: "The clinician has the last word", text: "If you don't agree with a suggestion, you can see where it came from and ignore it." },
             ],
         },
         description: "GenieRX takes a patient's genotype and turns it into safer prescribing for common medications. I led the team of five that built it at the Harvard HSIL hackathon.",
-        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop",
+        cover: pgxCover,
         tags: ["Pharmacogenomics", "Clinical Decision Support", "LLM"],
         role: "GenieRX team leader, later director (Harvard HSIL); researcher in pharmacogenomic decision support (Stanford Medicine)",
         client: "Harvard Health Systems Innovation Lab · Stanford Medicine",
         duration: "Hackathon and venture incubation; Stanford research ongoing",
         tools: ["LLM prompting", "CPIC guideline logic", "Clinical workflow mapping", "Figma"],
         outcome: "We came 2nd nationally and 7th of 3,500 teams worldwide, and after that I directed GenieRX through the lab's Venture Incubation Program. The clinical workflow draws on Stanford research into prescribing with CPIC guidelines.",
+        links: [
+            { label: "Read my paper", url: "https://doi.org/10.3390/jpm15070294" },
+            { label: "Conference paper", url: "https://sciforum.net/paper/view/24984" },
+        ],
         sections: [
             {
                 title: "The problem",
@@ -387,76 +186,7 @@ export const projects: Project[] = [
                 ],
             },
         ],
-        media: [
-            { src: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?q=80&w=1600&auto=format&fit=crop", alt: "Assorted prescription medications", caption: "Gene-guided prescribing applies to common medications in many drug classes." },
-            { src: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=1600&auto=format&fit=crop", alt: "Prescription blister packs", caption: "CPIC guidelines link particular gene variants to a change in dose or drug." },
-            { src: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?q=80&w=1600&auto=format&fit=crop", alt: "Medication capsules from a prescription bottle", caption: "GenieRX brings that guidance up as the prescription is being written." },
-        ],
-        mediaHeading: "Where it applies",
-    },
-    {
-        id: "neuragility-xr-prehab",
-        title: "NeurAgility XR Prehab",
-        subtitle: "A headset and a muscle sensor that coach people through prehab.",
-        brief: {
-            role: "Team lead: concept, interaction design, and build",
-            when: "48 hours, 2024",
-            with: "Stanford XR Hack the Bay",
-            result: "We took 1st in Social Good and 3rd in brain–computer interfaces, and we were overall finalists.",
-            status: "A hackathon prototype. It hasn't been clinically validated.",
-            points: [
-                { title: "See the muscle work", text: "The sensor picks up muscle activity and shows it to you as you move." },
-                { title: "Exercise gets a target", text: "In XR there's always something to reach for." },
-                { title: "No charts to read", text: "The scene shows you what to do next, so you never have to read a biosignal chart." },
-            ],
-        },
-        description: "Sensors show people which muscles are working, and an XR world turns repetitive exercise into a task with a goal. It's still a hackathon prototype and nobody has validated it clinically yet.",
-        image: neuragilityHero,
-        heroFit: "contain",
-        heroAspect: "16/9",
-        tags: ["XR", "Social Good", "Biofeedback"],
-        role: "XR concept, interaction design, and prototype build",
-        client: "Stanford XR Hack the Bay",
-        duration: "48-hour hackathon, 2024",
-        tools: ["XR prototyping", "Wearable biosignal feedback", "Movement-based interaction design", "Rapid prototyping"],
-        outcome: "We won the Social Good category at Stanford XR Hack the Bay with it.",
-        sections: [
-            {
-                title: "The problem",
-                story: [
-                    "You're doing the same prehab exercise again, and you can't tell if you're doing it well. The feedback comes late, or it takes a specialist to explain it. People stop.",
-                ],
-            },
-            {
-                title: "How it works",
-                story: [
-                    "You put on the sensor and move. It picks up your muscle activity, and that signal drives the XR world.",
-                    "One view shows that the sensor is reading you. The other gives you something to reach for. Nobody has to read a biosignal chart.",
-                ],
-            },
-            {
-                title: "Why it works",
-                story: [
-                    "The headset isn't really the point. People need to trust the signal, and they need a reason to keep going.",
-                ],
-            },
-        ],
-        media: [
-            { src: neuragilityHero, alt: "NeurAgility title frame reading Precision Prehab Made Easy", caption: "The title card from our demo: precision prehab made easy.", fit: "contain", aspect: "16/9" },
-            { src: neuragilityWearable, alt: "Person wearing an XR headset and biosignal setup during the NeurAgility demo", upFront: true, caption: "Headset and muscle sensor, worn together.", fit: "cover", aspect: "16/9" },
-            { src: neuragilitySignalBaseline, alt: "Baseline biosignal dashboard from the NeurAgility demo", caption: "The signal at baseline.", fit: "contain", aspect: "16/9" },
-            { src: neuragilitySignalActivation, alt: "Biosignal dashboard showing activation during the NeurAgility demo", upFront: true, caption: "The signal when a muscle fires.", fit: "contain", aspect: "16/9" },
-            { src: neuragilityShoulderContext, alt: "Shoulder anatomy and digital interface visual from the NeurAgility demo", caption: "The prototype focuses on shoulder movement and prehab.", fit: "cover", aspect: "16/9" },
-            { src: neuragilityXrTraining, alt: "First-person XR environment with movement targets in the NeurAgility prototype", upFront: true, caption: "In the headset, you reach for targets.", fit: "cover", aspect: "16/9" },
-            { src: neuragilityMovementDemo, alt: "Split-screen NeurAgility demo showing XR environment beside the person performing movement", upFront: true, caption: "The movement and the XR world, side by side.", fit: "cover", aspect: "16/9" },
-        ],
-        mediaHeading: "From the demo",
-        video: {
-            src: "/videos/neuragility-demo.mp4",
-            poster: neuragilityHero,
-            title: "NeurAgility demo video",
-            caption: "Our full submission: the idea, the sensor, and the XR world.",
-        },
+        media: [],
     },
     {
         id: "healthcare-from-the-eye",
@@ -464,9 +194,10 @@ export const projects: Project[] = [
         subtitle: "Getting AI eye scans for people with diabetes into primary care clinics.",
         brief: {
             role: "Student project manager",
-            when: "2025",
+            did: "I led the needs finding, the literature review, and the comparison with the specialist route.",
+            when: "Since January 2025",
             with: "Microsoft and Stanford Medicine",
-            result: "We wrote a revenue model, an awareness paper, and a staged action plan.",
+            result: "A revenue model, an awareness paper, and a staged action plan.",
             points: [
                 { title: "The AI was the easy part", text: "AI can already grade a scan. Rural and under-resourced patients still miss out on getting one." },
                 { title: "Scan people at their usual clinic", text: "The scan takes two minutes. It's what happens after it that we worked on." },
@@ -474,9 +205,7 @@ export const projects: Project[] = [
             ],
         },
         description: "I was student project manager on a Microsoft and Stanford MED 232 project. I led a team from finding the need through workflow design, stakeholder strategy, reimbursement analysis, and a business model built on scenarios.",
-        image: hfteDeviceWorkflow,
-        heroFit: "contain",
-        heroAspect: "16/9",
+        cover: eyeCover,
         tags: ["Health Systems", "AI Screening", "Stanford Biodesign"],
         role: "Student project manager and health systems lead",
         client: "Microsoft and Stanford MED 232, with Topcon as an imaging partner",
@@ -524,22 +253,180 @@ export const projects: Project[] = [
                 ],
             },
         ],
+        figures: [
+            {
+                kind: "routes",
+                title: "Getting your eyes checked",
+                routes: [
+                    { name: "With an eye specialist", steps: ["Specialist visit", "Pupils dilated", "Photo or slit lamp", "Grading", "Paperwork"], end: "30–50 minutes" },
+                    { name: "At your usual clinic", steps: ["Referral in the building", "One scan, graded and written up by the software"], end: "2 minutes" },
+                ],
+                note: "The 30–50 minutes is from our deck. The two minutes comes from a UMass evaluation.",
+            },
+            {
+                kind: "ledger",
+                title: "What a clinic would earn and spend",
+                rows: [
+                    { label: "Private insurance, half of patients", value: "$127.81 a scan" },
+                    { label: "Medicare or Medicaid, 20%", value: "$50 a scan" },
+                    { label: "Nobody pays, 30%", value: "$0" },
+                    { label: "Leasing the camera", value: "$1,400 a month" },
+                    { label: "Cloud and AI", value: "$1,000 a month" },
+                    { label: "Projected profit, before we test it", value: "$275,320–$570,940 a year", total: true },
+                ],
+                note: "For a clinic scanning 15–30 people with diabetes a day. Staff time is in the model too.",
+            },
+        ],
         media: [
-            { src: hfteNeed, alt: "Presentation slide explaining diabetic-retinopathy screening need, retinal damage, screening rates, and rural access disparities", caption: "The need, as we put it in the deck.", fit: "contain", aspect: "16/9" },
-            { src: hfteBiodesignFramework, alt: "Stanford Biodesign framework showing identify, invent, and implement phases from needs finding through business planning", caption: "The Biodesign phases took us from needs finding to a practical plan.", fit: "contain", aspect: "16/9" },
-            { src: hfteStakeholderEcosystem, alt: "Healthcare from the Eye ecosystem map grouping technology, health-care, payer, and patient-engagement partners", upFront: true, caption: "Who'd be involved: tech companies, health systems, and insurers.", fit: "contain", aspect: "16/9" },
-            { src: hfteWorkflowComparison, alt: "Presentation slide comparing a 30-to-50-minute specialist workflow with a two-minute Healthcare from the Eye pathway", upFront: true, caption: "The specialist route, and our route.", fit: "contain", aspect: "16/9" },
-            { src: hfteScalingChallenges, alt: "Three-column analysis of workflow implementation, adoption, and reimbursement barriers with proposed responses", upFront: true, caption: "What slows it down, and our answers.", fit: "contain", aspect: "16/9" },
-            { src: hfteRevenueModel, alt: "Scenario revenue model showing patient volume, payer mix, equipment, cloud, algorithm, and staff-cost assumptions", upFront: true, caption: "Our estimate of what a clinic would earn and spend.", fit: "contain", aspect: "16/9" },
+            { src: hfteDeviceWorkflow, alt: "Presentation slide showing the Healthcare from the Eye device beside the steps from scan to diagnosis", upFront: true, caption: "The device, and the steps from scan to diagnosis.", fit: "contain", aspect: "16/9" },
+            { src: hfteNeed, alt: "Presentation slide explaining diabetic-retinopathy screening need, retinal damage, screening rates, and rural access disparities", upFront: true, caption: "The need, as we put it in the deck.", fit: "contain", aspect: "16/9" },
         ],
         mediaHeading: "From the project deck",
+    },
+    {
+        id: "nourish-meal-explorer",
+        title: "NOURISH Meal Pairer AI",
+        subtitle: "Suggests sides that balance the meal you're having.",
+        brief: {
+            role: "Creator and developer",
+            did: "I came up with it, designed it, and wrote all of the code.",
+            when: "In development",
+            with: "NOURISH, Stanford Medicine",
+            result: "A working app, now being embedded in the Stanford Medicine NOURISH site.",
+            status: "For now the recipes are placeholders, because the team's reviewed library isn't ready yet.",
+            points: [
+                { title: "You don't have to give up your dish", text: "The app leaves the main alone and works on what goes next to it." },
+                { title: "One choice at a time", text: "You see photos and short labels, and you can swap any side you don't like." },
+                { title: "It looks at the whole plate", text: "It won't judge a plate until the vegetables, protein, and carbs are all on it." },
+            ],
+        },
+        description: "I built this from start to finish, including the idea, the AI-assisted pairing, the interaction design, the accessibility work, and the code. For now it runs on placeholder recipes while the NOURISH team gets a reviewed library ready for launch.",
+        cover: nourishCover,
+        tags: ["AI Meal Pairing", "Nutrition Education", "Product Engineering"],
+        role: "Creator, UX/UI designer, and lead developer",
+        client: "NOURISH · Stanford Medicine",
+        duration: "In development; release planned in the coming months",
+        tools: ["Human-centered design", "Nutrition research synthesis", "Low-health-literacy design", "Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Fuse.js", "Accessible interaction design"],
+        outcome: "I handed over the working version, and a technical specialist is embedding it in the Stanford Medicine NOURISH site now.",
+        links: [
+            { label: "Try it live", url: "https://nourish-meal-explorer.vercel.app/", follows: "Try Meal Pairer" },
+            { label: "Source code", url: "https://github.com/Stef-01/nourish-meal-explorer" },
+        ],
+        sections: [
+            {
+                title: "The problem",
+                story: [
+                    "You open a nutrition app and it gives you a list of restrictions, or a swap you don't recognize. It's easy to give up there.",
+                    "I'd rather ask “What can I add to the meal I already know?” than “What should I stop eating?”",
+                ],
+            },
+            {
+                title: "Designing for every level of health literacy",
+                story: [
+                    "The first thing you see is a search box with familiar examples. You only have to recognize a dish.",
+                    "Then it's one decision at a time, in everyday words, with pictures of the plate. The nutrition reasoning is there if you open it.",
+                    "Once I had a working app I could see where people needed more explanation, or more control.",
+                ],
+            },
+            {
+                title: "How it works",
+                story: [
+                    "You pick a dish and the app suggests sides that belong with it. Swap one, and the rest of the plate stays as it was.",
+                    "It doesn't mention balance until the vegetables, protein, and carbohydrates are all there. Then you can download the plate, copy it, or share it.",
+                ],
+            },
+            {
+                title: "What I built",
+                story: [
+                    "It's built with Next.js, React, TypeScript, Tailwind CSS, Framer Motion, and Fuse.js. It works from a keyboard and with a screen reader, and if you've asked your device for reduced motion it respects that.",
+                ],
+            },
+            {
+                title: "What we don't know yet",
+                story: [
+                    "There's no evidence on health outcomes yet, and we don't know how many people will use it.",
+                ],
+            },
+        ],
+        media: [
+            { src: nourishGeneratedPairing, alt: "NOURISH Meal Pairer showing a main dish with suggested sides that complete the plate", upFront: true, caption: "The dish you named, with sides that balance it.", fit: "contain", aspect: "8/5" },
+            { src: nourishMealDiscovery, alt: "NOURISH Meal Pairer search interface with a familiar-meal prompt and example dishes", upFront: true, caption: "Start with a meal you know.", fit: "contain", aspect: "8/5" },
+            { src: nourishDishDetail, alt: "Dish-detail dialog showing a side dish, compact nutrition categories, a recipe link, and a swap action", caption: "Swap a side without leaving the page.", fit: "contain", aspect: "8/5" },
+            { src: nourishPlateBalance, alt: "Whole-plate evaluation showing the main dish and sides across vegetables, protein, and carbohydrate categories", upFront: true, caption: "See the balance of the whole plate.", fit: "contain", aspect: "8/5" },
+            { src: nourishShareablePlate, alt: "Share dialog offering download, copy, and share actions for the completed meal pairing", upFront: true, caption: "Save it or share it.", fit: "contain", aspect: "8/5" },
+            { src: nourishMobileDiscovery, alt: "Mobile NOURISH Meal Pairer search screen with a touch-friendly meal field and example dishes", caption: "The same search on a phone, sized for thumbs.", fit: "contain", aspect: "9/16" },
+        ],
+        mediaHeading: "Screens",
+    },
+    {
+        id: "neuragility-xr-prehab",
+        title: "NeurAgility XR Prehab",
+        subtitle: "A headset and a muscle sensor that coach people through prehab.",
+        brief: {
+            role: "Team lead",
+            did: "I led the team, and worked on the concept, the interaction design, and the build.",
+            when: "48 hours, 2024",
+            with: "Stanford XR Hack the Bay",
+            result: "We took 1st in Social Good and 3rd in brain–computer interfaces, and we were overall finalists.",
+            status: "A hackathon prototype. It hasn't been clinically validated.",
+            points: [
+                { title: "See the muscle work", text: "The sensor picks up muscle activity and shows it to you as you move." },
+                { title: "Exercise gets a target", text: "In XR there's always something to reach for." },
+                { title: "No charts to read", text: "The scene shows you what to do next, so you never have to read a biosignal chart." },
+            ],
+        },
+        description: "Sensors show people which muscles are working, and an XR world turns repetitive exercise into a task with a goal. It's still a hackathon prototype and nobody has validated it clinically yet.",
+        cover: neuragilityCover,
+        tags: ["XR", "Social Good", "Biofeedback"],
+        role: "XR concept, interaction design, and prototype build",
+        client: "Stanford XR Hack the Bay",
+        duration: "48-hour hackathon, 2024",
+        tools: ["XR prototyping", "Wearable biosignal feedback", "Movement-based interaction design", "Rapid prototyping"],
+        outcome: "We won the Social Good category at Stanford XR Hack the Bay with it.",
+        sections: [
+            {
+                title: "The problem",
+                story: [
+                    "You're doing the same prehab exercise again, and you can't tell if you're doing it well. The feedback comes late, or it takes a specialist to explain it. People stop.",
+                ],
+            },
+            {
+                title: "How it works",
+                story: [
+                    "You put on the sensor and move. It picks up your muscle activity, and that signal drives the XR world.",
+                    "One view shows that the sensor is reading you. The other gives you something to reach for. Nobody has to read a biosignal chart.",
+                ],
+            },
+            {
+                title: "Why it works",
+                story: [
+                    "The headset isn't really the point. People need to trust the signal, and they need a reason to keep going.",
+                ],
+            },
+        ],
+        media: [
+            { src: neuragilityWearable, alt: "Person wearing an XR headset and biosignal setup during the NeurAgility demo", upFront: true, caption: "Headset and muscle sensor, worn together.", fit: "cover", aspect: "16/9" },
+            { src: neuragilitySignalBaseline, alt: "Baseline biosignal dashboard from the NeurAgility demo", caption: "The signal at baseline.", fit: "contain", aspect: "16/9" },
+            { src: neuragilitySignalActivation, alt: "Biosignal dashboard showing activation during the NeurAgility demo", upFront: true, caption: "The signal when a muscle fires.", fit: "contain", aspect: "16/9" },
+            { src: neuragilityShoulderContext, alt: "Shoulder anatomy and digital interface visual from the NeurAgility demo", caption: "The prototype focuses on shoulder movement and prehab.", fit: "cover", aspect: "16/9" },
+            { src: neuragilityXrTraining, alt: "First-person XR environment with movement targets in the NeurAgility prototype", upFront: true, caption: "In the headset, you reach for targets.", fit: "cover", aspect: "16/9" },
+            { src: neuragilityMovementDemo, alt: "Split-screen NeurAgility demo showing XR environment beside the person performing movement", upFront: true, caption: "The movement and the XR world, side by side.", fit: "cover", aspect: "16/9" },
+        ],
+        mediaHeading: "From the demo",
+        video: {
+            src: "/videos/neuragility-demo.mp4",
+            poster: neuragilityHero,
+            title: "NeurAgility demo video",
+            caption: "Our full submission: the idea, the sensor, and the XR world.",
+        },
     },
     {
         id: "ent-readmission-platform",
         title: "PainGone PainGuin",
         subtitle: "An app for the first week home after a child's tonsil surgery.",
         brief: {
-            role: "Team member and service designer",
+            role: "Service designer",
+            did: "I did the service design, as one of a student team.",
             when: "10 weeks, 2025",
             with: "Stanford Biodesign for Digital Health",
             result: "Designs for the app and the penguin, a map of recovery at home, and a plan for testing them.",
@@ -551,9 +438,7 @@ export const projects: Project[] = [
             ],
         },
         description: "This concept came out of Stanford's Biodesign for Digital Health program, where we worked with ENT surgeons, hospital teams, children, and parents. Parents get guidance and watch for risks, and the child gets a companion that encourages drinking, eating, taking medicine, and managing pain through the first seven days at home.",
-        image: entPainGonePainGuinConcept,
-        heroFit: "contain",
-        heroAspect: "16/9",
+        cover: penguinCover,
         tags: ["Pediatric ENT", "Digital Health", "Stanford Biodesign"],
         role: "Team member and service designer",
         client: "Stanford Biodesign for Digital Health · Team 6, Hospital at Home",
@@ -620,12 +505,13 @@ export const projects: Project[] = [
             },
         ],
         media: [
+            { src: entPainGonePainGuinConcept, alt: "The PainGone PainGuin concept: a parent app that tracks medicine, pain, symptoms, and fluids, a penguin app for the child, and a soft toy", upFront: true, caption: "The parents' app, the penguin on the screen, and the soft toy.", fit: "contain", aspect: "16/9" },
             { src: stanfordBiodesignProcess, alt: "Official Stanford Biodesign innovation-process framework showing the iterative Identify, Invent, and Implement phases", caption: "Stanford's own diagram of the process: identify the need, invent against clear criteria, and plan the rollout. Source: Stanford Mussallem Center for Biodesign.", fit: "contain", aspect: "16/9" },
             { src: stanfordBiodesignClassroom, alt: "Stanford Biodesign for Digital Health classroom with a student team presenting a mobile-health concept", caption: "The course mixes teaching, expert critique, and team projects. This is an official Stanford photo of the class, not our team.", fit: "cover", aspect: "16/9" },
             { src: entDischargeResearch, alt: "Research slide showing pediatric ENT anatomy and evidence that caregivers can misunderstand post-operative instructions about hydration, pain, and when to seek help", caption: "Discharge instructions exist. We looked at whether families can understand them and act on them at home.", fit: "contain", aspect: "16/9" },
             { src: entNeedStatement, alt: "Stanford Biodesign need statement for improving home recovery after pediatric tonsillectomy or adenoidectomy", upFront: true, caption: "The need we designed for. 40% is a target.", fit: "contain", aspect: "16/9" },
             { src: entProductWorkflow, alt: "Four-stage PainGone PainGuin workflow from discharge setup through daily tracking, child engagement, and caregiver alerts", upFront: true, caption: "The first week, in four stages.", fit: "contain", aspect: "16/9" },
-            { src: entGapAnalysis, alt: "Gap analysis comparing parent-only, reactive, and generic pediatric tools with the proposed two-sided ENT-specific system", upFront: true, caption: "What other tools leave out.", fit: "contain", aspect: "16/9" },
+            { src: entGapAnalysis, alt: "Gap analysis comparing parent-only, reactive, and generic pediatric tools with the proposed two-sided ENT-specific system", caption: "What other tools leave out.", fit: "contain", aspect: "16/9" },
             { src: entValueProposition, alt: "Stakeholder value proposition for pediatric ENT departments, children and caregivers, and insurers", caption: "What families, hospitals, and insurers might each gain.", fit: "contain", aspect: "16/9" },
             { src: entPathToPayment, alt: "Proposed path from a Stanford CHARIOT pilot to hospital purchasing and later reimbursement or insurer partnerships", upFront: true, caption: "Evidence first, then payment.", fit: "contain", aspect: "16/9" },
         ],
@@ -634,12 +520,13 @@ export const projects: Project[] = [
     {
         id: "dialysis-device-gtm",
         title: "Adcem Fidson Dialysis Access",
-        subtitle: "A plan to make home dialysis supplies in Nigeria.",
+        subtitle: "A plan to make dialysis supplies in Nigeria, and to support people doing dialysis at home.",
         brief: {
             role: "Product and business development intern",
+            did: "I worked on the financial models, the partnership documents, the pilot plan, and the supply chain.",
             when: "April–December 2025",
             with: "Adcem Fidson joint venture, Stanford Seed",
-            result: "We have a pilot plan, financial models, partnership documents, and a supply-chain strategy.",
+            result: "A pilot plan, financial models, partnership documents, and a supply-chain strategy.",
             status: "In planning. The pilot hasn't started.",
             points: [
                 { title: "There aren't enough centers", text: "Nigeria has fewer than 250 dialysis centers, and most of them are in cities." },
@@ -648,9 +535,7 @@ export const projects: Project[] = [
             ],
         },
         description: "I was a Stanford Seed intern with the Adcem Fidson joint venture, and I supported product management and business development. They want to make dialysis products in Nigeria and offer CAPD at home. I worked on manufacturing costs, a home-therapy model called CR-CAPD, clinical rollout, study design, and how to scale.",
-        image: adcemLocalManufacturing,
-        heroFit: "contain",
-        heroAspect: "16/9",
+        cover: dialysisCover,
         tags: ["Dialysis Access", "Venture Strategy", "Local Manufacturing"],
         role: "Product Management and Business Development Intern",
         client: "Adcem Fidson joint venture · Stanford Seed",
@@ -701,11 +586,159 @@ export const projects: Project[] = [
                 ],
             },
         ],
+        figures: [
+            {
+                kind: "routes",
+                title: "Where dialysis supplies come from",
+                routes: [
+                    { name: "Now", steps: ["Finished goods are imported", "Adcem sells them to dialysis centers"], end: "Patients pay for the import" },
+                    { name: "The plan", steps: ["Only raw materials and parts are imported", "The goods are made in Nigeria"], end: "The savings go to patients" },
+                ],
+            },
+            {
+                kind: "ledger",
+                title: "The need",
+                rows: [
+                    { label: "Nigerians living with kidney disease", value: "About 25 million" },
+                    { label: "Dialysis centers in Nigeria", value: "Fewer than 250" },
+                    { label: "People who get dialysis, across Africa", value: "20 in every million" },
+                    { label: "Kidney admissions caused by end-stage disease", value: "42%" },
+                ],
+                note: "Estimates from the venture's proposal.",
+            },
+        ],
         media: [
-            { src: adcemDialysisMarket, alt: "Joint-venture proposal slide summarizing chronic kidney disease and dialysis demand estimates in Nigeria and across Africa", upFront: true, caption: "The need in Nigeria and across Africa.", fit: "contain", aspect: "16/9" },
-            { src: adcemMarketPainPoints, alt: "Four-part analysis of Nigeria's fragmented medical-supply market, import reliance, limited local production, and sector complexity", upFront: true, caption: "Four problems in the supply market.", fit: "contain", aspect: "16/9" },
-            { src: adcemLocalManufacturing, alt: "Current-state and future-state model showing the shift from imported finished dialysis goods to local Nigerian manufacturing", caption: "The plan on one slide: import the inputs, manufacture locally, and pass the savings on to patients.", fit: "contain", aspect: "16/9" },
         ],
         mediaHeading: "From the proposal",
+    },
+    {
+        id: "casa",
+        title: "Casa",
+        subtitle: "A design for a free app that plans weeknight dinners, with kits made by local restaurants.",
+        brief: {
+            role: "Founder",
+            did: "I designed all of it: the app, the AI, the restaurant side, and the business model.",
+            when: "2026, ongoing",
+            with: "My own venture, pre-seed",
+            result: "A full design and a pitch deck.",
+            status: "It hasn't been built yet.",
+            points: [
+                { title: "Dinner is the hard part", text: "After work you still have to choose, shop, and cook. Casa takes the first two off you." },
+                { title: "It gets to know your tastes", text: "Skip a meal and it learns from that too." },
+                { title: "Restaurants have the time", text: "It's quiet between lunch and dinner. That's when they'd make the kits." },
+            ],
+        },
+        description: "Casa is a free app, an AI layer, and a restaurant operating system working together as one service. It learns what a household likes and suggests meals people will really cook. Restaurants get the planning software they need to make kits on a regular schedule.",
+        cover: casaCover,
+        tags: ["Culinary Medicine", "AI Product Strategy", "Marketplace Design"],
+        role: "Founder and product lead; also designed the business model",
+        client: "Pre-seed venture concept",
+        duration: "2026 · ongoing",
+        tools: ["Service blueprinting", "Consumer journey mapping", "Preference graph design", "AI and ML product architecture", "Recommendation systems", "Restaurant workflow design", "Marketplace business modeling", "Clinician referral pathway"],
+        outcome: "I did the full product design: the app, the AI layer, how restaurants run it, and how the marketplace earns money.",
+        sections: [
+            {
+                title: "What goes wrong at dinner",
+                story: [
+                    "It's dinnertime, you're tired, and you still have to find a recipe you trust, check the cupboard, go to the shop, and cook.",
+                    "I mapped that whole evening because I wanted to find the point where people give up and order takeaway.",
+                ],
+                media: { src: casaIntentToDinnerGap, alt: "Casa journey map showing five points where eating well at home breaks down", caption: "From the pitch deck.", fit: "contain", aspect: "16/9" },
+            },
+            {
+                title: "Free recipes, and help cooking them",
+                story: [
+                    "You don't pay for recipes. The app takes you through each one a step at a time while you cook, and it keeps track of what's in your pantry.",
+                ],
+                media: { src: casaSolutionPillars, alt: "Casa solution architecture showing health-optimized recipes, guided cooking, smart pantry, and meal kits", caption: "What you get with the app.", fit: "contain", aspect: "16/9" },
+            },
+            {
+                title: "Picking a dinner for you",
+                story: [
+                    "Say you're vegetarian and you get home late on Tuesdays. Casa learns that, and an AI agent goes looking for a meal or a restaurant kit that fits.",
+                ],
+                media: { src: casaUnderstandMatchDeliver, alt: "Casa experience flow from understanding a user to matching meals and delivering meal kits", caption: "How a suggestion gets made.", fit: "contain", aspect: "16/9" },
+            },
+            {
+                title: "What sits behind the app",
+                story: [],
+                media: { src: casaProductStack, alt: "Casa product stack showing the consumer app, AI intelligence layer, restaurant OS, and product studio", caption: "The app, the AI, the restaurant system, and the product studio.", fit: "contain", aspect: "16/9" },
+            },
+            {
+                title: "How the AI learns",
+                story: [],
+                media: { src: casaAiIntelligenceLoop, alt: "Casa AI intelligence loop connecting meal planning, personalization, trend signals, orders, and restaurant recipe redesign", caption: "What the AI learns from orders and from restaurants.", fit: "contain", aspect: "16/9" },
+            },
+            {
+                title: "Who makes the kits",
+                story: [
+                    "Restaurants are busiest at lunch and dinner. In between, the staff are there and the kitchen's mostly free.",
+                    "Casa would have its kits made in those hours. The restaurant could earn a second income, and Casa wouldn't have to pay for a central kitchen.",
+                ],
+                media: { src: casaRestaurantCapacity, alt: "Casa capacity model showing meal-kit preparation between restaurant lunch and dinner peaks", caption: "The hours between lunch and dinner.", fit: "contain", aspect: "16/9" },
+            },
+        ],
+        media: [
+            { src: casaTwoSidedProblem, alt: "Casa two-sided problem frame comparing household dinner friction with restaurant operating friction", upFront: true, caption: "What's hard at home, and what's hard in the restaurant.", fit: "contain", aspect: "16/9" },
+            { src: casaAiInputs, alt: "Casa AI model connecting household signals, restaurant capacity, trend intelligence, and creator content", upFront: true, caption: "What the AI draws on: homes, kitchens, trends, and creators.", fit: "contain", aspect: "16/9" },
+            { src: casaBusinessModel, alt: "Casa business model showing meal-kit subscriptions, brand consulting, and restaurant software", upFront: true, caption: "The advice is free. Kits and services for restaurants and brands would pay for it.", fit: "contain", aspect: "16/9" },
+            { src: casaGoToMarket, alt: "Casa go-to-market loop connecting clinician referral, app onboarding, and patient use", upFront: true, caption: "The first users would come from clinicians.", fit: "contain", aspect: "16/9" },
+        ],
+        mediaHeading: "How the product, the AI, and the market fit together",
+    },
+    {
+        id: "swaad",
+        title: "SWAAD",
+        subtitle: "Meal plans for Indian vegetarian families managing diabetes.",
+        brief: {
+            role: "Product lead and designer",
+            did: "I led it, designed it in Figma, and did the public health research.",
+            when: "Ongoing",
+            with: "Members of the Indian community in Logan",
+            result: "A working prototype with a meal finder and two games. You can try it.",
+            status: "I don't have health results from it yet.",
+            points: [
+                { title: "It starts with their own food", text: "You don't have to give up dal and rice." },
+                { title: "You learn as you go", text: "You don't sit through lessons. You swap an ingredient or play a game, and you learn from that." },
+                { title: "It does the counting", text: "It works out the glycemic load, the fiber, and the sodium. You just pick a meal." },
+            ],
+        },
+        description: "SWAAD connects local produce with meals that suit people managing diabetes, and it teaches people as they play.",
+        cover: swaadCover,
+        tags: ["Health Tech", "Nutrition", "Community Health"],
+        role: "Product lead, UX designer, and public health researcher",
+        client: "My own venture, built with members of the Indian community in Logan",
+        duration: "Ongoing; the first design took 4 months",
+        tools: ["Figma", "React", "Supabase", "OpenAI API", "Airtable"],
+        outcome: "So far I have a concept and a working prototype that pair meal planning for this community with interactive lessons on chronic disease.",
+        links: [{ label: "Try the prototype", url: "https://bud-hub-29-10.vercel.app/", follows: "Try SWAAD" }],
+        sections: [
+            {
+                title: "The problem",
+                story: [
+                    "If you have diabetes you get told to “eat better” all the time. The advice is generic, and it often comes from a different food culture.",
+                    "What you eat at home depends on what your family likes, what's in the shops, and how much time and money you've got. Few nutrition apps take any of that seriously.",
+                ],
+            },
+            {
+                title: "What SWAAD does",
+                story: [
+                    "Pick a meal, swap an ingredient, or play one of the games. You learn while you're doing it. I left out a lesson section.",
+                ],
+            },
+            {
+                title: "Why it matters",
+                story: [
+                    "I don't think people use an app because they've been told to. They use it when it fits how they already eat, and SWAAD is how I'm testing that.",
+                ],
+            },
+        ],
+        media: [
+            { src: swaadBranding, alt: "SWAAD branding", upFront: true, caption: "Logo and stickers.", aspect: "16/9" },
+            { src: swaadMealExplorer, alt: "SWAAD recipe flow", upFront: true, caption: "You start with what you're craving, and it finds a meal.", aspect: "16/9" },
+            { src: swaadNutriserve, alt: "SWAAD educational game", upFront: true, caption: "NutriServe Chef. Gaurav has diabetes and he's in a rush. What goes on his plate?", aspect: "16/9" },
+            { src: swaadGame, alt: "SWAAD game screen", upFront: true, caption: "Nutrient Challenge: pick the dish with the lowest carbs.", aspect: "16/9" },
+        ],
+        mediaHeading: "Screens",
     },
 ];

@@ -1,8 +1,8 @@
-import { EMAIL, LINKEDIN_URL, SCHOLAR_URL } from "../lib/contact";
+import { EMAIL, LINKEDIN_URL, ORCID_URL, SCHOLAR_URL, STANFORD_PROFILE_URL } from "../lib/contact";
 import { NAME, pages, SITE } from "../lib/pageMeta";
 import { awards, education, press, thirdPersonBio } from "../types/bio";
 import { projects } from "../types/project";
-import type { Project } from "../types/project";
+import type { Project, ProjectFigure } from "../types/project";
 import { publications, researchPipeline, scholarMetrics } from "../types/publications";
 import { educationRoles, industryRoles, policyRoles, researchRoles } from "../types/roles";
 import type { Role } from "../types/roles";
@@ -33,7 +33,13 @@ export const llmsTxt = () =>
         "## Papers",
         list(publications.map((paper) => `[${paper.title}](${paper.paperUrl}): ${paper.journal}, ${paper.year}. ${paper.authorRole}.`)),
         "## Contact",
-        list([`Email: ${EMAIL}`, `[LinkedIn](${LINKEDIN_URL})`, `[Google Scholar](${SCHOLAR_URL})`]),
+        list([
+            `Email: ${EMAIL}`,
+            `[Stanford profile](${STANFORD_PROFILE_URL})`,
+            `[ORCID](${ORCID_URL})`,
+            `[Google Scholar](${SCHOLAR_URL})`,
+            `[LinkedIn](${LINKEDIN_URL})`,
+        ]),
     ) + "\n";
 
 const role = (entry: Role) =>
@@ -46,6 +52,18 @@ const role = (entry: Role) =>
         `Topics: ${entry.tags.join(", ")}`,
     );
 
+/** A drawn figure as text. */
+const figure = (entry: ProjectFigure) =>
+    join(
+        `### ${entry.title}`,
+        list(
+            entry.kind === "routes"
+                ? entry.routes.map((route) => `${route.name}: ${route.steps.join("; ")}.${route.end ? ` ${route.end}.` : ""}`)
+                : entry.rows.map((row) => `${row.label}: ${row.value}`),
+        ),
+        entry.note,
+    );
+
 const project = (entry: Project) =>
     join(
         `## ${entry.title}`,
@@ -53,6 +71,7 @@ const project = (entry: Project) =>
         list([
             `Page: ${SITE}/project/${entry.id}`,
             `Role: ${entry.role}`,
+            `My part: ${entry.brief.did}`,
             `With: ${entry.client}`,
             `When: ${entry.duration}`,
             `Result: ${entry.brief.result}`,
@@ -60,6 +79,7 @@ const project = (entry: Project) =>
             `Methods and tools: ${entry.tools.join(", ")}`,
             ...(entry.links ?? []).map((link) => `[${link.label}](${link.url})`),
         ]),
+        ...(entry.figures ?? []).map(figure),
         ...writeups[entry.id].map((section) => join(`### ${section.title}`, ...section.body)),
     );
 
@@ -87,7 +107,7 @@ export const llmsFullTxt = () =>
         "### In the press",
         list(press.map((item) => `[${item.title}](${item.url}): ${item.outlet}, ${item.date}`)),
         "### Programs and training",
-        list(programs.map((entry) => `${entry.title}, ${entry.school}, ${entry.period}. ${entry.detail}`)),
+        list(programs.map((entry) => `${entry.title}, ${entry.period}. ${entry.detail}`)),
         "# Work by subject",
         ...subjects.map((subject) => `## ${subject.name}\n\n${subject.record}`),
         "# Papers",
@@ -107,7 +127,7 @@ export const llmsFullTxt = () =>
             ),
         ),
         "## In progress",
-        list(researchPipeline.map((paper) => `${paper.title}. ${paper.status}, ${paper.venue}.`)),
+        list(researchPipeline.map((paper) => `${paper.title}. ${paper.status}, ${paper.venue}.${paper.url ? ` Conference version: ${paper.url}` : ""}`)),
         "# Research roles",
         ...researchRoles.map(role),
         "# Policy roles",
@@ -124,5 +144,11 @@ export const llmsFullTxt = () =>
         "## Invited talks and grand rounds",
         list(invitedTalks.map(talk)),
         "# Contact",
-        list([`Email: ${EMAIL}`, `LinkedIn: ${LINKEDIN_URL}`, `Google Scholar: ${SCHOLAR_URL}`]),
+        list([
+            `Email: ${EMAIL}`,
+            `Stanford profile: ${STANFORD_PROFILE_URL}`,
+            `ORCID: ${ORCID_URL}`,
+            `Google Scholar: ${SCHOLAR_URL}`,
+            `LinkedIn: ${LINKEDIN_URL}`,
+        ]),
     ) + "\n";

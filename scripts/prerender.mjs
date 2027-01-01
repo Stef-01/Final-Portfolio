@@ -57,6 +57,13 @@ const build = (page, { noindex = false } = {}) => {
     ["property", "og:title", title],
     ["property", "og:description", description],
     ["property", "og:url", url],
+    ...(page.image
+      ? [
+          ["property", "og:image", page.image.url],
+          ["property", "og:image:alt", escape(page.image.alt)],
+          ["name", "twitter:image", page.image.url],
+        ]
+      : []),
   ]) {
     html = swap(html, new RegExp(`<meta ${attribute}="${name}"[^>]*>`), `<meta ${attribute}="${name}" content="${value}" />`);
   }

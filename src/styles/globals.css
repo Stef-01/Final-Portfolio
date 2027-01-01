@@ -447,3 +447,65 @@ button,
     animation: none;
   }
 }
+
+/* The CV is a document, so it prints as one: no menu, no footer, plain paper. */
+@media print {
+  @page {
+    margin: 14mm 15mm;
+  }
+  body:has(.cv) {
+    font-size: 10pt;
+    background: #fff;
+  }
+  body:has(.cv) :is(header:not(.cv header), nav, footer, dialog, [data-testid="returning-header"]) {
+    display: none !important;
+  }
+  body:has(.cv) * {
+    animation: none !important;
+    background-color: transparent !important;
+  }
+  .cv {
+    max-width: none;
+    font-size: 9.5pt;
+    line-height: 1.35;
+  }
+  .cv :is(p, li) {
+    font-size: 9.5pt;
+  }
+  .cv h3 {
+    font-size: 10.5pt;
+    text-wrap: wrap;
+  }
+  div:has(> .cv) {
+    padding: 0 !important;
+  }
+  .cv h1 {
+    font-size: 21pt;
+  }
+  .cv > header {
+    padding-bottom: 4mm;
+  }
+  .cv .cv-line {
+    grid-template-columns: 1fr auto;
+  }
+  .cv .cv-section {
+    grid-template-columns: 30mm 1fr;
+    gap: 6mm;
+    padding-block: 4mm;
+  }
+  .cv .cv-section ul {
+    row-gap: 0;
+  }
+  .cv .cv-section li + li {
+    margin-top: 2.2mm;
+  }
+  .cv .cv-section :is(h2, h3) {
+    break-after: avoid;
+  }
+  .cv .cv-entry {
+    break-inside: avoid;
+  }
+  .cv h2 {
+    font-size: 10.5pt;
+  }
+}

@@ -1,7 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion } from "motion/react";
-import { ContactModal } from "./ContactModal";
 import { enterAfter, SPRING } from "../lib/motion";
 
 // The header is on every page; its entrance plays once per visit, not on
@@ -12,20 +11,20 @@ const navItems = [
     { label: "Research", to: "/research" },
     { label: "Policy", to: "/policy" },
     { label: "Industry", to: "/industry" },
-    { label: "Education", to: "/education" },
+    { label: "Teaching", to: "/education" },
+    { label: "Talks", to: "/presentations" },
     { label: "Bio", to: "/bio" },
 ];
 
 interface SiteHeaderProps {
-    /** Open a contact modal owned by the parent. Without it the header keeps its own. */
-    onContact?: () => void;
+    onContact: () => void;
     /** Show the section links as a row on small screens. */
     mobileNav?: boolean;
 }
 
 /** Section links with a highlight that slides to the hovered link and rests
  *  on the current page. */
-function NavPill({ className, label }: { className: string; label: string }) {
+export function NavPill({ className, label }: { className: string; label: string }) {
     const { pathname } = useLocation();
     const indicatorId = useId();
     const [hovered, setHovered] = useState<string | null>(null);
@@ -42,7 +41,7 @@ function NavPill({ className, label }: { className: string; label: string }) {
                     onMouseEnter={() => setHovered(item.to)}
                     onFocus={() => setHovered(item.to)}
                     onBlur={() => setHovered(null)}
-                    className="relative isolate inline-flex min-h-11 flex-auto items-center justify-center rounded-full px-1.5 py-2 text-[13px] font-medium text-gray-800 transition-transform duration-150 active:scale-[0.97] min-[360px]:text-sm md:min-h-10 md:px-4 md:text-[15px]"
+                    className="relative isolate inline-flex min-h-11 flex-auto items-center justify-center rounded-full px-1 py-2 text-xs font-medium text-gray-800 transition-transform duration-150 active:scale-[0.97] min-[350px]:text-[13px] min-[390px]:text-sm md:min-h-10 md:px-3 md:text-[15px] lg:px-4"
                 >
                     {highlighted === item.to && (
                         <motion.span
@@ -62,9 +61,7 @@ function NavPill({ className, label }: { className: string; label: string }) {
 
 /** Logo, section pill, and Contact button shared by every page. */
 export function SiteHeader({ onContact, mobileNav = false }: SiteHeaderProps) {
-    const [isContactOpen, setIsContactOpen] = useState(false);
     const [playEntrance] = useState(() => !headerHasEntered);
-    const openContact = onContact ?? (() => setIsContactOpen(true));
 
     useEffect(() => {
         headerHasEntered = true;
@@ -88,7 +85,7 @@ export function SiteHeader({ onContact, mobileNav = false }: SiteHeaderProps) {
                                 Stefan Thottunkal
                             </span>
                             <span className="mt-1 text-[13px] text-gray-600">
-                                Stanford · Australia
+                                Macquarie · Stanford
                             </span>
                         </span>
                     </Link>
@@ -99,7 +96,7 @@ export function SiteHeader({ onContact, mobileNav = false }: SiteHeaderProps) {
                 </div>
 
                 <div className={enter} style={enterAfter(0.16)}>
-                    <button type="button" onClick={openContact} className="btn btn-ink">
+                    <button type="button" onClick={onContact} className="btn btn-ink">
                         Contact
                     </button>
                 </div>
@@ -114,9 +111,6 @@ export function SiteHeader({ onContact, mobileNav = false }: SiteHeaderProps) {
                 </div>
             )}
 
-            {!onContact && (
-                <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
-            )}
         </>
     );
 }

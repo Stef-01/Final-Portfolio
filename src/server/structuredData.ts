@@ -1,4 +1,4 @@
-import { EMAIL, LINKEDIN_URL, SCHOLAR_URL } from "../lib/contact";
+import { EMAIL, LINKEDIN_URL, ORCID_URL, SCHOLAR_URL, STANFORD_PROFILE_URL } from "../lib/contact";
 import { NAME, SITE } from "../lib/pageMeta";
 import type { PageMeta } from "../lib/pageMeta";
 import { awards, education, expertise, press, thirdPersonBio } from "../types/bio";
@@ -38,7 +38,7 @@ const person = {
         url: item.url,
         publisher: { "@type": "Organization", name: item.outlet },
     })),
-    sameAs: [LINKEDIN_URL, SCHOLAR_URL],
+    sameAs: [STANFORD_PROFILE_URL, ORCID_URL, SCHOLAR_URL, LINKEDIN_URL],
 };
 
 const website = {
@@ -93,6 +93,7 @@ const pageType: Record<string, string> = {
     "/education": "CollectionPage",
     "/presentations": "CollectionPage",
     "/bio": "ProfilePage",
+    "/cv": "ProfilePage",
 };
 
 interface ProjectPage {
@@ -113,7 +114,7 @@ export const structuredData = (path: string, meta: PageMeta, { project, image, f
         name: meta.title,
         description: meta.description,
         isPartOf: { "@id": WEBSITE },
-        ...(path === "/bio" ? { mainEntity: me } : { about: me }),
+        ...(path === "/bio" || path === "/cv" ? { mainEntity: me } : { about: me }),
         ...(project ? { mainEntity: { "@id": full ? `${url}#article` : `${url}#project` } } : {}),
     };
     const breadcrumbs =

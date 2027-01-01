@@ -12,7 +12,7 @@ export interface PageMeta {
 export const pages: Record<string, PageMeta> = {
     "/": {
         title: `${NAME} | Precision medicine, clinical AI, and global health`,
-        description: `${NAME} is a medical student and Stanford researcher in precision medicine, clinical AI, and global health, with ${scholarMetrics.publications} peer-reviewed papers.`,
+        description: `${NAME} is a medical student at Macquarie University and a researcher at Stanford in precision medicine, clinical AI, and global health, with ${scholarMetrics.publications} peer-reviewed papers.`,
     },
     "/research": {
         title: `Research | ${NAME}`,
@@ -26,10 +26,10 @@ export const pages: Record<string, PageMeta> = {
     "/industry": {
         title: `Industry | ${NAME}`,
         description:
-            "Nine ventures founded, built, or advised, including Casa, GenieRX (7th of 3,500 teams at Harvard HSIL), and home dialysis in Nigeria.",
+            "Nine ventures and projects founded, built, or advised, including Casa, GenieRX (7th of 3,500 teams at Harvard HSIL), and home dialysis in Nigeria.",
     },
     "/education": {
-        title: `Education | ${NAME}`,
+        title: `Teaching | ${NAME}`,
         description:
             "Teaching and mentoring at Stanford and the Australian National University, and an entrepreneurship bootcamp in Nigeria.",
     },
@@ -37,6 +37,10 @@ export const pages: Record<string, PageMeta> = {
         title: `Talks | ${NAME}`,
         description:
             "Conference and invited talks on pharmacogenomics, oculomics, Indigenous health, and biosecurity, including Stanford grand rounds.",
+    },
+    "/cv": {
+        title: `CV | ${NAME}`,
+        description: `The CV of ${NAME}: education, research and policy roles, ${scholarMetrics.publications} peer-reviewed papers, teaching, talks, and awards. It prints to a PDF.`,
     },
     "/bio": {
         title: `Bio | ${NAME}`,

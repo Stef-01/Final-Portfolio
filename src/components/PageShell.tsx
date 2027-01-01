@@ -1,5 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
+import { ContactModal } from "./ContactModal";
 import { ContactSection } from "./ContactSection";
+import { ReturningHeader } from "./ReturningHeader";
 import { SiteHeader } from "./SiteHeader";
 import { RevealText } from "./RevealText";
 import { enterAfter } from "../lib/motion";
@@ -15,14 +17,18 @@ interface PageShellProps {
 /** Paper background, shared header, and footer around an inner page. */
 export function PageShell({ meta, children }: PageShellProps) {
     usePageMeta(meta);
+    const [isContactOpen, setIsContactOpen] = useState(false);
+    const openContact = () => setIsContactOpen(true);
 
     return (
         <div className="min-h-[100svh] overflow-x-clip bg-paper text-gray-900">
             <div className="px-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:px-5 md:pt-4">
-                <SiteHeader mobileNav />
+                <SiteHeader mobileNav onContact={openContact} />
             </div>
+            <ReturningHeader onContact={openContact} />
             <main>{children}</main>
             <ContactSection />
+            <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
         </div>
     );
 }

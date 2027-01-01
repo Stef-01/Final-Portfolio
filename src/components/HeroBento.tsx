@@ -1,106 +1,14 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import headshot from "../assets/stefan-headshot.webp";
-import pgxClinicImage from "../assets/publications/pharmacogenomics-clinicians.webp";
-import { press } from "../types/bio";
+import helix from "../assets/covers/pgx.svg";
 import { scholarMetrics } from "../types/publications";
-import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { SiteHeader } from "./SiteHeader";
-import { EASE_OUT, enterAfter } from "../lib/motion";
+import { enterAfter } from "../lib/motion";
 
 const CARD = "#FFFFFF";
 const CORNER_RADIUS = 28;
 const PORTRAIT_BACKDROP = "linear-gradient(180deg, #E1E1D9 0%, #D9DBD6 45%, #CFD5D3 100%)";
-
-const stats = [
-    { value: "2nd", label: "in the US at Harvard HSIL" },
-    {
-        value: String(scholarMetrics.citations),
-        label: `citations across ${scholarMetrics.publications} papers`,
-    },
-];
-
-const features = [
-    {
-        source: "Press, Healio",
-        title: "AI copilot in development guides healthy cooking",
-        highlight: "step-by-step.",
-        href: press[0].url,
-    },
-    {
-        source: "First-author paper, 2025",
-        title: "Clinician experiences at the frontier of pharmacogenomics and",
-        highlight: "future directions.",
-        href: "https://doi.org/10.3390/jpm15070294",
-    },
-];
-
-/** Auto-advances an index; pauses on hover/focus and when motion is reduced.
- *  Picking an item by hand stops it for good, so nobody has to chase it. */
-function useRotation(length: number, intervalMs: number, enabled: boolean) {
-    const [index, setIndex] = useState(0);
-    const [paused, setPaused] = useState(false);
-    const [picked, setPicked] = useState(false);
-
-    useEffect(() => {
-        if (!enabled || paused || picked || length < 2) return;
-        const id = window.setTimeout(() => setIndex((i) => (i + 1) % length), intervalMs);
-        return () => window.clearTimeout(id);
-    }, [enabled, paused, picked, length, intervalMs, index]);
-
-    const pauseHandlers = {
-        onMouseEnter: () => setPaused(true),
-        onMouseLeave: () => setPaused(false),
-        onFocus: () => setPaused(true),
-        onBlur: () => setPaused(false),
-    };
-
-    const pick = (next: number) => {
-        setIndex(next);
-        setPicked(true);
-    };
-
-    return { index, pick, pauseHandlers };
-}
-
-function Dots({
-    count,
-    active,
-    onSelect,
-    label,
-    tone,
-}: {
-    count: number;
-    active: number;
-    onSelect: (index: number) => void;
-    label: string;
-    tone: "dark" | "light";
-}) {
-    const on = tone === "dark" ? "bg-gray-900" : "bg-white";
-    const off = tone === "dark" ? "bg-gray-900/30" : "bg-white/40";
-
-    return (
-        <div className="flex items-center" role="group" aria-label={label}>
-            {Array.from({ length: count }, (_, i) => (
-                <button
-                    key={i}
-                    type="button"
-                    onClick={() => onSelect(i)}
-                    aria-label={`Show ${i + 1} of ${count}`}
-                    aria-current={i === active}
-                    className="group/dot grid h-11 min-w-8 place-items-center px-1.5"
-                >
-                    <span
-                        className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ${
-                            i === active ? `w-5 ${on}` : `w-1.5 ${off}`
-                        }`}
-                    />
-                </button>
-            ))}
-        </div>
-    );
-}
 
 /** Concave corner that rounds the main panel into the headline card. */
 const InverseCorner = ({ className }: { className: string }) => (
@@ -120,27 +28,6 @@ interface HeroBentoProps {
 }
 
 export function HeroBento({ onContact }: HeroBentoProps) {
-    const prefersReducedMotion = usePrefersReducedMotion();
-    const stat = useRotation(stats.length, 4200, !prefersReducedMotion);
-    const feature = useRotation(features.length, 7000, !prefersReducedMotion);
-    const activeStat = stats[stat.index];
-    const activeFeature = features[feature.index];
-
-    const swap = {
-        initial: { opacity: 0, y: prefersReducedMotion ? 0 : 10, filter: "blur(6px)" },
-        animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-        exit: { opacity: 0, y: prefersReducedMotion ? 0 : -10, filter: "blur(6px)" },
-        transition: { duration: 0.45, ease: EASE_OUT },
-    };
-
-    const scrollToWork = (event: React.MouseEvent<HTMLAnchorElement>) => {
-        event.preventDefault();
-        document.getElementById("work")?.scrollIntoView({
-            behavior: prefersReducedMotion ? "instant" : "smooth",
-            block: "start",
-        });
-    };
-
     return (
         <section
             className="relative flex w-full flex-col gap-3 bg-paper px-3 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:gap-4 md:px-5 md:pb-5 md:pt-4 lg:h-[100svh] lg:min-h-[640px]"
@@ -150,7 +37,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
             {/* Bento */}
             <div className="flex min-h-0 flex-1 flex-col gap-3 md:gap-4 lg:flex-row">
                 {/* Main panel */}
-                <div className="relative h-[74svh] min-h-[540px] lg:h-auto lg:min-h-0 lg:flex-1">
+                <div className="relative h-[66svh] min-h-[500px] lg:h-auto lg:min-h-0 lg:flex-1">
                     <div
                         className="enter-panel absolute inset-0 overflow-hidden"
                         style={{ ...enterAfter(0.1), borderRadius: CORNER_RADIUS }}
@@ -167,7 +54,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                             alt="Portrait of Stefan Thottunkal"
                             loading="eager"
                             decoding="async"
-                            className="absolute inset-0 h-full w-full select-none object-cover object-[50%_18%] lg:left-auto lg:w-auto lg:max-w-none lg:object-contain lg:[mask-image:linear-gradient(to_right,transparent,black_12%)]"
+                            className="absolute inset-0 h-full w-full select-none object-cover object-[50%_42%] lg:left-auto lg:w-auto lg:max-w-none lg:object-contain lg:[mask-image:linear-gradient(to_right,transparent,black_12%)]"
                             draggable={false}
                         />
                         <div
@@ -202,117 +89,73 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                             style={enterAfter(0.4)}
                             className="enter mt-3 max-w-[22rem] text-balance text-base leading-snug text-gray-600 md:text-lg"
                         >
-                            Medical student and Stanford researcher in precision medicine, clinical AI, and global health.
+                            Medical student at Macquarie and researcher at Stanford, in precision medicine, clinical AI, and global health.
                         </p>
                     </div>
                 </div>
 
                 {/* Side column */}
                 <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:flex lg:w-[clamp(220px,31svh,300px)] lg:shrink-0 lg:flex-col">
-                    {/* Stat disc */}
-                    <div
-                        {...stat.pauseHandlers}
+                    {/* Papers disc */}
+                    <Link
+                        to="/research#papers"
                         style={enterAfter(0.2)}
-                        className="enter @container relative isolate flex aspect-square w-full shrink-0 flex-col items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-tan to-tan-deep p-[10%] text-center text-gray-900"
+                        className="enter @container group relative isolate flex aspect-square w-full shrink-0 flex-col items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-tan to-tan-deep text-center text-gray-900 transition-[scale] duration-150 active:scale-[0.99]"
                     >
-                        <AnimatePresence mode="wait" initial={false}>
-                            <motion.div key={stat.index} {...swap} className="flex flex-col items-center">
-                                <span className="font-bold leading-none tracking-[-0.04em] tabular-nums text-[23cqw]">
-                                    {activeStat.value}
-                                </span>
-                                <span className="mt-[4cqw] block min-h-[2.5em] max-w-[78cqw] text-balance font-medium leading-tight text-gray-800 text-[max(14px,6.6cqw)]">
-                                    {activeStat.label}
-                                </span>
-                            </motion.div>
-                        </AnimatePresence>
-                        <div className="mt-[1cqw]">
-                            <Dots
-                                count={stats.length}
-                                active={stat.index}
-                                onSelect={stat.pick}
-                                label="Highlights"
-                                tone="dark"
-                            />
-                        </div>
-                    </div>
+                        <span className="text-[34cqw] font-bold leading-[0.85] tracking-[-0.05em] tabular-nums">
+                            {scholarMetrics.publications}
+                        </span>
+                        <span className="mt-[3cqw] max-w-[72cqw] text-balance text-[max(15px,7cqw)] font-semibold leading-tight">
+                            papers, cited {scholarMetrics.citations} times
+                        </span>
+                        <span className="mt-[2.5cqw] text-[max(13px,5cqw)] leading-tight text-gray-800">
+                            Scholar, {scholarMetrics.verified}
+                        </span>
+                    </Link>
 
-                    {/* Image card */}
-                    <a
-                        href="#work"
-                        onClick={scrollToWork}
+                    {/* GenieRX card, on the helix from its cover */}
+                    <Link
+                        to="/project/pgx-llm-copilot"
                         style={enterAfter(0.3)}
-                        className="enter group relative isolate block aspect-square w-full overflow-hidden rounded-[28px] transition-[scale] duration-150 active:scale-[0.99] lg:aspect-auto lg:min-h-[140px] lg:flex-[1.15]"
+                        className="enter on-ink group relative isolate flex aspect-square w-full flex-col justify-between overflow-hidden rounded-[28px] bg-gray-900 p-4 text-white transition-[scale] duration-150 active:scale-[0.99] md:p-5 lg:aspect-auto lg:min-h-[150px] lg:flex-[1.15]"
                     >
                         <img
-                            src={pgxClinicImage}
+                            src={helix}
                             alt=""
-                            loading="eager"
+                            width={1280}
+                            height={720}
                             decoding="async"
-                            className="absolute inset-0 -z-10 h-full w-full object-cover object-[68%_30%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                            className="absolute inset-x-0 bottom-0 -z-10 h-[40%] w-full object-cover object-[30%_50%] md:h-[52%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                         />
-                        <div
-                            aria-hidden="true"
-                            className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.72),rgb(0_0_0/0.55)_38%,transparent_80%)]"
-                        />
-                        <div className="flex h-full flex-col justify-between p-4 md:p-5">
-                            <div>
-                                <h2 className="text-lg font-bold leading-tight tracking-tight text-white [text-shadow:0_1px_14px_rgba(0,0,0,0.35)] md:text-xl">
-                                    Selected projects
-                                </h2>
-                            </div>
-                            <span className="grid h-11 w-11 place-items-center self-end rounded-full bg-gray-900 text-white transition-[rotate,background-color] duration-300 ease-out group-hover:-rotate-45 group-hover:bg-gray-800">
+                        <span>
+                            <span className="block text-lg font-bold leading-[1.12] tracking-tight md:text-[1.375rem]">
+                                2nd in the US, 7th of 3,500 teams
+                            </span>
+                            <span className="mt-1.5 block text-sm leading-snug text-white/80">
+                                GenieRX<span className="max-md:hidden">, our prescribing AI,</span> in a Harvard competition
+                            </span>
+                        </span>
+                        <span className="hidden h-11 w-11 place-items-center self-end md:grid rounded-full bg-sand text-gray-900 transition-[rotate,background-color] duration-300 ease-out group-hover:-rotate-45 group-hover:bg-white">
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                    </Link>
+
+                    {/* Government work */}
+                    <Link
+                        to="/policy"
+                        style={enterAfter(0.4)}
+                        className="enter on-ink group relative col-span-2 flex flex-col justify-between gap-4 overflow-hidden rounded-[28px] bg-gradient-to-b from-oxblood to-oxblood-deep p-5 text-white transition-[scale] duration-150 active:scale-[0.99] md:col-span-1 md:aspect-square lg:aspect-auto lg:min-h-[180px] lg:flex-1"
+                    >
+                        <span className="text-pretty text-xl font-bold leading-[1.15] tracking-tight md:text-[1.375rem]">
+                            Worked on disability and redress policy for the Australian government
+                        </span>
+                        <span className="flex items-end justify-between gap-4">
+                            <span className="text-sm leading-snug text-white/80">Department of Social Services, <span className="whitespace-nowrap">2021–2022</span></span>
+                            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sand text-gray-900 transition-[rotate,background-color] duration-300 ease-out group-hover:-rotate-45 group-hover:bg-white">
                                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
                             </span>
-                        </div>
-                    </a>
-
-                    {/* Feature card */}
-                    <div
-                        {...feature.pauseHandlers}
-                        style={enterAfter(0.4)}
-                        className="enter on-ink relative col-span-2 flex min-h-[210px] flex-col justify-between overflow-hidden rounded-[28px] p-5 bg-gradient-to-b from-oxblood to-oxblood-deep text-white md:col-span-1 md:aspect-square md:min-h-0 lg:aspect-auto lg:min-h-[180px] lg:flex-1"
-                    >
-                        <AnimatePresence mode="wait" initial={false}>
-                            <motion.a
-                                key={feature.index}
-                                {...swap}
-                                href={activeFeature.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group block rounded-lg"
-                            >
-                                <h2 className="text-xl font-bold leading-[1.18] tracking-tight">
-                                    {activeFeature.title}{" "}
-                                    <span className="whitespace-nowrap">
-                                        {activeFeature.highlight}
-                                    </span>
-                                </h2>
-                                <p className="mt-2 text-sm text-white/80">{activeFeature.source}</p>
-                            </motion.a>
-                        </AnimatePresence>
-
-                        <div className="mt-4 flex items-center justify-between">
-                            <Dots
-                                count={features.length}
-                                active={feature.index}
-                                onSelect={feature.pick}
-                                label="Featured"
-                                tone="light"
-                            />
-                            <a
-                                href={activeFeature.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`Open: ${activeFeature.title} ${activeFeature.highlight}`}
-                                className="group grid h-11 w-11 place-items-center rounded-full bg-sand text-gray-900 transition-[scale,background-color] duration-200 hover:bg-white active:scale-[0.95]"
-                            >
-                                <ArrowUpRight
-                                    className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                                    aria-hidden="true"
-                                />
-                            </a>
-                        </div>
-                    </div>
+                        </span>
+                    </Link>
                 </div>
             </div>
         </section>
