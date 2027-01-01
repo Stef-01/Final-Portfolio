@@ -166,7 +166,7 @@ export const industryRoles: Role[] = [
     tags: ["Partnerships", "Strategy", "Health Misinformation"],
     part: "team",
     share: "One of the team",
-    ownership: "Partnerships and strategy are my side of it. I share the medical consensus work with the technical team.",
+    ownership: "I do the partnerships and strategy. The medical consensus work I share with the technical team.",
     featured: true,
   },
   {
@@ -186,7 +186,7 @@ export const industryRoles: Role[] = [
     tags: ["Consumer AI", "Product", "Vision"],
     part: "own",
     share: "My own project",
-    ownership: "All of it is mine so far: the product, the AI design, the restaurant side, and the business model.",
+    ownership: "I've done all of it so far, from the product and the AI to the restaurant side and the business model.",
     link: "/project/casa",
     featured: true,
   },
@@ -250,7 +250,7 @@ export const industryRoles: Role[] = [
     tags: ["Consulting", "Readmissions", "Health Systems"],
     part: "team",
     share: "One of a student team",
-    ownership: "I was one of a student team working for Quality in Hospital Medicine, in the Department of Medicine.",
+    ownership: "There was a team of us, all students, and we worked for Quality in Hospital Medicine in the Department of Medicine.",
   },
   {
     id: "aetherai-healthrex",
@@ -260,7 +260,7 @@ export const industryRoles: Role[] = [
     location: "USA",
     summary: "Could a clinical AI tool work as a business? I led the student team that looked into it.",
     detail:
-      "I led a student project with Aether AI and Stanford HealthREx on whether a clinical AI tool could work commercially. It covered what clinicians need from the tool, how to position it, and the regulatory questions it would face.",
+      "This was with Aether AI and Stanford HealthREx. My student team looked at whether a clinical AI tool could work as a business. We asked what clinicians need from it, how to position it, and which rules it would have to meet.",
     deliverables: [
       "What clinicians need from it",
       "Commercial strategy and positioning",
@@ -279,7 +279,7 @@ export const industryRoles: Role[] = [
     location: "USA",
     summary: "A camera and AI that check the eye for damage from diabetes. My student team worked out how hospitals and clinics would run it.",
     detail:
-      "Healthcare from the Eye (HFTE) uses imaging and AI to read signs of health from the eye, which is called oculomics. I led a student team, with Stanford Medicine and Microsoft, that worked out how it would run in real health systems, from workflow to reimbursement.",
+      "You can read signs of health from a picture of the eye, and that's called oculomics. Healthcare from the Eye (HFTE) does it with AI. I led a student team, with Stanford Medicine and Microsoft, and we worked out how it would run in a real clinic and who would pay for it.",
     deliverables: [
       "Operations analysis",
       "Coordinating the student team",

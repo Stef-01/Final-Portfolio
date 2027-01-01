@@ -3,6 +3,9 @@
 Personal portfolio site spanning research, policy, and industry work in
 digital health, precision medicine, clinical AI, and global health.
 
+The live site is at [drstefan.com.au](https://drstefan.com.au). To see every role
+and who did what, start at [Experience](https://drstefan.com.au/experience).
+
 ## Tech stack
 
 - **Framework:** [React 18](https://react.dev/)
