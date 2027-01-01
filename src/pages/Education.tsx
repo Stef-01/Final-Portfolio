@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { projectLabel } from "../lib/projectLabel";
 import { PageDrawing, PageIntro, PageShell } from "../components/PageShell";
 import teachingCover from "../assets/covers/teaching.svg";
+import { SkillLinks } from "../components/SkillLinks";
 import { RoleCard } from "../components/RoleCard";
 import { TeachingSection } from "../components/TeachingSection";
 import { educationRoles } from "../types/roles";
@@ -41,7 +42,7 @@ export function Education(): JSX.Element {
       <PageIntro
         title="Teaching research, nutrition, and startups"
         picture={<PageDrawing src={teachingCover} />}
-        description="At Stanford, at the Australian National University, and at a founders' bootcamp in Nigeria."
+        description="I've taught at Stanford, at the Australian National University, and at a bootcamp for founders in Nigeria."
       />
 
       <section className="px-3 pt-16 md:px-8 md:pt-24">
@@ -93,6 +94,8 @@ export function Education(): JSX.Element {
           </button>
         </div>
       </div>
+
+      <SkillLinks ids={["teaching", "epidemiology"]} />
     </PageShell>
   );
 }

@@ -2,10 +2,11 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { googleScholarUrl, publications, researchPipeline, scholarMetrics } from "../types/publications";
 import type { Publication } from "../types/publications";
+import { conferenceTalks, invitedTalks } from "../types/talks";
 import { Authors } from "./Authors";
 import { PaperFigure } from "./PaperFigure";
 
-const citations = (count: number) => `${count} ${count === 1 ? "citation" : "citations"}`;
+const citations = (count?: number) => count !== undefined && `${count} ${count === 1 ? "citation" : "citations"}`;
 
 const Paper = ({ paper }: { paper: Publication }) => (
     <li className="grid gap-x-8 gap-y-1 border-t border-gray-200 py-7 first:border-t-0 md:grid-cols-[4.5rem_1fr] md:py-9 lg:grid-cols-[4.5rem_1fr_20rem]">
@@ -54,7 +55,7 @@ export const PapersSection = () => (
     <section id="papers" className="scroll-mt-6 px-3 pt-16 md:px-8 md:pt-24">
         <div className="mx-auto max-w-6xl">
             <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2 px-1 md:px-0">
-                <h2 className="t-h1 font-bold text-gray-900">Peer-reviewed papers</h2>
+                <h2 className="t-h1 font-bold text-gray-900">Papers</h2>
                 <a
                     href={googleScholarUrl}
                     target="_blank"
@@ -104,7 +105,7 @@ export const PapersSection = () => (
                     <p className="mt-5 text-gray-700">
                         I've also given{" "}
                         <Link to="/presentations" className="text-link py-3 font-semibold text-gray-900">
-                            nine talks and posters
+                            {conferenceTalks.length + invitedTalks.length} talks and posters
                         </Link>{" "}
                         on this work.
                     </p>

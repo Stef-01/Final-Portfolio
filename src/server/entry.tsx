@@ -3,7 +3,8 @@ import { Writable } from "node:stream";
 import { renderToPipeableStream } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
 import { App } from "../App";
-import { notFound, pages, projectMeta, SITE, writeupMeta } from "../lib/pageMeta";
+import { notFound, pages, projectMeta, SITE, skillMeta, writeupMeta } from "../lib/pageMeta";
+import { skills } from "../types/experience";
 import { projects } from "../types/project";
 import type { Project } from "../types/project";
 import { llmsFullTxt, llmsTxt } from "./fullText";
@@ -31,6 +32,7 @@ const modules: Record<string, string> = {
     "/presentations": "src/pages/Presentations.tsx",
     "/bio": "src/pages/Resume.tsx",
     "/cv": "src/pages/Cv.tsx",
+    "/experience": "src/pages/Experience.tsx",
 };
 
 const render = (path: string) =>
@@ -62,8 +64,14 @@ const shareImage = (project: Project) => ({
 });
 
 const pagesWithDrawings = ["/research", "/policy", "/education", "/presentations"];
+const experienceImage = {
+    url: `${SITE}/og/experience.jpg`,
+    alt: "Eight skills, each with a row of dots for the work behind it",
+};
 const pageImage = (path: string, title: string) =>
-    pagesWithDrawings.includes(path)
+    path === "/experience"
+        ? experienceImage
+        : pagesWithDrawings.includes(path)
         ? { url: `${SITE}/og${path}.jpg`, alt: `Drawing for the ${title.split(" | ")[0].toLowerCase()} page` }
         : undefined;
 
@@ -77,6 +85,18 @@ export const prerender = async (): Promise<{ pages: PrerenderedPage[]; notFound:
         data: structuredData(path, meta),
         html: await render(path),
     }));
+    const skillPages = skills.map(async (skill) => {
+        const path = `/experience/${skill.id}`;
+        const meta = skillMeta(skill);
+        return {
+            path,
+            module: "src/pages/SkillDetail.tsx",
+            ...meta,
+            image: experienceImage,
+            data: structuredData(path, meta, { skill }),
+            html: await render(path),
+        };
+    });
     const projectPages = projects.map(async (project) => {
         const path = `/project/${project.id}`;
         const meta = projectMeta(project);
@@ -103,7 +123,7 @@ export const prerender = async (): Promise<{ pages: PrerenderedPage[]; notFound:
     });
 
     return {
-        pages: await Promise.all([...listed, ...projectPages, ...writeupPages]),
+        pages: await Promise.all([...listed, ...skillPages, ...projectPages, ...writeupPages]),
         notFound: { path: "/404", module: "", ...notFound, data: {}, html: await render("/404") },
     };
 };

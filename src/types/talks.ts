@@ -14,6 +14,15 @@ export interface Talk {
 
 export const conferenceTalks: Talk[] = [
     {
+        title: "1st International Online Conference on Personalized Medicine",
+        role: "I presented. It was picked for an oral talk",
+        topic: "Comparing LLM Output to Physician Notes for Pharmacogenomics",
+        collaborators:
+            "Thottunkal S., Larghero G. D., Spahn C., Wang B., Rohatgi N., Lopez I., Hong J., Khandelwal A., Veeravagu A., Palaniappan L.",
+        location: "Online",
+        date: "2025",
+    },
+    {
         title: "TETHICON",
         venue: "Stanford McCoy Family Center for Ethics in Society",
         role: "I co-presented",
@@ -86,7 +95,7 @@ export const invitedTalks: Talk[] = [
         file: "CARE_Lung_Cancer_PGx_Presentation.pdf",
     },
     {
-        title: "QUAD Fellowship Summit",
+        title: "Quad Fellowship Summit",
         topic: "Repurposing ML Topic-Modelling Techniques from Counterterrorism for Infectious-Disease Surveillance",
         collaborators: "Thottunkal S., Vigil B., Matsumoto S.",
         date: "2025",

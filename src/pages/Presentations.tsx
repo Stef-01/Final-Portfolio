@@ -19,7 +19,7 @@ const fileUrl = (talk: Talk) => (talk.file ? talkFiles[`../assets/talks/${talk.f
 const TalkSection = ({ title, talks }: { title: string; talks: Talk[] }) => (
     <section className="px-4 pt-20 md:px-8 md:pt-28">
         <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
-            <h2 className="t-h2 self-start font-bold text-gray-900 lg:sticky lg:top-10">{title}</h2>
+            <h2 className="t-h2 self-start font-bold text-gray-900 lg:sticky lg:top-20">{title}</h2>
 
             <ul className="divide-y divide-gray-300 border-y border-gray-300">
                 {talks.map((talk) => {

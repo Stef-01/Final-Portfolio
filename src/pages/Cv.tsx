@@ -1,13 +1,14 @@
 import { Fragment } from "react";
 import type { ReactNode } from "react";
-import { Printer } from "lucide-react";
+import { ArrowRight, Printer } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Authors } from "../components/Authors";
 import { PageShell } from "../components/PageShell";
 import { EMAIL, LINKEDIN_URL, ORCID_URL, SCHOLAR_URL, STANFORD_PROFILE_URL, UPDATED } from "../lib/contact";
 import { SITE } from "../lib/pageMeta";
 import { awards, education, press } from "../types/bio";
 import { publications, researchPipeline, scholarMetrics } from "../types/publications";
-import { educationRoles, industryRoles, policyRoles, researchRoles } from "../types/roles";
+import { communityRoles, educationRoles, industryRoles, policyRoles, projectRoles, researchRoles } from "../types/roles";
 import type { Role } from "../types/roles";
 import { conferenceTalks, invitedTalks } from "../types/talks";
 import { programs } from "../types/timeline";
@@ -30,10 +31,13 @@ const Entry = ({ title, place, when, children }: { title: string; place?: string
     </li>
 );
 
+/** Work I led or shared says so first. My own work speaks for itself. */
+const shared = (role: Role) => (role.part === "led" || role.part === "team") && !communityRoles.includes(role);
+
 const roles = (list: Role[]) =>
     list.map((role) => (
         <Entry key={role.id} title={role.title} place={role.organization} when={role.period}>
-            {role.deliverables.join(". ")}.
+            {[...(shared(role) ? [role.share] : []), ...role.deliverables].join(". ")}.
         </Entry>
     ));
 
@@ -58,7 +62,8 @@ export function Cv(): JSX.Element {
                             <h1 className="t-h1 font-bold text-gray-900">Stefan Thottunkal</h1>
                             <p className="mt-3 max-w-[52ch] text-lg leading-snug text-gray-700">
                                 Medical student at Macquarie University and researcher at Stanford, in precision medicine,
-                                clinical AI, and global health.
+                                clinical AI, and global health. I've also led teams on health products, and I was a policy
+                                officer in the Australian government.
                             </p>
                             <ul className="mt-4 flex flex-wrap gap-x-5 text-gray-600">
                                 {contacts.map((contact) => (
@@ -73,10 +78,16 @@ export function Cv(): JSX.Element {
                                 ))}
                             </ul>
                         </div>
-                        <button type="button" onClick={() => window.print()} className="btn btn-ink print:hidden">
-                            <Printer className="h-4 w-4" aria-hidden="true" />
-                            Print or save as PDF
-                        </button>
+                        <div className="flex flex-wrap gap-2.5 print:hidden">
+                            <button type="button" onClick={() => window.print()} className="btn btn-ink">
+                                <Printer className="h-4 w-4" aria-hidden="true" />
+                                Print or save as PDF
+                            </button>
+                            <Link to="/experience" className="btn btn-white">
+                                Skills and roles in detail
+                                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            </Link>
+                        </div>
                     </header>
 
                     <Section title="Education">
@@ -96,7 +107,7 @@ export function Cv(): JSX.Element {
 
                     <Section title="Papers">
                         <li className="text-gray-600">
-                            {scholarMetrics.publications} peer-reviewed papers, {scholarMetrics.citations} citations, h-index{" "}
+                            {publications.length} papers in peer-reviewed journals, {scholarMetrics.citations} citations, h-index{" "}
                             {scholarMetrics.hIndex} (Google Scholar, {scholarMetrics.verified})
                         </li>
                         {publications.map((paper) => (
@@ -117,8 +128,9 @@ export function Cv(): JSX.Element {
                     </Section>
 
                     <Section title="Policy">{roles(policyRoles)}</Section>
-                    <Section title="Industry">{roles(industryRoles)}</Section>
+                    <Section title="Industry">{roles([...industryRoles.filter((role) => role.id !== "microsoft-hfte-industry"), ...projectRoles])}</Section>
                     <Section title="Teaching">{roles(educationRoles)}</Section>
+                    <Section title="Community">{roles(communityRoles)}</Section>
 
                     <Section title="Talks">
                         {[...invitedTalks, ...conferenceTalks].map((talk) => (

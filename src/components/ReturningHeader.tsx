@@ -48,12 +48,13 @@ export const ReturningHeader = ({ onContact }: { onContact: () => void }) => {
                     </Link>
                     <NavPill
                         label="Quick menu"
+                        tight
                         className="flex min-w-0 flex-1 items-center rounded-full bg-sand p-1 md:flex-none md:gap-0.5"
                     />
                     <button
                         type="button"
                         onClick={onContact}
-                        className="btn btn-ink max-md:w-11 max-md:shrink-0 max-md:px-0 max-[359px]:hidden"
+                        className="btn btn-ink max-md:w-11 max-md:shrink-0 max-md:justify-center max-md:gap-0 max-md:px-0 max-[359px]:hidden"
                     >
                         <Mail className="h-4 w-4 md:hidden" aria-hidden="true" />
                         <span className="max-md:sr-only">Contact</span>

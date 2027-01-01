@@ -1,6 +1,8 @@
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PageIntro, PageShell } from "../components/PageShell";
 import { RolesGrid } from "../components/RolesGrid";
+import { SkillLinks } from "../components/SkillLinks";
 import { WorkCard } from "../components/WorkCard";
 import { projects } from "../types/project";
 import { industryRoles } from "../types/roles";
@@ -41,7 +43,12 @@ export function Industry() {
             ))}
           </ul>
         }
-      />
+      >
+        <Link to="/experience/product-management" className="btn btn-ink mt-7">
+          Product work in detail
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </PageIntro>
 
       <RolesGrid
         roles={industryRoles}
@@ -62,6 +69,8 @@ export function Industry() {
           </ul>
         </div>
       </section>
+
+      <SkillLinks ids={["product-management", "strategy-consulting", "medical-devices"]} />
     </PageShell>
   );
 }

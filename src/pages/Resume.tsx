@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight, ChevronDown, FileText, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, FileText, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import headshot from "../assets/stefan-headshot.webp";
 import { PageIntro, PageShell } from "../components/PageShell";
@@ -19,7 +19,7 @@ const Row = ({ when, children }: { when: string; children: ReactNode }) => (
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-x-16">
-    <h2 className="t-h2 self-start font-bold text-gray-900 lg:row-span-2 lg:sticky lg:top-10 lg:pt-6">{title}</h2>
+    <h2 className="t-h2 self-start font-bold text-gray-900 lg:row-span-2 lg:sticky lg:top-20 lg:pt-6">{title}</h2>
     {children}
   </section>
 );
@@ -47,6 +47,10 @@ export function Resume(): JSX.Element {
           <Link to="/cv" className="btn btn-ink">
             <FileText className="h-4 w-4" aria-hidden="true" />
             See my CV
+          </Link>
+          <Link to="/experience" className="btn btn-white">
+            Skills and roles
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <a href={`mailto:${EMAIL}`} className="btn btn-white">
             <Mail className="h-4 w-4" aria-hidden="true" />
@@ -122,7 +126,15 @@ export function Resume(): JSX.Element {
             <ul className={rows}>
               {awards.map((award) => (
                 <Row key={award.title} when={award.period}>
-                  <h3 className="text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900">{award.title}</h3>
+                  <h3 className="text-xl font-bold leading-tight tracking-[-0.02em] text-gray-900">
+                    {award.url ? (
+                      <a href={award.url} target="_blank" rel="noreferrer" className="text-link">
+                        {award.title}
+                      </a>
+                    ) : (
+                      award.title
+                    )}
+                  </h3>
                   {award.detail && (
                     <p className="mt-1.5 max-w-[62ch] leading-relaxed text-gray-700">{award.detail}</p>
                   )}

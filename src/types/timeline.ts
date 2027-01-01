@@ -24,7 +24,7 @@ export const chapters: TimelineChapter[] = [
         degree: "M.S. in Community Health and Prevention Research",
         period: "2025–2026",
         logo: imgStanfordUniversityLogo,
-        text: "GPA 4.075/4.3. A QUAD Fellowship brought me here.",
+        text: "GPA 4.075/4.3. A Quad Fellowship brought me here.",
         along: [
             {
                 title: "Biodesign for Digital Health",
@@ -66,11 +66,6 @@ export const chapters: TimelineChapter[] = [
                 title: "Australian National Internships Program",
                 period: "2021",
                 detail: "I interned at the Parliament of Australia, in the Parliamentary Library's Social Policy Division, and wrote recommendations for the recovery after COVID.",
-            },
-            {
-                title: "180 Degrees Consulting",
-                period: "2022",
-                detail: "I advised a large education nonprofit on its financial strategy.",
             },
         ],
     },

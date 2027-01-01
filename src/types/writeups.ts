@@ -155,14 +155,14 @@ export const writeups: Record<string, WriteupSection[]> = {
         {
             title: "The research behind it",
             body: [
-                "GenieRX draws on research at Stanford into prescribing with CPIC guidelines. In 2025 I was first author on a paper in the Journal of Personalized Medicine about what clinicians run into when they use it. The gene test reports are too long and can miss genes that matter, and they aren't linked to the health record. We said what to fix first: shorter reports, an alert at the moment you prescribe, and a way for clinics to get paid for it. My master's thesis is on AI for gene-guided prescribing, and Prof. Palaniappan is my advisor.",
-                "I gave three talks on this in 2025: grand rounds at the Stanford Prevention Research Center, a CPIC webinar for junior investigators, and a panel at the Stanford CARE Lung Cancer Summit on using pharmacogenomics to manage medications in cancer care.",
+                "GenieRX draws on research at Stanford into prescribing with CPIC guidelines. In 2025 I was first author on a paper in the Journal of Personalized Medicine about what clinicians run into when they use it. The gene test reports are too long and can miss genes that matter, and they aren't linked to the health record. We said what to fix first: shorter reports, an alert at the moment you prescribe, and a way for clinics to get paid for it. My master's thesis was on AI for gene-guided prescribing, and Prof. Palaniappan was my advisor.",
+                "I gave four talks on this in 2025: grand rounds at the Stanford Prevention Research Center, a CPIC webinar for junior investigators, a talk at an online conference on personalized medicine, and a panel at the Stanford CARE Lung Cancer Summit on using pharmacogenomics to manage medications in cancer care.",
             ],
         },
         {
             title: "How well a language model does",
             body: [
-                "We've tested the idea at Stanford, in a 2025 paper for an online conference on personalized medicine. We ran GPT-4.5 in Stanford's SecureGPT, gave it the CPIC guidelines to look things up in, and had it write consult notes for made-up patients. An expert wrote a note for each of the same patients, so we had something to compare with.",
+                "We've tested the idea at Stanford, in a 2025 paper for an online conference on personalized medicine. I was first of ten authors. We ran GPT-4.5 in Stanford's SecureGPT, gave it the CPIC guidelines to look things up in, and had it write consult notes for made-up patients. An expert wrote a note for each of the same patients, so we had something to compare with.",
                 "People scored the model's notes 0.91 on average. We had another language model score them as well, and it was tougher and gave them 0.71. It couldn't account for other drugs changing how your genes behave, which is called phenoconversion, and it had trouble when a drug depends on more than one gene. We're now working with real patient data and writing it up for a journal.",
             ],
         },

@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import headshot from "../assets/stefan-headshot.webp";
 import helix from "../assets/covers/pgx.svg";
-import { scholarMetrics } from "../types/publications";
+import { publications, scholarMetrics } from "../types/publications";
 import { SiteHeader } from "./SiteHeader";
 import { enterAfter } from "../lib/motion";
 
@@ -80,11 +80,11 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                         />
                     </div>
 
-                    <div className="relative z-10 rounded-bl-[28px] bg-white px-6 pb-6 pt-5 md:absolute md:bottom-0 md:left-0 md:max-w-[34rem] md:rounded-tr-[28px] md:p-8">
+                    <div className="relative z-10 rounded-bl-[28px] bg-white px-6 pb-6 pt-5 md:absolute md:bottom-0 md:left-0 md:max-w-[34rem] md:rounded-tr-[28px] md:p-8 lg:max-xl:p-6">
                         <InverseCorner className="bottom-full left-0" />
                         <InverseCorner className="bottom-0 left-full" />
 
-                        <h1 className="text-[clamp(2.75rem,1.5rem+3.8vw,5rem)] font-bold leading-[0.9] tracking-[-0.04em] text-gray-900">
+                        <h1 className="text-[clamp(2.75rem,1.5rem+3.8vw,5rem)] font-bold lg:max-xl:text-[3rem] leading-[0.9] tracking-[-0.04em] text-gray-900">
                             {["Stefan", "Thottunkal"].map((line, i) => (
                                 <span key={line} className="block overflow-hidden pb-[0.06em]">
                                     <span className="enter-word block" style={enterAfter(0.2 + i * 0.09)}>
@@ -96,10 +96,20 @@ export function HeroBento({ onContact }: HeroBentoProps) {
 
                         <p
                             style={enterAfter(0.4)}
-                            className="enter mt-3 text-balance leading-snug text-gray-600 md:max-w-[22rem] md:text-lg"
+                            className="enter mt-3 text-balance leading-snug text-gray-600 md:max-w-[22rem] md:text-lg lg:max-xl:max-w-[19rem] lg:max-xl:text-base"
                         >
                             Medical student and Stanford researcher. I work on AI that helps doctors prescribe by your genes,
                             and with health startups.
+                        </p>
+                        <p style={enterAfter(0.48)} className="enter mt-2 flex gap-x-6 font-semibold text-gray-900">
+                            {[
+                                { to: "/cv", label: "See my CV" },
+                                { to: "/experience", label: "What I can do" },
+                            ].map(({ to, label }) => (
+                                <Link key={to} to={to} className="text-link inline-flex min-h-11 items-center">
+                                    {label}
+                                </Link>
+                            ))}
                         </p>
                     </div>
                 </div>
@@ -113,7 +123,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                         className={`${TILE} @container aspect-square items-center justify-center rounded-full bg-gradient-to-br from-tan to-tan-deep text-center text-gray-900 squat:aspect-auto squat:flex-1 squat:rounded-[28px]`}
                     >
                         <span className="text-[34cqw] font-bold leading-[0.85] tracking-[-0.05em] squat:text-[4rem]">
-                            {scholarMetrics.publications}
+                            {publications.length}
                         </span>
                         <span className="mt-[3cqw] max-w-[72cqw] text-balance text-[max(15px,7cqw)] font-semibold leading-tight squat:max-w-none">
                             papers, cited {scholarMetrics.citations} times
@@ -145,7 +155,7 @@ export function HeroBento({ onContact }: HeroBentoProps) {
                                 className="absolute inset-0 h-full w-full object-cover object-[30%_50%] transition-transform duration-500 ease-out group-hover:scale-[1.03] short:hidden"
                             />
                         </span>
-                        <TileArrow className="absolute bottom-4 right-4 hidden md:bottom-5 md:right-5 md:grid" />
+                        <TileArrow className="absolute bottom-4 right-4 hidden md:bottom-5 md:right-5 md:grid lg:[@media(max-height:690px)]:hidden" />
                     </Link>
 
                     {/* Government work */}

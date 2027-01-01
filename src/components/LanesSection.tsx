@@ -1,12 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { scholarMetrics } from "../types/publications";
+import { publications } from "../types/publications";
 
 const lanes = [
   {
     to: "/research",
     title: "Research",
-    text: `${scholarMetrics.publications} papers, from gene-guided prescribing to Indigenous health.`,
+    text: `${publications.length} papers, from gene-guided prescribing to Indigenous health.`,
   },
   {
     to: "/policy",
@@ -22,6 +22,11 @@ const lanes = [
     to: "/education",
     title: "Teaching",
     text: "From PhD research methods to a bootcamp for founders.",
+  },
+  {
+    to: "/experience",
+    title: "Experience",
+    text: "Every role and skill, and which parts I led.",
   },
 ];
 

@@ -7,11 +7,11 @@ export interface Subject {
 export const subjects: Subject[] = [
     {
         name: "Pharmacogenomics and clinical AI",
-        record: "In 2025 I was first author on a paper in the Journal of Personalized Medicine on what clinicians run into when they prescribe with a patient's genes in mind. My Stanford master's thesis is on AI for gene-guided prescribing. I also led the team behind GenieRX, an AI assistant for it that came 2nd in the US and 7th of 3,500 teams at Harvard's Health Systems Innovation Lab. I've spoken about the work at Stanford Prevention Research Center Grand Rounds, in a CPIC webinar, and at the Stanford CARE Lung Cancer Summit.",
+        record: "In 2025 I was first author on a paper in the Journal of Personalized Medicine on what clinicians run into when they prescribe with a patient's genes in mind. My Stanford master's thesis was on AI for gene-guided prescribing. I also led the team behind GenieRX, an AI assistant for it that came 2nd in the US and 7th of 3,500 teams at Harvard's Health Systems Innovation Lab. I've spoken about the work at Stanford Prevention Research Center Grand Rounds, in a CPIC webinar, at the Stanford CARE Lung Cancer Summit, and at an online conference on personalized medicine.",
     },
     {
         name: "Precision oncology",
-        record: "I annotate tumor burden in EGFR-mutated lung cancer for Prof. Summer Han's machine-learning group at Stanford. I'm also a co-author on a 2026 paper in JCO Precision Oncology on how the amount of tumor a patient starts with helps predict survival on EGFR-targeted drugs.",
+        record: "Prof. Summer Han's group at Stanford uses machine learning on lung cancer, and I mark up how much tumor each patient has. I'm a co-author on our 2026 paper in JCO Precision Oncology. It's about patients with an EGFR mutation, and how the amount of tumor they start with helps predict how long they live on drugs that target it.",
     },
     {
         name: "AI diagnostics and oculomics",
@@ -19,11 +19,11 @@ export const subjects: Subject[] = [
     },
     {
         name: "Medical device regulation",
-        record: "I'm the sole author of a 2025 paper in the Journal of Regulatory Science on the EU's Medical Device Regulation of 2017. It asks what stricter rules do to innovation and to fair access, and what the FDA could take from that.",
+        record: "In 2017 the EU made its rules for medical devices stricter. I wrote a paper on what that did to innovation and to fair access, and what the FDA could take from it. It came out in the Journal of Regulatory Science in 2025, and I'm the only author.",
     },
     {
         name: "Precision nutrition",
-        record: "I'm the lead research coordinator for NOURISH at the Stanford Prevention Research Center, and I'm writing its teaching-kitchen paper as lead author. I also write the nutrition curriculum it uses for residents, mentor master's students whose theses build on its continuous glucose monitoring study, and coded its Meal Pairer. On my own I founded Casa, a cooking app, and built SWAAD, a meal planner for Indian vegetarian families managing diabetes.",
+        record: "I'm the lead research coordinator for NOURISH at the Stanford Prevention Research Center, and I'm writing its teaching-kitchen paper as lead author. I also lead the work on a curriculum that teaches family medicine residents to talk to patients about food, mentor master's students whose theses build on its continuous glucose monitoring study, and coded its Meal Pairer. I also founded Casa, a cooking app, and led SWAAD, a meal planner for Indian vegetarian families managing diabetes.",
     },
     {
         name: "Indigenous health and implementation science",
@@ -43,7 +43,7 @@ export const subjects: Subject[] = [
     },
     {
         name: "Biosecurity",
-        record: "I have a manuscript under submission on AI-enabled synthetic bioweapons and nucleic-acid screening. In 2025 I co-presented on detecting AI-engineered biothreats at TETHICON at Stanford, and I spoke at the QUAD Fellowship Summit on using topic modeling from counterterrorism to watch for infectious disease.",
+        record: "I'm the sole author of a 2026 paper in Global Biosecurity on AI, viral weapons, and the checks that companies should run before they sell anyone DNA. In 2025 I co-presented on detecting AI-engineered biothreats at TETHICON at Stanford, and I spoke at the Quad Fellowship Summit on using topic modeling from counterterrorism to watch for infectious disease.",
     },
     {
         name: "Health ventures",

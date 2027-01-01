@@ -2,8 +2,12 @@ import { EMAIL, LINKEDIN_URL, ORCID_URL, SCHOLAR_URL, STANFORD_PROFILE_URL } fro
 import { NAME, SITE } from "../lib/pageMeta";
 import type { PageMeta } from "../lib/pageMeta";
 import { awards, education, expertise, press, thirdPersonBio } from "../types/bio";
+import { partLabel, skills } from "../types/experience";
+import type { Skill } from "../types/experience";
 import type { Project } from "../types/project";
 import { publications } from "../types/publications";
+import { roleGroups } from "../types/roles";
+import type { Role } from "../types/roles";
 import { writeups } from "../types/writeups";
 import { conferenceTalks, invitedTalks } from "../types/talks";
 
@@ -21,7 +25,7 @@ const person = {
     url: `${SITE}/`,
     image: `${SITE}/og-image.jpg`,
     email: `mailto:${EMAIL}`,
-    jobTitle: "Medical student and researcher",
+    jobTitle: ["Medical student", "Lead research coordinator", "Partnerships and strategy officer"],
     description: thirdPersonBio[0],
     affiliation: ["Stanford University", "Macquarie University"].map((name) => ({
         "@type": "CollegeOrUniversity",
@@ -31,7 +35,10 @@ const person = {
         .filter((name) => name !== "Macquarie University")
         .map((name) => ({ "@type": "CollegeOrUniversity", name })),
     award: awards.map((award) => `${award.title}, ${award.period}`),
-    knowsAbout: expertise,
+    knowsAbout: [
+        ...expertise,
+        ...skills.map((skill) => ({ "@type": "Thing", name: skill.name, url: `${SITE}/experience/${skill.id}` })),
+    ],
     subjectOf: press.map((item) => ({
         "@type": "NewsArticle",
         headline: item.title,
@@ -39,6 +46,37 @@ const person = {
         publisher: { "@type": "Organization", name: item.outlet },
     })),
     sameAs: [STANFORD_PROFILE_URL, ORCID_URL, SCHOLAR_URL, LINKEDIN_URL],
+};
+
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "Apr – Dec 2025" as 2025-04 and 2025-12. "Ongoing" has no dates, so it gives none. */
+const dates = (period: string) => {
+    const ends = period.split(" – ");
+    const year = (text = "") => /\d{4}/.exec(text)?.[0];
+    const iso = (text: string, fallback?: string) => {
+        const found = year(text) ?? fallback;
+        const month = months.findIndex((name) => text.startsWith(name)) + 1;
+        return found && (month ? `${found}-${String(month).padStart(2, "0")}` : found);
+    };
+    const startDate = iso(ends[0], year(ends[1]));
+    const endDate = ends[1] === "present" ? undefined : iso(ends[1] ?? ends[0]);
+    return { ...(startDate ? { startDate } : {}), ...(endDate ? { endDate } : {}) };
+};
+
+/** A role and who it was with, the way schema.org writes one with dates on it. */
+const position = (role: Role) => ({
+    "@type": "OrganizationRole",
+    roleName: role.title,
+    ...dates(role.period),
+    description: `${role.share}. ${role.detail}`,
+    affiliation: { "@type": "Organization", name: role.organization },
+});
+
+/** The pages that list every role say so in the data as well. */
+const personWithRoles = {
+    ...person,
+    affiliation: [...person.affiliation, ...roleGroups.flatMap((group) => group.roles).map(position)],
 };
 
 const website = {
@@ -94,17 +132,19 @@ const pageType: Record<string, string> = {
     "/presentations": "CollectionPage",
     "/bio": "ProfilePage",
     "/cv": "ProfilePage",
+    "/experience": "ProfilePage",
 };
 
-interface ProjectPage {
+interface PageSubject {
     project: Project;
     image?: string;
     /** Set for the full write-up, which has its own page. */
     full?: boolean;
+    skill: Skill;
 }
 
 /** The JSON-LD for one page. */
-export const structuredData = (path: string, meta: PageMeta, { project, image, full }: Partial<ProjectPage> = {}) => {
+export const structuredData = (path: string, meta: PageMeta, { project, image, full, skill }: Partial<PageSubject> = {}) => {
     const url = SITE + path;
     const projectUrl = project && `${SITE}/project/${project.id}`;
     const page = {
@@ -114,7 +154,8 @@ export const structuredData = (path: string, meta: PageMeta, { project, image, f
         name: meta.title,
         description: meta.description,
         isPartOf: { "@id": WEBSITE },
-        ...(path === "/bio" || path === "/cv" ? { mainEntity: me } : { about: me }),
+        ...(pageType[path] === "ProfilePage" ? { mainEntity: me } : { about: me }),
+        ...(skill ? { mainEntity: { "@id": `${url}#work` }, keywords: [skill.name, ...skill.jobs, ...skill.methods] } : {}),
         ...(project ? { mainEntity: { "@id": full ? `${url}#article` : `${url}#project` } } : {}),
     };
     const breadcrumbs =
@@ -130,10 +171,32 @@ export const structuredData = (path: string, meta: PageMeta, { project, image, f
                                     { "@type": "ListItem", position: 2, name: project.title, item: projectUrl },
                                     { "@type": "ListItem", position: 3, name: "Full write-up", item: url },
                                 ]
-                              : [{ "@type": "ListItem", position: 2, name: meta.title.split(" | ")[0], item: url }]),
+                              : skill
+                                ? [
+                                      { "@type": "ListItem", position: 2, name: "Experience", item: `${SITE}/experience` },
+                                      { "@type": "ListItem", position: 3, name: skill.name, item: url },
+                                  ]
+                                : [{ "@type": "ListItem", position: 2, name: meta.title.split(" | ")[0], item: url }]),
                       ],
                   },
               ];
+    const record = skill
+        ? [
+              {
+                  "@type": "ItemList",
+                  "@id": `${url}#work`,
+                  name: `${skill.name}: ${NAME}'s work`,
+                  description: `${skill.line} ${skill.level}`,
+                  numberOfItems: skill.tasks.length,
+                  itemListElement: skill.tasks.map((task, index) => ({
+                      "@type": "ListItem",
+                      position: index + 1,
+                      name: task.text,
+                      description: `${partLabel(task.part)}. ${[task.role, task.where, task.when].filter(Boolean).join(", ")}. ${task.detail}`,
+                  })),
+              },
+          ]
+        : [];
     const article =
         project && full
             ? [
@@ -172,12 +235,13 @@ export const structuredData = (path: string, meta: PageMeta, { project, image, f
     return {
         "@context": "https://schema.org",
         "@graph": [
-            person,
+            pageType[path] === "ProfilePage" ? personWithRoles : person,
             website,
             page,
             ...breadcrumbs,
             ...work,
             ...article,
+            ...record,
             ...(path === "/research" ? papers : []),
             ...(path === "/presentations" ? talks : []),
         ],

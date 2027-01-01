@@ -15,7 +15,7 @@ export interface Publication {
   year: number;
   title: string;
   authors: string;
-  authorRole: "First author" | "Co-author" | "Co-author, equal contribution with G. Cyphers";
+  authorRole: "Sole author" | "First author" | "Co-author" | "Co-author, equal contribution with G. Cyphers";
   journal: string;
   /** What it found, in plain words. Checked against the published abstract. */
   summary: string;
@@ -31,14 +31,15 @@ export interface Publication {
   doi?: string;
   documentUrl?: string;
   documentLabel?: string;
-  citations: number;
+  /** Left out when Google Scholar had no count yet. */
+  citations?: number;
 }
 
 export const googleScholarUrl =
   "https://scholar.google.com/citations?user=9Nxhv58AAAAJ&hl=en";
 
+/** From the Google Scholar profile. The number of papers is the list below. */
 export const scholarMetrics = {
-  publications: 10,
   citations: 91,
   hIndex: 3,
   i10Index: 3,
@@ -69,6 +70,21 @@ export const publications: Publication[] = [
     documentUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13086115/",
     documentLabel: "Read full text",
     citations: 1,
+  },
+  {
+    id: "ai-viral-weapons",
+    year: 2026,
+    title:
+      "Artificial Intelligence Enabled Viral Weapons of Mass Destruction, A Critical Perspective on The Current Landscape of Nucleic Screening, AI Agents, and Implementing the National Artificial Intelligence Action Plan",
+    authors: "Thottunkal S.",
+    authorRole: "Sole author",
+    journal: "Global Biosecurity, 8",
+    summary:
+      "AI is making it easier to design a virus, and no enforced rule makes the companies that sell DNA check who's buying. I set out what a screening policy could look like in the US.",
+    kind: "commentary",
+    topic: "Policy & systems",
+    paperUrl: "https://doi.org/10.31646/gbio.376",
+    doi: "10.31646/gbio.376",
   },
   {
     id: "pharmacogenomics-clinicians",
@@ -116,7 +132,7 @@ export const publications: Publication[] = [
     title:
       "Regulatory Stringency and Impacts on Equity and Innovation in Medical Devices: Insights from the EU MDR 2017 and Considerations for the FDA",
     authors: "Thottunkal S.",
-    authorRole: "First author",
+    authorRole: "Sole author",
     journal: "Journal of Regulatory Science, 13(1)",
     summary:
       "Uses the EU's medical device rules to ask how regulators can protect patients without holding back innovation or fair access.",
@@ -228,7 +244,7 @@ export const publications: Publication[] = [
     title:
       "Perceptions of, Factors Underlying, and Reasons for E-Cigarette Use Among Australia’s Young Adults",
     authors: "Thottunkal S.",
-    authorRole: "First author",
+    authorRole: "Sole author",
     journal: "ANU Undergraduate Research Journal, 11(1), 125–132",
     summary:
       "Looks at what young Australian adults think of e-cigarettes and why they use them.",
@@ -249,12 +265,6 @@ export const researchPipeline: Array<{ status: string; title: string; venue: str
     venue: "Journal of Personalized Medicine",
     // The conference version, from 2025.
     url: "https://sciforum.net/paper/view/24984",
-  },
-  {
-    status: "Submitted",
-    title:
-      "AI-Enabled Synthetic Bioweapons: Nucleic-Acid Screening and Considerations for the AI Action Plan",
-    venue: "Disaster Medicine and Public Health Preparedness",
   },
   {
     status: "Study in progress",

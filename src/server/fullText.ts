@@ -1,10 +1,12 @@
 import { EMAIL, LINKEDIN_URL, ORCID_URL, SCHOLAR_URL, STANFORD_PROFILE_URL } from "../lib/contact";
 import { NAME, pages, SITE } from "../lib/pageMeta";
 import { awards, education, press, thirdPersonBio } from "../types/bio";
+import { parts, skills, tally } from "../types/experience";
+import type { Skill } from "../types/experience";
 import { projects } from "../types/project";
 import type { Project, ProjectFigure } from "../types/project";
 import { publications, researchPipeline, scholarMetrics } from "../types/publications";
-import { educationRoles, industryRoles, policyRoles, researchRoles } from "../types/roles";
+import { communityRoles, educationRoles, industryRoles, policyRoles, projectRoles, researchRoles } from "../types/roles";
 import type { Role } from "../types/roles";
 import { subjects } from "../types/subjects";
 import { conferenceTalks, invitedTalks } from "../types/talks";
@@ -28,6 +30,8 @@ export const llmsTxt = () =>
                 .filter(([path]) => path !== "/")
                 .map(([path, page]) => `[${name(page.title)}](${SITE}${path}): ${page.description}`),
         ),
+        "## Skills, with every task and whose work it was",
+        list(skills.map((entry) => `[${entry.name}](${SITE}/experience/${entry.id}): ${entry.line} ${entry.level}`)),
         "## Projects",
         list(projects.map((project) => `[${project.title}](${SITE}/project/${project.id}/full): ${project.subtitle} ${project.brief.result}`)),
         "## Papers",
@@ -49,8 +53,36 @@ const role = (entry: Role) =>
         entry.summary,
         entry.detail,
         list(entry.deliverables),
+        `My part: ${entry.ownership}`,
         `Topics: ${entry.tags.join(", ")}`,
     );
+
+const skill = (entry: Skill) => {
+    return join(
+        `## ${entry.name}`,
+        entry.line,
+        list([
+            `Page: ${SITE}/experience/${entry.id}`,
+            `Level: ${entry.level}`,
+            `Record: ${tally(entry)}`,
+            `Kinds of role it fits: ${entry.jobs.join(", ")}`,
+            `Methods and tools: ${entry.methods.join(", ")}`,
+        ]),
+        ...parts
+            .map(({ part, title }) => ({ title, tasks: entry.tasks.filter((task) => task.part === part) }))
+            .filter(({ tasks }) => tasks.length > 0)
+            .map(({ title, tasks }) =>
+                join(
+                    `### ${title}`,
+                    list(
+                        tasks.map(
+                            (task) => `${task.text} ${task.detail} (${[task.role, task.where, task.when].filter(Boolean).join(", ")}${task.stage ? `; ${task.stage.toLowerCase()}` : ""})`,
+                        ),
+                    ),
+                ),
+            ),
+    );
+};
 
 /** A drawn figure as text. */
 const figure = (entry: ProjectFigure) =>
@@ -73,7 +105,7 @@ const project = (entry: Project) =>
             `Role: ${entry.role}`,
             `My part: ${entry.brief.did}`,
             `With: ${entry.client}`,
-            `When: ${entry.duration}`,
+            `When: ${entry.brief.when}`,
             `Result: ${entry.brief.result}`,
             ...(entry.brief.status ? [`Status: ${entry.brief.status}`] : []),
             `Methods and tools: ${entry.tools.join(", ")}`,
@@ -108,10 +140,12 @@ export const llmsFullTxt = () =>
         list(press.map((item) => `[${item.title}](${item.url}): ${item.outlet}, ${item.date}, ${item.about}`)),
         "### Programs and training",
         list(programs.map((entry) => `${entry.title}, ${entry.period}. ${entry.detail}`)),
+        "# Skills",
+        ...skills.map(skill),
         "# Work by subject",
         ...subjects.map((subject) => `## ${subject.name}\n\n${subject.record}`),
         "# Papers",
-        `${scholarMetrics.publications} peer-reviewed papers, ${scholarMetrics.citations} citations, h-index ${scholarMetrics.hIndex}, i10-index ${scholarMetrics.i10Index} (Google Scholar, ${scholarMetrics.verified}).`,
+        `${publications.length} papers in peer-reviewed journals, ${scholarMetrics.citations} citations, h-index ${scholarMetrics.hIndex}, i10-index ${scholarMetrics.i10Index} (Google Scholar, ${scholarMetrics.verified}).`,
         ...publications.map((paper) =>
             join(
                 `## ${paper.title}`,
@@ -133,9 +167,11 @@ export const llmsFullTxt = () =>
         "# Policy roles",
         ...policyRoles.map(role),
         "# Industry and venture roles",
-        ...industryRoles.map(role),
+        ...[...industryRoles, ...projectRoles].map(role),
         "# Teaching and education roles",
         ...educationRoles.map(role),
+        "# Community and earlier roles",
+        ...communityRoles.map(role),
         "# Projects",
         ...projects.map(project),
         "# Talks",

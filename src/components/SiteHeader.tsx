@@ -23,8 +23,8 @@ interface SiteHeaderProps {
 }
 
 /** Section links with a highlight that slides to the hovered link and rests
- *  on the current page. */
-export function NavPill({ className, label }: { className: string; label: string }) {
+ *  on the current page. `tight` leaves room for a button beside it on phones. */
+export function NavPill({ className, label, tight = false }: { className: string; label: string; tight?: boolean }) {
     const { pathname } = useLocation();
     const indicatorId = useId();
     const [hovered, setHovered] = useState<string | null>(null);
@@ -41,7 +41,9 @@ export function NavPill({ className, label }: { className: string; label: string
                     onMouseEnter={() => setHovered(item.to)}
                     onFocus={() => setHovered(item.to)}
                     onBlur={() => setHovered(null)}
-                    className="relative isolate inline-flex min-h-11 flex-auto items-center justify-center rounded-full px-1 py-2 text-xs font-medium text-gray-800 transition-transform duration-150 active:scale-[0.97] min-[350px]:text-[13px] min-[390px]:text-sm md:min-h-10 md:px-3 md:text-[15px] lg:px-4"
+                    className={`relative isolate inline-flex min-h-11 flex-auto items-center justify-center rounded-full py-2 text-xs font-medium text-gray-800 transition-transform duration-150 active:scale-[0.97] md:min-h-10 md:px-3 md:text-[15px] lg:px-4 ${
+                        tight ? "px-0.5 min-[375px]:text-[13px] min-[430px]:text-sm" : "px-1 min-[350px]:text-[13px] min-[390px]:text-sm"
+                    }`}
                 >
                     {highlighted === item.to && (
                         <motion.span

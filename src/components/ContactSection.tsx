@@ -11,6 +11,7 @@ const links = [
     { to: "/industry", label: "Industry" },
     { to: "/education", label: "Teaching" },
     { to: "/presentations", label: "Talks" },
+    { to: "/experience", label: "Experience" },
     { to: "/bio", label: "Bio" },
     { to: "/cv", label: "CV" },
 ];

@@ -1,5 +1,6 @@
 import type { Project } from "../types/project";
-import { scholarMetrics } from "../types/publications";
+import { publications } from "../types/publications";
+import type { Skill } from "../types/experience";
 
 export const SITE = "https://drstefan.com.au";
 export const NAME = "Stefan Thottunkal";
@@ -11,36 +12,40 @@ export interface PageMeta {
 
 export const pages: Record<string, PageMeta> = {
     "/": {
-        title: `${NAME} | Precision medicine, clinical AI, and global health`,
-        description: `${NAME} is a medical student at Macquarie University and a researcher at Stanford in precision medicine, clinical AI, and global health, with ${scholarMetrics.publications} peer-reviewed papers.`,
+        title: `${NAME} | Clinical AI, health policy, and product work`,
+        description: `${NAME} is a medical student, Stanford researcher, and former Australian government policy officer who works on clinical AI, precision medicine, and health products. ${publications.length} papers.`,
     },
     "/research": {
-        title: `Research | ${NAME}`,
-        description: `${scholarMetrics.publications} peer-reviewed papers and current research on gene-guided prescribing, lung cancer, AI diagnostics, and Indigenous health.`,
+        title: `Research papers and roles | ${NAME}`,
+        description: `${publications.length} papers and current research on gene-guided prescribing, lung cancer, AI diagnostics, and Indigenous health.`,
     },
     "/policy": {
-        title: `Policy | ${NAME}`,
+        title: `Health and social policy roles in Australia | ${NAME}`,
         description:
             "Policy work at Australia's Department of Social Services on the NDIS and the National Redress Scheme, and at the Parliamentary Library.",
     },
     "/industry": {
-        title: `Industry | ${NAME}`,
+        title: `Health product and strategy roles | ${NAME}`,
         description:
-            "Nine ventures and projects founded, built, or advised, including Casa, GenieRX (7th of 3,500 teams at Harvard HSIL), and home dialysis in Nigeria.",
+            "Product and strategy work on health startups and student projects: team lead on GenieRX (7th of 3,500 teams at Harvard HSIL), founder of Casa, and an intern on home dialysis in Nigeria.",
     },
     "/education": {
-        title: `Teaching | ${NAME}`,
+        title: `Teaching and mentoring | ${NAME}`,
         description:
             "Teaching and mentoring at Stanford and the Australian National University, and an entrepreneurship bootcamp in Nigeria.",
     },
     "/presentations": {
-        title: `Talks | ${NAME}`,
+        title: `Talks and posters | ${NAME}`,
         description:
             "Conference and invited talks on pharmacogenomics, oculomics, Indigenous health, and biosecurity, including Stanford grand rounds.",
     },
+    "/experience": {
+        title: `Experience and skills | ${NAME}`,
+        description: `What ${NAME} has done, task by task: product management, health policy, strategy, clinical AI, epidemiology, and global health, with every role and who led it.`,
+    },
     "/cv": {
         title: `CV | ${NAME}`,
-        description: `The CV of ${NAME}: education, research and policy roles, ${scholarMetrics.publications} peer-reviewed papers, teaching, talks, and awards. It prints to a PDF.`,
+        description: `The CV of ${NAME}: education, research and policy roles, ${publications.length} papers, teaching, talks, and awards. It prints to a PDF.`,
     },
     "/bio": {
         title: `Bio | ${NAME}`,
@@ -52,6 +57,12 @@ export const notFound: PageMeta = {
     title: `Page not found | ${NAME}`,
     description: "This page doesn't exist.",
 };
+
+/** One skill's own page. */
+export const skillMeta = (skill: Skill): PageMeta => ({
+    title: `${skill.searchTitle} | ${NAME}`,
+    description: skill.description,
+});
 
 /** A project's title and description, from the same words its page shows first. */
 export const projectMeta = (project: Project): PageMeta => ({

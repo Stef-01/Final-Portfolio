@@ -124,7 +124,6 @@ export interface Project {
     tags: string[];
     role: string;
     client: string;
-    duration: string;
     tools: string[];
     outcome: string;
     sections: ProjectSection[];
@@ -159,7 +158,6 @@ export const projects: Project[] = [
         tags: ["Pharmacogenomics", "Clinical Decision Support", "LLM"],
         role: "GenieRX team leader, later director (Harvard HSIL); researcher in pharmacogenomic decision support (Stanford Medicine)",
         client: "Harvard Health Systems Innovation Lab · Stanford Medicine",
-        duration: "Hackathon and venture incubation; Stanford research ongoing",
         tools: ["LLM prompting", "CPIC guideline logic", "Clinical workflow mapping", "Figma"],
         outcome: "We came 2nd nationally and 7th of 3,500 teams worldwide, and after that I directed GenieRX through the lab's Venture Incubation Program. The clinical workflow draws on Stanford research into prescribing with CPIC guidelines.",
         links: [
@@ -211,7 +209,7 @@ export const projects: Project[] = [
             when: "Since January 2025",
             with: "Microsoft and Stanford Medicine",
             result: "A model of what a clinic would earn, a paper on what people get wrong about the technology, and a step-by-step plan.",
-            status: "It was a project for a Stanford course, MED 232. No clinic has tested the model yet.",
+            status: "It started as a project for a Stanford course, MED 232. No clinic has tested the model yet.",
             points: [
                 { title: "The AI was the easy part", text: "AI can already grade a scan. Rural and under-resourced patients still miss out on getting one." },
                 { title: "Scan people at their usual clinic", text: "The scan takes two minutes. It's what happens after it that we worked on." },
@@ -223,7 +221,6 @@ export const projects: Project[] = [
         tags: ["Health Systems", "AI Screening", "Stanford Biodesign"],
         role: "Student project manager and health systems lead",
         client: "Microsoft and Stanford MED 232, with Topcon as an imaging partner",
-        duration: "2025",
         tools: ["Stanford Biodesign", "Stakeholder interviews", "Literature synthesis", "Workflow mapping", "Business modeling", "Reimbursement analysis", "Strategic planning", "Manuscript development"],
         outcome: "A scenario revenue model, an awareness paper, and a staged action plan. I also contributed to a manuscript on HFTE's potential to disrupt current care.",
         sections: [
@@ -319,7 +316,6 @@ export const projects: Project[] = [
         tags: ["Meal Pairing", "Nutrition Education", "Product Engineering"],
         role: "Creator, UX/UI designer, and lead developer",
         client: "NOURISH · Stanford Medicine",
-        duration: "In development; release planned in the coming months",
         tools: ["Human-centered design", "Nutrition research synthesis", "Low-health-literacy design", "Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Fuse.js", "Accessible interaction design"],
         outcome: "I handed over the working version, and a technical specialist is embedding it in the Stanford Medicine NOURISH site now.",
         links: [
@@ -394,7 +390,6 @@ export const projects: Project[] = [
         tags: ["XR", "Social Good", "Biofeedback"],
         role: "XR concept, interaction design, and prototype build",
         client: "Stanford XR Hack the Bay",
-        duration: "48-hour hackathon, 2024",
         tools: ["XR prototyping", "Wearable biosignal feedback", "Movement-based interaction design", "Rapid prototyping"],
         outcome: "We won the Social Good category at Stanford XR Hack the Bay with it.",
         sections: [
@@ -456,7 +451,6 @@ export const projects: Project[] = [
         tags: ["Pediatric ENT", "Digital Health", "Stanford Biodesign"],
         role: "Team member and service designer",
         client: "Stanford Biodesign for Digital Health · Team 6, Hospital at Home",
-        duration: "10-week program",
         tools: ["Clinical and end-user interviews", "Biodesign needs finding", "Need-statement development", "Literature synthesis", "Stakeholder mapping", "Concept generation and screening", "Care-pathway mapping", "Behavioral design", "Risk-escalation design", "Business-model assumptions", "Pilot planning"],
         outcome: "By the end we had the app and companion concept, a home-recovery workflow, a map of what each group gains, and a staged plan for validating it.",
         links: [
@@ -553,7 +547,6 @@ export const projects: Project[] = [
         tags: ["Dialysis Access", "Venture Strategy", "Local Manufacturing"],
         role: "Product Management and Business Development Intern",
         client: "Adcem Fidson joint venture · Stanford Seed",
-        duration: "April–December 2025",
         tools: ["Product management", "Business development", "Renal-care pathway design", "Financial modeling", "Partnership design", "Pilot planning", "Supply-chain strategy", "Clinical advisory coordination", "Implementation strategy"],
         outcome: "By the end I'd helped turn the idea into pilot plans, financial models, partnership documents, audits, and a supply-chain strategy.",
         sections: [
@@ -647,7 +640,6 @@ export const projects: Project[] = [
         tags: ["Culinary Medicine", "AI Product Strategy", "Marketplace Design"],
         role: "Founder and product lead; also designed the business model",
         client: "Pre-seed venture concept",
-        duration: "2026 · ongoing",
         tools: ["Service blueprinting", "Consumer journey mapping", "Preference graph design", "AI and ML product architecture", "Recommendation systems", "Restaurant workflow design", "Marketplace business modeling", "Clinician referral pathway"],
         outcome: "I did the full product design: the app, the AI layer, how restaurants run it, and how the marketplace earns money.",
         sections: [
@@ -722,7 +714,6 @@ export const projects: Project[] = [
         tags: ["Health Tech", "Nutrition", "Community Health"],
         role: "Product lead, UX designer, and public health researcher",
         client: "My own venture, built with members of the Indian community in Logan",
-        duration: "Ongoing; the first design took 4 months",
         tools: ["Figma", "React", "Supabase", "OpenAI API", "Airtable"],
         outcome: "So far I have a concept and a working prototype that pair meal planning for this community with interactive lessons on chronic disease.",
         links: [{ label: "Try the prototype", url: "https://bud-hub-29-10.vercel.app/", follows: "Try SWAAD" }],
