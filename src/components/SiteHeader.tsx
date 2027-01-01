@@ -71,7 +71,7 @@ export function SiteHeader({ onContact, mobileNav = false }: SiteHeaderProps) {
 
     return (
         <>
-            <header className="flex h-14 shrink-0 items-center justify-between gap-4">
+            <header className="flex h-14 shrink-0 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
                 <div className={enter}>
                     <Link
                         to="/"
@@ -95,7 +95,7 @@ export function SiteHeader({ onContact, mobileNav = false }: SiteHeaderProps) {
                     <NavPill label="Primary" className="flex items-center gap-0.5 rounded-full bg-sand p-1" />
                 </div>
 
-                <div className={enter} style={enterAfter(0.16)}>
+                <div className={`${enter} lg:justify-self-end`} style={enterAfter(0.16)}>
                     <button type="button" onClick={onContact} className="btn btn-ink">
                         Contact
                     </button>

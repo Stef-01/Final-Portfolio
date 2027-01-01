@@ -1,7 +1,15 @@
+import { Link } from "react-router-dom";
 import { PageIntro, PageShell } from "../components/PageShell";
 import { RolesGrid } from "../components/RolesGrid";
-import { VentureOrbit } from "../components/VentureOrbit";
+import { WorkCard } from "../components/WorkCard";
+import { projects } from "../types/project";
 import { industryRoles } from "../types/roles";
+
+const pictured = ["pgx-llm-copilot", "dialysis-device-gtm", "casa", "neuragility-xr-prehab"].flatMap((id) =>
+  projects.filter((project) => project.id === id),
+);
+/** Projects with a live link that stays with the reader. */
+const running = projects.filter((project) => project.links?.some((link) => link.follows));
 
 const stats = [
   { value: "7th of 3,500", label: "teams in Harvard's health innovation competition" },
@@ -12,22 +20,48 @@ export function Industry() {
   return (
     <PageShell>
       <PageIntro
-        title="Ventures I've founded, built, and advised"
+        title="Health startups and student projects"
         description="Product, strategy, and operations in nutrition, prescribing, diagnostics, and medical devices."
         stats={stats}
+        picture={
+          <ul className="grid grid-cols-2 gap-3 md:gap-4">
+            {pictured.map((project) => (
+              <li key={project.id}>
+                <Link to={`/project/${project.id}`} className="group block overflow-hidden rounded-[20px]">
+                  <img
+                    src={project.cover}
+                    alt={project.title}
+                    width={1280}
+                    height={720}
+                    decoding="async"
+                    className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        }
       />
-
-      {/* The map repeats the cards below, so phones go straight to the cards. */}
-      <section className="hidden px-8 pt-24 md:block">
-        <div className="mx-auto max-w-6xl">
-          <VentureOrbit />
-        </div>
-      </section>
 
       <RolesGrid
         roles={industryRoles}
         title="What I did at each one"
       />
+
+      <section className="px-3 pt-24 md:px-8 md:pt-32" aria-labelledby="try-title">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="try-title" className="t-h1 px-1 font-bold text-gray-900 md:px-0">
+            Two you can try today
+          </h2>
+          <ul className="mt-7 grid gap-3 md:mt-10 md:grid-cols-2 md:gap-4">
+            {running.map((project) => (
+              <li key={project.id}>
+                <WorkCard project={project} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </PageShell>
   );
 }

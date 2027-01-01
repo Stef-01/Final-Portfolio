@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, Check, Copy, Linkedin, Mail, X } from "lucide-react";
+import { ArrowUpRight, Check, Copy, FileText, Linkedin, Mail, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import { EMAIL, LINKEDIN_URL } from "../lib/contact";
 
 interface ContactModalProps {
@@ -83,7 +84,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                     </button>
                 </div>
 
-                <p className="mt-4 text-gray-600">Email is the best way to reach me.</p>
+                <p className="mt-4 text-gray-600">Email is the best way to reach me, about research, a startup, or a talk.</p>
                 <p className="mt-1 break-all text-lg font-semibold">{EMAIL}</p>
 
                 <div className="mt-6 flex flex-wrap gap-2.5">
@@ -104,6 +105,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                         LinkedIn
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
+                    <Link to="/cv" onClick={onClose} className="btn btn-paper">
+                        <FileText className="h-4 w-4" aria-hidden="true" />
+                        My CV
+                    </Link>
                 </div>
                 <p role="status" className="mt-3 text-sm text-gray-600 empty:hidden">
                     {copyState === "failed" && "Your browser blocked copying. Select the address above and copy it from there."}

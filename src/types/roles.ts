@@ -16,6 +16,24 @@ export interface Role {
 
 export const researchRoles: Role[] = [
   {
+    id: "pgx-thesis",
+    title: "Master's Thesis Researcher",
+    organization: "Pharmacogenomics, Stanford School of Medicine",
+    period: "2025 – 2026",
+    location: "USA",
+    summary: "My thesis is on AI that helps clinicians prescribe by a patient's genes. Prof. Palaniappan is my advisor.",
+    detail:
+      "The thesis is on AI for gene-guided prescribing. In 2025 I was first author on a paper about what clinicians run into when they prescribe this way, and I'm working on a manuscript that compares what a language model writes with physicians' own notes.",
+    deliverables: [
+      "First-author paper in the Journal of Personalized Medicine, 2025",
+      "Manuscript comparing a language model's output with physicians' notes",
+      "Three talks in 2025, including Stanford Prevention Research Center grand rounds",
+    ],
+    tags: ["Pharmacogenomics", "Clinical AI", "LLM Evaluation"],
+    link: "/project/pgx-llm-copilot",
+    featured: true,
+  },
+  {
     id: "nourish-lead",
     title: "Lead Research Coordinator",
     organization: "NOURISH / Stanford Prevention Research Center",
@@ -39,7 +57,7 @@ export const researchRoles: Role[] = [
     organization: "Han Lab / Stanford School of Medicine",
     period: "Mar 2025 – present",
     location: "USA",
-    summary: "Machine learning for lung cancer. I annotate tumor burden in EGFR cases.",
+    summary: "Machine learning for lung cancer. I label how much tumor each patient has.",
     detail:
       "I annotate tumor burden in EGFR cases for Prof. Summer Han's work on machine learning in lung cancer. I also help turn what the model finds into something a clinician can use.",
     deliverables: [
@@ -57,7 +75,7 @@ export const researchRoles: Role[] = [
     location: "USA",
     summary: "A camera and AI that check the eye for damage from diabetes. I led the student team working out how clinics would use it.",
     detail:
-      "Oculomics is when you read signs of health from the eye. I led a student team that looked at how an oculomics device would run in a health system, and I co-wrote a manuscript on what it could do in ophthalmology and primary care.",
+      "Oculomics is when you read signs of health from the eye. I led a student team that looked at how an oculomics device would run in a health system, and I contributed to a manuscript on what it could do in ophthalmology and primary care.",
     deliverables: [
       "Health-systems operations analysis",
       "Coordinating the student team",
@@ -79,7 +97,7 @@ export const researchRoles: Role[] = [
     deliverables: [
       "3 peer-reviewed publications",
       "Meta-analysis protocols and PRISMA workflows",
-      "PhD students mentored to first-author papers",
+      "PhD students mentored toward first-author papers",
     ],
     tags: ["Indigenous Health", "Implementation", "Meta-analysis"],
   },
@@ -108,7 +126,7 @@ export const industryRoles: Role[] = [
     organization: "Coethia",
     period: "Ongoing",
     location: "Remote",
-    summary: "I do customer discovery, work on a medical consensus project, and write pitch decks for procurement.",
+    summary: "I do customer discovery, work on a medical consensus project, and write pitch decks for buyers.",
     detail: "I work on partnerships and strategy, which takes in product, technology, and procurement.",
     deliverables: [
       "Concepts for a digest report, and customer discovery",
@@ -144,7 +162,7 @@ export const industryRoles: Role[] = [
     location: "Nigeria",
     summary: "I helped plan home dialysis that people in Nigeria could afford.",
     detail:
-      "I was a Stanford Seed intern with the Adcem Fidson joint venture, and we were working out how to make dialysis supplies in Nigeria and how to offer CR-CAPD, a kind of peritoneal dialysis patients can do at home. Part of what I did was help plan a pilot at four teaching hospitals.",
+      "I was a Stanford Seed intern with the Adcem Fidson joint venture, and we were working out how to make dialysis supplies in Nigeria and how to offer a kind of dialysis patients can do at home, called CR-CAPD. Part of what I did was help plan a pilot at four teaching hospitals.",
     deliverables: [
       "Financial model and partnership documents",
       "Pilot plan and implementation strategy",

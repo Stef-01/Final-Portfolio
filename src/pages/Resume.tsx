@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight, ChevronDown, FileText, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
+import headshot from "../assets/stefan-headshot.webp";
 import { PageIntro, PageShell } from "../components/PageShell";
 import { More } from "../components/More";
 import { awards, education, press, thirdPersonBio } from "../types/bio";
@@ -17,7 +18,7 @@ const Row = ({ when, children }: { when: string; children: ReactNode }) => (
 );
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="grid gap-5 lg:grid-cols-[1fr_2.4fr] lg:gap-16">
+  <section className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
     <h2 className="t-h2 self-start font-bold text-gray-900 lg:row-span-2 lg:sticky lg:top-10 lg:pt-6">{title}</h2>
     {children}
   </section>
@@ -30,7 +31,17 @@ export function Resume(): JSX.Element {
     <PageShell>
       <PageIntro
         title="Stefan Thottunkal"
-        description="I'm a medical student at Macquarie University and a researcher at Stanford. I work on gene-guided prescribing, lung cancer, and nutrition. Before that I was a policy officer in the Australian government."
+        picture={
+          <img
+            src={headshot}
+            alt="Portrait of Stefan Thottunkal"
+            width={1084}
+            height={1280}
+            decoding="async"
+            className="aspect-[4/3] w-full rounded-[28px] object-cover object-[50%_28%]"
+          />
+        }
+        description="I'm a medical student at Macquarie University and a researcher at Stanford. I work on gene-guided prescribing, lung cancer, and nutrition, and I work with health startups too. Before that I was a policy officer in the Australian government."
       >
         <div className="mt-8 flex flex-wrap gap-2.5">
           <Link to="/cv" className="btn btn-ink">
@@ -134,7 +145,9 @@ export function Resume(): JSX.Element {
                       {item.title}
                     </a>
                   </h3>
-                  <p className="mt-1.5 leading-relaxed text-gray-700">{item.date}</p>
+                  <p className="mt-1.5 leading-relaxed text-gray-700">
+                    {item.date}, {item.about}.
+                  </p>
                 </Row>
               ))}
             </ul>

@@ -6,27 +6,27 @@ import nourishCover from "../assets/covers/nourish.svg";
 import penguinCover from "../assets/covers/penguin.svg";
 import pgxCover from "../assets/covers/pgx.svg";
 import swaadCover from "../assets/covers/swaad.svg";
-import swaadBranding from "../assets/swaad-branding.png";
-import swaadGame from "../assets/swaad-game.png";
-import swaadMealExplorer from "../assets/swaad-recipe-finder.png";
-import swaadNutriserve from "../assets/swaad-nutriserve.png";
-import hfteDeviceWorkflow from "../assets/hfte/hfte-device-and-diagnostic-workflow.png";
-import hfteNeed from "../assets/hfte/hfte-diabetic-retinopathy-need.png";
-import entDischargeResearch from "../assets/ent/ent-discharge-research.png";
-import entGapAnalysis from "../assets/ent/ent-gap-analysis.png";
-import entNeedStatement from "../assets/ent/ent-need-statement.png";
-import entPainGonePainGuinConcept from "../assets/ent/ent-paingone-painguin-concept.png";
-import entPathToPayment from "../assets/ent/ent-path-to-payment.png";
-import entProductWorkflow from "../assets/ent/ent-product-workflow.png";
-import entValueProposition from "../assets/ent/ent-value-proposition.png";
-import stanfordBiodesignClassroom from "../assets/ent/stanford-biodesign-digital-health-classroom.jpg";
-import stanfordBiodesignProcess from "../assets/ent/stanford-biodesign-process.png";
-import nourishDishDetail from "../assets/nourish/nourish-dish-detail.jpg";
-import nourishGeneratedPairing from "../assets/nourish/nourish-generated-pairing.jpg";
-import nourishMealDiscovery from "../assets/nourish/nourish-meal-discovery.jpg";
-import nourishMobileDiscovery from "../assets/nourish/nourish-mobile-discovery.jpg";
-import nourishPlateBalance from "../assets/nourish/nourish-plate-balance.jpg";
-import nourishShareablePlate from "../assets/nourish/nourish-shareable-plate.jpg";
+import swaadBranding from "../assets/swaad-branding.webp";
+import swaadGame from "../assets/swaad-game.webp";
+import swaadMealExplorer from "../assets/swaad-recipe-finder.webp";
+import swaadNutriserve from "../assets/swaad-nutriserve.webp";
+import hfteDeviceWorkflow from "../assets/hfte/hfte-device-and-diagnostic-workflow.webp";
+import hfteNeed from "../assets/hfte/hfte-diabetic-retinopathy-need.webp";
+import entDischargeResearch from "../assets/ent/ent-discharge-research.webp";
+import entGapAnalysis from "../assets/ent/ent-gap-analysis.webp";
+import entNeedStatement from "../assets/ent/ent-need-statement.webp";
+import entPainGonePainGuinConcept from "../assets/ent/ent-paingone-painguin-concept.webp";
+import entPathToPayment from "../assets/ent/ent-path-to-payment.webp";
+import entProductWorkflow from "../assets/ent/ent-product-workflow.webp";
+import entValueProposition from "../assets/ent/ent-value-proposition.webp";
+import stanfordBiodesignClassroom from "../assets/ent/stanford-biodesign-digital-health-classroom.webp";
+import stanfordBiodesignProcess from "../assets/ent/stanford-biodesign-process.webp";
+import nourishDishDetail from "../assets/nourish/nourish-dish-detail.webp";
+import nourishGeneratedPairing from "../assets/nourish/nourish-generated-pairing.webp";
+import nourishMealDiscovery from "../assets/nourish/nourish-meal-discovery.webp";
+import nourishMobileDiscovery from "../assets/nourish/nourish-mobile-discovery.webp";
+import nourishPlateBalance from "../assets/nourish/nourish-plate-balance.webp";
+import nourishShareablePlate from "../assets/nourish/nourish-shareable-plate.webp";
 import neuragilityHero from "../assets/neuragility/neuragility-hero.webp";
 import neuragilityMovementDemo from "../assets/neuragility/neuragility-movement-demo.webp";
 import neuragilityShoulderContext from "../assets/neuragility/neuragility-shoulder-context.webp";
@@ -34,15 +34,15 @@ import neuragilitySignalActivation from "../assets/neuragility/neuragility-signa
 import neuragilitySignalBaseline from "../assets/neuragility/neuragility-signal-baseline.webp";
 import neuragilityWearable from "../assets/neuragility/neuragility-wearable.webp";
 import neuragilityXrTraining from "../assets/neuragility/neuragility-xr-training.webp";
-import casaAiInputs from "../assets/casa/casa-ai-inputs.png";
-import casaAiIntelligenceLoop from "../assets/casa/casa-ai-intelligence-loop.png";
-import casaBusinessModel from "../assets/casa/casa-business-model.png";
+import casaAiInputs from "../assets/casa/casa-ai-inputs.webp";
+import casaAiIntelligenceLoop from "../assets/casa/casa-ai-intelligence-loop.webp";
+import casaBusinessModel from "../assets/casa/casa-business-model.webp";
 import casaGoToMarket from "../assets/casa/casa-go-to-market.png";
 import casaIntentToDinnerGap from "../assets/casa/casa-intent-to-dinner-gap.png";
 import casaProductStack from "../assets/casa/casa-product-stack.png";
 import casaRestaurantCapacity from "../assets/casa/casa-restaurant-capacity.png";
-import casaSolutionPillars from "../assets/casa/casa-solution-pillars.png";
-import casaTwoSidedProblem from "../assets/casa/casa-two-sided-problem.png";
+import casaSolutionPillars from "../assets/casa/casa-solution-pillars.webp";
+import casaTwoSidedProblem from "../assets/casa/casa-two-sided-problem.webp";
 import casaUnderstandMatchDeliver from "../assets/casa/casa-understand-match-deliver.png";
 
 export interface ProjectPoint {
@@ -139,14 +139,15 @@ export interface Project {
 export const projects: Project[] = [
     {
         id: "pgx-llm-copilot",
-        title: "Pharmacogenomics LLM Copilot",
-        subtitle: "An AI assistant for prescribing by a patient's genes.",
+        title: "GenieRX",
+        subtitle: "An AI assistant for prescribing by a patient's genes, built for a Harvard competition.",
         brief: {
             role: "Team leader, then director",
             did: "I led our team of five through the competition, then directed GenieRX in the incubation program.",
             when: "April–June 2025",
             with: "Harvard Health Systems Innovation Lab, Stanford Medicine",
             result: "2nd in the US and 7th of 3,500 teams worldwide, then a place in Harvard's Venture Incubation Program.",
+            status: "So far we've only tested the idea on made-up cases.",
             points: [
                 { title: "Good evidence, hard to find in time", text: "There's plenty of guidance on genes and drugs, and it's hard to use when you're short on time." },
                 { title: "Everything on one screen", text: "We designed it to show the patient on one side, with the evidence and a suggestion next to them." },
@@ -190,23 +191,31 @@ export const projects: Project[] = [
                     "In 2025 I was first author on a paper about what clinicians run into when they prescribe this way. The gene test reports are too long, they can miss genes that matter, and they aren't linked to the health record.",
                 ],
             },
+            {
+                title: "Does it work?",
+                story: [
+                    "At Stanford we gave GPT-4.5 the prescribing guidelines and a set of made-up cases, and compared its notes with an expert's. People scored the notes 0.91 out of 1. An AI judge was tougher and gave them 0.71.",
+                    "It still had trouble with drugs that depend on more than one gene. Real patient data comes next.",
+                ],
+            },
         ],
         media: [],
     },
     {
         id: "healthcare-from-the-eye",
         title: "Healthcare from the Eye",
-        subtitle: "Getting AI eye scans for people with diabetes into primary care clinics.",
+        subtitle: "A student project on getting AI eye scans for people with diabetes into primary care clinics.",
         brief: {
             role: "Student project manager",
             did: "I led the needs finding, the literature review, and the comparison with the specialist route.",
             when: "Since January 2025",
             with: "Microsoft and Stanford Medicine",
-            result: "A revenue model, an awareness paper, and a staged action plan.",
+            result: "A model of what a clinic would earn, a paper on what people get wrong about the technology, and a step-by-step plan.",
+            status: "It was a project for a Stanford course, MED 232. No clinic has tested the model yet.",
             points: [
                 { title: "The AI was the easy part", text: "AI can already grade a scan. Rural and under-resourced patients still miss out on getting one." },
                 { title: "Scan people at their usual clinic", text: "The scan takes two minutes. It's what happens after it that we worked on." },
-                { title: "Someone has to pay for it", text: "At 4,000–8,000 patients, our model projects a profit of $275,000 to $571,000 a year. That still has to be tested." },
+                { title: "Someone has to pay for it", text: "At 4,000–8,000 scans a year, our model leaves a clinic $267,000 to $562,000 before it pays staff. That still has to be tested." },
             ],
         },
         description: "I was student project manager on a Microsoft and Stanford MED 232 project. I led a team from finding the need through workflow design, stakeholder strategy, reimbursement analysis, and a business model built on scenarios.",
@@ -277,9 +286,9 @@ export const projects: Project[] = [
                     { label: "Nobody pays, 30%", value: "$0" },
                     { label: "Leasing the camera", value: "$1,400 a month" },
                     { label: "Cloud and AI", value: "$1,000 a month" },
-                    { label: "Projected profit, before we test it", value: "$275,320–$570,940 a year", total: true },
+                    { label: "What's left, before paying staff", value: "$267,000–$562,000 a year", total: true },
                 ],
-                note: "For a clinic scanning 15–30 people with diabetes a day. Staff time is in the model too.",
+                note: "A projection for a clinic that scans 15–30 people with diabetes a day, or 4,000–8,000 a year.",
             },
         ],
         media: [
@@ -290,8 +299,8 @@ export const projects: Project[] = [
     },
     {
         id: "nourish-meal-explorer",
-        title: "NOURISH Meal Pairer AI",
-        subtitle: "Suggests sides that balance the meal you're having.",
+        title: "NOURISH Meal Pairer",
+        subtitle: "A working app that suggests sides to balance the meal you're having.",
         brief: {
             role: "Creator and developer",
             did: "I came up with it, designed it, and wrote all of the code.",
@@ -305,9 +314,9 @@ export const projects: Project[] = [
                 { title: "It looks at the whole plate", text: "It won't judge a plate until the vegetables, protein, and carbs are all on it." },
             ],
         },
-        description: "I built this from start to finish, including the idea, the AI-assisted pairing, the interaction design, the accessibility work, and the code. For now it runs on placeholder recipes while the NOURISH team gets a reviewed library ready for launch.",
+        description: "I built this from start to finish, including the idea, the pairing, the interaction design, the accessibility work, and the code. For now it runs on placeholder recipes while the NOURISH team gets a reviewed library ready for launch.",
         cover: nourishCover,
-        tags: ["AI Meal Pairing", "Nutrition Education", "Product Engineering"],
+        tags: ["Meal Pairing", "Nutrition Education", "Product Engineering"],
         role: "Creator, UX/UI designer, and lead developer",
         client: "NOURISH · Stanford Medicine",
         duration: "In development; release planned in the coming months",
@@ -366,7 +375,7 @@ export const projects: Project[] = [
     {
         id: "neuragility-xr-prehab",
         title: "NeurAgility XR Prehab",
-        subtitle: "A headset and a muscle sensor that coach people through prehab.",
+        subtitle: "A prototype headset and muscle sensor that coach people through exercises before surgery.",
         brief: {
             role: "Team lead",
             did: "I led the team, and worked on the concept, the interaction design, and the build.",
@@ -377,7 +386,7 @@ export const projects: Project[] = [
             points: [
                 { title: "See the muscle work", text: "The sensor picks up muscle activity and shows it to you as you move." },
                 { title: "Exercise gets a target", text: "In XR there's always something to reach for." },
-                { title: "No charts to read", text: "The scene shows you what to do next, so you never have to read a biosignal chart." },
+                { title: "No charts to read", text: "The scene shows you what to do next, so you never have to read a chart of your muscles." },
             ],
         },
         description: "Sensors show people which muscles are working, and an XR world turns repetitive exercise into a task with a goal. It's still a hackathon prototype and nobody has validated it clinically yet.",
@@ -428,7 +437,7 @@ export const projects: Project[] = [
     {
         id: "ent-readmission-platform",
         title: "PainGone PainGuin",
-        subtitle: "An app for the first week home after a child's tonsil surgery.",
+        subtitle: "A concept for the first week home after a child's tonsil surgery: an app and a penguin.",
         brief: {
             role: "Service designer",
             did: "I did the service design, as one of a student team.",
@@ -607,7 +616,7 @@ export const projects: Project[] = [
                     { label: "Nigerians living with kidney disease", value: "About 25 million" },
                     { label: "Dialysis centers in Nigeria", value: "Fewer than 250" },
                     { label: "People who get dialysis, across Africa", value: "20 in every million" },
-                    { label: "Kidney admissions caused by end-stage disease", value: "42%" },
+                    { label: "Kidney admissions where the kidneys had failed", value: "42%" },
                 ],
                 note: "Estimates from the venture's proposal.",
             },
@@ -694,7 +703,7 @@ export const projects: Project[] = [
     {
         id: "swaad",
         title: "SWAAD",
-        subtitle: "Meal plans for Indian vegetarian families managing diabetes.",
+        subtitle: "A prototype meal planner for Indian vegetarian families managing diabetes.",
         brief: {
             role: "Product lead and designer",
             did: "I led it, designed it in Figma, and did the public health research.",
@@ -705,7 +714,7 @@ export const projects: Project[] = [
             points: [
                 { title: "It starts with their own food", text: "You don't have to give up dal and rice." },
                 { title: "You learn as you go", text: "You don't sit through lessons. You swap an ingredient or play a game, and you learn from that." },
-                { title: "It does the counting", text: "It works out the glycemic load, the fiber, and the sodium. You just pick a meal." },
+                { title: "It does the counting", text: "It works out how much a meal should raise your blood sugar, and adds up the fiber and sodium. You just pick a meal." },
             ],
         },
         description: "SWAAD connects local produce with meals that suit people managing diabetes, and it teaches people as they play.",

@@ -15,11 +15,13 @@ export interface Publication {
   year: number;
   title: string;
   authors: string;
-  authorRole: "First author" | "Co-author" | "Equal contributor";
+  authorRole: "First author" | "Co-author" | "Co-author, equal contribution with G. Cyphers";
   journal: string;
   /** What it found, in plain words. Checked against the published abstract. */
   summary: string;
   /** Set on the papers the home page shows. */
+  /** Set when the paper isn't a study, so nobody takes it for one. */
+  kind?: "commentary";
   headline?: {
     finding: string;
     shares?: Share[];
@@ -55,7 +57,7 @@ export const publications: Publication[] = [
     summary:
       "In 312 Stanford patients, the ones who started with less tumor lived longer: 60% were alive at three years, against 42%. The next question is if they can stay on one drug and skip a harsher combination.",
     headline: {
-      finding: "People with EGFR lung cancer lived longer when they started with less tumor.",
+      finding: "In one kind of lung cancer, people lived longer if they started with less tumor.",
       shares: [
         { value: 60, label: "alive at three years, with less tumor" },
         { value: 42, label: "with more" },
@@ -79,6 +81,7 @@ export const publications: Publication[] = [
     journal: "Journal of Personalized Medicine, 15(7), 294",
     summary:
       "What clinicians run into when they prescribe with a patient's genes in mind. The test reports are too long, they can miss genes that matter, and they aren't linked to the health record. We set out what to fix first.",
+    kind: "commentary",
     headline: {
       finding: "Gene tests can guide a prescription, but the reports are too long and they aren't linked to the health record.",
     },
@@ -180,7 +183,7 @@ export const publications: Publication[] = [
       "Prevalence of Extra-Pulmonary Tuberculosis in Africa: A Systematic Review and Meta-Analysis",
     authors:
       "Hailu S., Hurst C., Cyphers G., Thottunkal S., Harley D., Viney K., Irwin A., Dean J., Nourse C.",
-    authorRole: "Equal contributor",
+    authorRole: "Co-author, equal contribution with G. Cyphers",
     journal: "Tropical Medicine & International Health, 29(4), 257–265",
     summary:
       "About one in four people with TB in Africa has it outside the lungs. We pooled 68 studies of 271,073 people. In East Africa it's closer to one in three.",

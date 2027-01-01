@@ -155,8 +155,15 @@ export const writeups: Record<string, WriteupSection[]> = {
         {
             title: "The research behind it",
             body: [
-                "GenieRX draws on research at Stanford into prescribing with CPIC guidelines. In 2025 I was first author on a paper in the Journal of Personalized Medicine about what clinicians run into when they use it. The gene test reports are too long and can miss genes that matter, and they aren't linked to the health record. We said what to fix first: shorter reports, an alert at the moment you prescribe, and a way for clinics to get paid for it. My master's thesis is on AI for gene-guided prescribing, and Prof. Palaniappan is my advisor. I'm also working on a manuscript that compares what a language model writes with physicians' own notes on pharmacogenomics.",
+                "GenieRX draws on research at Stanford into prescribing with CPIC guidelines. In 2025 I was first author on a paper in the Journal of Personalized Medicine about what clinicians run into when they use it. The gene test reports are too long and can miss genes that matter, and they aren't linked to the health record. We said what to fix first: shorter reports, an alert at the moment you prescribe, and a way for clinics to get paid for it. My master's thesis is on AI for gene-guided prescribing, and Prof. Palaniappan is my advisor.",
                 "I gave three talks on this in 2025: grand rounds at the Stanford Prevention Research Center, a CPIC webinar for junior investigators, and a panel at the Stanford CARE Lung Cancer Summit on using pharmacogenomics to manage medications in cancer care.",
+            ],
+        },
+        {
+            title: "How well a language model does",
+            body: [
+                "We've tested the idea at Stanford, in a 2025 paper for an online conference on personalized medicine. We ran GPT-4.5 in Stanford's SecureGPT, gave it the CPIC guidelines to look things up in, and had it write consult notes for made-up patients. An expert wrote a note for each of the same patients, so we had something to compare with.",
+                "People scored the model's notes 0.91 out of 1 on average. We had another language model score them as well, and it was tougher and gave them 0.71. It couldn't account for other drugs changing how your genes behave, which is called phenoconversion, and it had trouble when a drug depends on more than one gene. We're now working with real patient data and writing it up for a journal.",
             ],
         },
     ],
@@ -207,7 +214,7 @@ export const writeups: Record<string, WriteupSection[]> = {
             title: "The revenue model",
             body: [
                 "The model is for a clinic that scans 15 to 30 people with diabetes a day, so 4,000 to 8,000 a year. Half have private insurance, and that pays $127.81 a scan. Medicare or Medicaid covers another 20%, at $50, and nobody pays for the other 30%. Leasing the camera costs $1,400 a month and Microsoft's cloud and the algorithm cost $1,000, and then there's staff time.",
-                "What comes out is a yearly profit of $275,320 to $570,940. No clinic has earned that. It's a projection, and you can go in and change any number in it, which is how we found out which ones need checking first.",
+                "At 4,000 scans the payments come to about $296,000 a year, and at 8,000 they're about $591,000. Take off $28,800 for the camera and the software and a clinic has $267,000 to $562,000 left, and it still has to pay its staff. No clinic has earned that. It's a projection, and you can go in and change any number in it, which is how we found out which ones need checking first.",
             ],
         },
         {

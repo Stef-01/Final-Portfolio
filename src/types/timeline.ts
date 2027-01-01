@@ -1,6 +1,6 @@
 import imgStanfordUniversityLogo from "../assets/timeline-upgraded/7d22c5d9d743209fb003efffa0626fbc9d36609d.webp";
 import imgMacquarieUniversity from "../assets/timeline-upgraded/411b1a99a326f193cf4b7d0fa45bcf19453522d4.webp";
-import imgAustralianNationalUniversity from "../assets/timeline-upgraded/e715f2d2de7d97eda7b4f77cf9e9c7b55072d228.webp";
+import imgAustralianNationalUniversity from "../assets/timeline-upgraded/anu-shield.webp";
 
 export interface TimelineEntry {
     title: string;
@@ -24,7 +24,7 @@ export const chapters: TimelineChapter[] = [
         degree: "M.S. in Community Health and Prevention Research",
         period: "2025–2026",
         logo: imgStanfordUniversityLogo,
-        text: "GPA 4.075/4.3. I was one of 100 QUAD Fellows chosen worldwide.",
+        text: "GPA 4.075/4.3. A QUAD Fellowship brought me here.",
         along: [
             {
                 title: "Biodesign for Digital Health",

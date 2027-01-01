@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronUp, Maximize2 } from "lucide-react";
 import { projects } from "../types/project";
 import type { Project, ProjectMedia, ProjectSection } from "../types/project";
 import { PageShell } from "../components/PageShell";
@@ -23,7 +23,12 @@ const aspectClass: Record<NonNullable<ProjectMedia["aspect"]>, string> = {
 
 const Figure = ({ media }: { media: ProjectMedia }) => (
     <figure>
-        <div className={`picture-edge ${aspectClass[media.aspect ?? "4/3"]} overflow-hidden rounded-[20px] bg-white`}>
+        <a
+            href={media.src}
+            target="_blank"
+            rel="noreferrer"
+            className={`picture-edge group/figure relative block ${aspectClass[media.aspect ?? "4/3"]} overflow-hidden rounded-[20px] bg-white`}
+        >
             <ImageWithFallback
                 src={media.src}
                 alt={media.alt}
@@ -32,7 +37,11 @@ const Figure = ({ media }: { media: ProjectMedia }) => (
                 loading="lazy"
                 decoding="async"
             />
-        </div>
+            <span className="absolute bottom-2.5 right-2.5 grid h-9 w-9 place-items-center rounded-full bg-gray-900/85 text-white transition-transform duration-300 ease-out group-hover/figure:scale-110">
+                <Maximize2 className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only">Open full size</span>
+            </span>
+        </a>
         <figcaption className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-gray-600">
             {media.caption}
         </figcaption>
@@ -172,7 +181,7 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
                     {project.figures && <ProjectFigures figures={project.figures} />}
 
                     {upFront.length > 0 && (
-                        <div className="grid items-start gap-x-6 gap-y-8 pt-14 md:grid-cols-2 md:gap-x-8 md:pt-20">
+                        <div className="grid items-start gap-x-4 gap-y-8 pt-14 md:grid-cols-2 md:pt-20">
                             {upFront.map((item) => (
                                 <Figure key={item.src} media={item} />
                             ))}
@@ -245,7 +254,7 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
                             <h2 className="t-h2 max-w-[22ch] font-bold text-gray-900">
                                 {project.mediaHeading ?? "Screens and slides"}
                             </h2>
-                            <div className="mt-8 grid items-start gap-x-6 gap-y-10 md:grid-cols-2 md:gap-x-8 md:gap-y-12">
+                            <div className="mt-8 grid items-start gap-x-4 gap-y-10 md:grid-cols-2">
                                 {behind.map((item) => (
                                     <Figure key={item.src} media={item} />
                                 ))}
@@ -283,6 +292,11 @@ const ProjectPage = ({ project }: { project: Project }): JSX.Element => {
                         <ArrowRight className="h-5 w-5" aria-hidden="true" />
                     </span>
                 </Link>
+                <p className="mt-5 text-center">
+                    <Link to="/#work" className="text-link inline-flex min-h-11 items-center font-semibold text-gray-900">
+                        All eight projects
+                    </Link>
+                </p>
             </div>
 
             {live?.follows && <FollowingLink label={live.follows} url={live.url} />}

@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Authors } from "../components/Authors";
-import { PageIntro, PageShell } from "../components/PageShell";
+import { PageDrawing, PageIntro, PageShell } from "../components/PageShell";
+import talksCover from "../assets/covers/talks.svg";
 import { conferenceTalks, invitedTalks } from "../types/talks";
 import type { Talk } from "../types/talks";
 
@@ -17,7 +18,7 @@ const fileUrl = (talk: Talk) => (talk.file ? talkFiles[`../assets/talks/${talk.f
 
 const TalkSection = ({ title, talks }: { title: string; talks: Talk[] }) => (
     <section className="px-4 pt-20 md:px-8 md:pt-28">
-        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
             <h2 className="t-h2 self-start font-bold text-gray-900 lg:sticky lg:top-10">{title}</h2>
 
             <ul className="divide-y divide-gray-300 border-y border-gray-300">
@@ -63,6 +64,7 @@ export function Presentations() {
         <PageShell>
             <PageIntro
                 title="Talks, posters, and grand rounds"
+                picture={<PageDrawing src={talksCover} />}
                 description="On gene-guided prescribing, oculomics, Indigenous health, and biosecurity."
             />
 

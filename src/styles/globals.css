@@ -77,6 +77,10 @@
   --sidebar-ring: oklch(0.439 0 0);
 }
 
+/* Laptop windows too short for the hero's full tiles. */
+@custom-variant short (@media (min-width: 64rem) and (max-height: 820px));
+@custom-variant squat (@media (min-width: 64rem) and (max-height: 720px));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

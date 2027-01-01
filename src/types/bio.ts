@@ -30,7 +30,7 @@ export const awards: Award[] = [
   {
     title: "IIE QUAD Fellowship",
     period: "2025–2026",
-    detail: "One of 100 scholars chosen worldwide.",
+    detail: "It took me to Stanford for the master's.",
   },
   {
     title: "MQ Equity Merit Scholarship",
@@ -57,6 +57,7 @@ export const press = [
     outlet: "Healio",
     date: "May 7, 2026",
     title: "AI copilot in development guides healthy cooking step-by-step",
+    about: "on NOURISH, the Stanford nutrition program I coordinate research for",
     url: "https://www.healio.com/news/primary-care/20260507/ai-copilot-in-development-guides-healthy-cooking-stepbystep",
   },
 ];

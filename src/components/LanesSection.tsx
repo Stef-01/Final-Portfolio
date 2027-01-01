@@ -11,7 +11,7 @@ const lanes = [
   {
     to: "/policy",
     title: "Policy",
-    text: "Disability and redress policy for the Australian government.",
+    text: "Disability policy, and redress for abuse survivors, in the Australian government.",
   },
   {
     to: "/industry",

@@ -108,6 +108,7 @@ export function Cv(): JSX.Element {
                                 {/[?.]$/.test(paper.title) ? "" : "."} <span className="italic">{paper.journal}</span>, {paper.year}.
                             </li>
                         ))}
+                        <li className="pt-3 font-semibold text-gray-900">Not published yet</li>
                         {researchPipeline.map((item) => (
                             <li key={item.title} className="cv-entry max-w-[62ch] print:max-w-none leading-snug text-gray-600">
                                 <span className="font-medium text-gray-900">{item.title}.</span> {item.status}, {item.venue}.
@@ -153,7 +154,7 @@ export function Cv(): JSX.Element {
                                 <a href={item.url} className="text-link py-3 font-medium text-gray-900">
                                     {item.title}
                                 </a>
-                                . {item.outlet}, {item.date}.
+                                . {item.outlet}, {item.date}, {item.about}.
                             </li>
                         ))}
                     </Section>

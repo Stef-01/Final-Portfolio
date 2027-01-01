@@ -5,9 +5,9 @@ import { Spine, SpineDot } from "./Spine";
 
 export const TimelineSection = () => (
     <section className="px-4 pt-24 md:px-8 md:pt-36">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
             <div className="self-start lg:sticky lg:top-10">
-                <h2 className="t-display font-bold text-gray-900">How I got here</h2>
+                <h2 className="t-h1 font-bold text-gray-900">How I got here</h2>
                 <Link
                     to="/bio"
                     className="text-link mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold text-gray-900"

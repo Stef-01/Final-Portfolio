@@ -1,4 +1,5 @@
-import { PageIntro, PageShell } from "../components/PageShell";
+import { PageDrawing, PageIntro, PageShell } from "../components/PageShell";
+import researchCover from "../assets/covers/research.svg";
 import { PapersSection } from "../components/PapersSection";
 import { PrecisionMedicineSection } from "../components/PrecisionMedicineSection";
 import { RolesTimeline } from "../components/RolesTimeline";
@@ -12,6 +13,7 @@ export function Research() {
     <PageShell>
       <PageIntro
         title="Research, from the clinic to whole populations"
+        picture={<PageDrawing src={researchCover} />}
         description="Gene-guided prescribing, lung cancer, AI diagnostics, and Indigenous health."
         stats={[
           { value: scholarMetrics.publications, label: "papers" },

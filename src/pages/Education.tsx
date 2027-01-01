@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { Link } from "react-router-dom";
 import { projectLabel } from "../lib/projectLabel";
-import { PageIntro, PageShell } from "../components/PageShell";
+import { PageDrawing, PageIntro, PageShell } from "../components/PageShell";
+import teachingCover from "../assets/covers/teaching.svg";
 import { RoleCard } from "../components/RoleCard";
 import { TeachingSection } from "../components/TeachingSection";
 import { educationRoles } from "../types/roles";
@@ -38,13 +39,14 @@ export function Education(): JSX.Element {
   return (
     <PageShell>
       <PageIntro
-        title="Teaching research methods, nutrition, and how to start a venture"
+        title="Teaching research, nutrition, and startups"
+        picture={<PageDrawing src={teachingCover} />}
         description="At Stanford, at the Australian National University, and at a founders' bootcamp in Nigeria."
       />
 
       <section className="px-3 pt-16 md:px-8 md:pt-24">
         <div className="mx-auto max-w-6xl">
-          <h2 className="t-h2 mb-6 px-1 font-bold text-gray-900 md:mb-8 md:px-0">Teaching and curriculum roles</h2>
+          <h2 className="t-h1 mb-7 px-1 font-bold text-gray-900 md:mb-10 md:px-0">Teaching roles</h2>
 
           <ul className="grid gap-3 md:grid-cols-2 md:gap-4">
             {educationRoles.map((role) => (

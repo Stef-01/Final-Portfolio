@@ -69,7 +69,7 @@ export const PapersSection = () => (
                 Citation counts are from Google Scholar, {scholarMetrics.verified}.
             </p>
 
-            <div className="mt-14 grid gap-5 px-1 md:mt-20 md:px-0 lg:grid-cols-[1fr_2fr] lg:gap-16">
+            <div className="mt-14 grid gap-5 px-1 md:mt-20 md:px-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
                 <h2 className="t-h2 font-bold text-gray-900">Still in progress</h2>
                 <div>
                     <ul className="divide-y divide-gray-300 border-y border-gray-300">
@@ -98,7 +98,7 @@ export const PapersSection = () => (
                     <p className="mt-5 text-gray-700">
                         I've also given{" "}
                         <Link to="/presentations" className="text-link py-3 font-semibold text-gray-900">
-                            nine talks
+                            nine talks and posters
                         </Link>{" "}
                         on this work.
                     </p>

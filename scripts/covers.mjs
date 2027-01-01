@@ -362,8 +362,143 @@ function dialysis() {
     );
 }
 
+/* Research: one patient, then two, then four, until it's a population. The
+   same person stays red all the way across. */
+function research() {
+    const columns = [1, 2, 4, 8, 16, 32];
+    const height = 560;
+    const top = (720 - height) / 2;
+    let x = 72;
+    let path = 0.42;
+    const dots = [];
+    for (const count of columns) {
+        const pitch = height / count;
+        const r = Math.min(pitch * 0.4, 168);
+        const wide = count < 8 ? 1 : count / 8 + 1;
+        const chosen = Math.floor(path * count);
+        for (let across = 0; across < wide; across++) {
+            for (let down = 0; down < count; down++) {
+                const mine = across === 0 && down === chosen;
+                dots.push(circle(x + r, top + pitch * (down + 0.5), r, mine ? c.oxblood : c.tan, mine ? "" : 'opacity="0.8"'));
+            }
+            x += across === wide - 1 ? r * 2 : pitch;
+        }
+        x += 34;
+    }
+    return cover(c.sand, dots.join(""));
+}
+
+/* Policy: Parliament House in Canberra, with its flag mast over the grass roof. */
+function policy() {
+    const columns = Array.from({ length: 9 }, (_, i) => `<rect x="${442 + i * 46}" y="462" width="18" height="118" fill="${c.white}"/>`);
+    const wing = (x) =>
+        `<rect x="${x}" y="490" width="236" height="90" fill="${c.sand}"/>` +
+        Array.from({ length: 5 }, (_, i) => `<rect x="${x + 22 + i * 42}" y="514" width="22" height="66" fill="${c.tanDeep}" opacity="0.55"/>`).join("");
+    return cover(
+        c.ice,
+        [
+            circle(640, 330, 270, c.white, 'opacity="0.6"'),
+            // The hill the building sits under.
+            path("M0 584C210 560 330 428 640 428S1070 560 1280 584V720H0Z", c.leafLight),
+            path("M0 620C300 584 980 584 1280 620V720H0Z", c.leaf),
+            wing(180),
+            wing(864),
+            `<rect x="416" y="436" width="448" height="30" fill="${c.sand}"/>`,
+            `<rect x="416" y="466" width="448" height="114" fill="${c.inkSoft}"/>`,
+            ...columns,
+            `<rect x="400" y="576" width="480" height="18" fill="${c.sand}"/>`,
+            // Four legs that meet under the flag.
+            line("M500 436C560 400 606 330 628 214", c.ink, 9),
+            line("M780 436C720 400 674 330 652 214", c.ink, 9),
+            line("M566 434C600 392 622 320 634 214", c.ink, 6),
+            line("M714 434C680 392 658 320 646 214", c.ink, 6),
+            line("M628 214H652", c.ink, 9),
+            line("M640 214V74", c.ink, 8),
+            path("M644 78C684 62 714 96 772 80V158C714 174 684 140 644 156Z", c.oxblood),
+        ].join(""),
+    );
+}
+
+/* Talks: a lectern, a screen, and the front rows. */
+function talks() {
+    const rand = seeded(29);
+    const row = (y, r, gap, offset, fill) =>
+        Array.from({ length: Math.ceil(1280 / gap) + 1 }, (_, i) => {
+            const x = i * gap + offset;
+            const lift = rand() * 14;
+            return (
+                circle(x, y - lift, r, fill) +
+                path(`M${r1(x - r * 1.7)} ${y + r * 3.4}C${r1(x - r * 1.7)} ${r1(y + r * 1.3)} ${r1(x + r * 1.7)} ${r1(y + r * 1.3)} ${r1(x + r * 1.7)} ${y + r * 3.4}Z`, fill)
+            );
+        }).join("");
+    const bars = [92, 148, 120, 196].map(
+        (h, i) => `<rect x="${640 + i * 78}" y="${372 - h}" width="48" height="${h}" rx="6" fill="${i === 3 ? c.oxblood : c.tan}"/>`,
+    );
+    return cover(
+        c.oxbloodDeep,
+        [
+            path("M330 0L120 560H620L410 0Z", c.sand, 'opacity="0.14"'),
+            `<rect x="556" y="96" width="472" height="322" rx="18" fill="${c.white}"/>`,
+            ...bars,
+            line("M614 374H972", c.ink, 7),
+            // The speaker.
+            circle(368, 226, 48, c.tan),
+            path("M320 226C312 168 346 160 372 162C408 160 424 186 416 226C404 196 342 192 320 226Z", c.ink),
+            path("M276 470C276 332 310 292 368 292S460 332 460 470Z", c.ink),
+            path("M350 292L368 346L386 292Z", c.white),
+            path("M362 306h12l6 64-12 18-12-18Z", c.chili),
+            line("M452 366C488 352 512 322 532 286", c.ink, 30),
+            circle(536, 276, 17, c.tan),
+            // The lectern and its microphone.
+            path("M258 426H478L456 620H280Z", c.turmeric),
+            `<rect x="244" y="410" width="248" height="26" rx="8" fill="${c.sand}"/>`,
+            line("M330 410C330 384 340 366 352 352", c.sand, 7),
+            circle(355, 348, 11, c.sand),
+            row(600, 32, 118, 20, "#3d1117"),
+            row(668, 40, 142, 74, c.ink),
+        ].join(""),
+    );
+}
+
+/* Teaching: a board with a lesson from each class: evidence, food, a first idea. */
+function teaching() {
+    const study = (y, x, half, size) =>
+        line(`M${x - half} ${y}H${x + half}`, c.sand, 6) +
+        `<rect x="${x - size / 2}" y="${y - size / 2}" width="${size}" height="${size}" fill="${c.sand}"/>`;
+    return cover(
+        c.turmeric,
+        [
+            `<rect x="132" y="86" width="1016" height="520" rx="26" fill="${c.sand}"/>`,
+            `<rect x="158" y="112" width="964" height="468" rx="12" fill="#3c4630"/>`,
+            // A forest plot, the picture at the end of a meta-analysis.
+            line("M318 172V508", c.sand, 4, 'stroke-dasharray="2 14" opacity="0.8"'),
+            study(206, 352, 62, 22),
+            study(262, 296, 84, 18),
+            study(318, 368, 44, 28),
+            study(374, 338, 70, 20),
+            path("M298 446L352 418L406 446L352 474Z", c.chili),
+            // A balanced plate.
+            circle(640, 346, 124, "none", `stroke="${c.sand}" stroke-width="8"`),
+            path("M632 246V446A100 100 0 0 1 632 246Z", c.leafLight),
+            path("M648 246A100 100 0 0 1 748 338H648Z", c.turmeric),
+            path("M648 354H748A100 100 0 0 1 648 446Z", c.chili),
+            // A bulb.
+            path("M930 196A92 92 0 0 1 984 362C970 374 966 388 966 404H894C894 388 890 374 876 362A92 92 0 0 1 930 196Z", "none", `stroke="${c.sand}" stroke-width="8" stroke-linejoin="round"`),
+            line("M906 322L922 286L938 322L954 286", c.turmeric, 8),
+            line("M922 322V400M938 322V400", c.turmeric, 6, 'opacity="0.9"'),
+            line("M900 430H960M908 456H952", c.sand, 8),
+            line("M802 214L778 196M1058 214L1082 196M792 300H762M1068 300H1098", c.sand, 7),
+            // The ledge, with chalk.
+            `<rect x="108" y="600" width="1064" height="30" rx="8" fill="${c.tan}"/>`,
+            `<rect x="470" y="586" width="74" height="14" rx="7" fill="${c.white}"/>`,
+            `<rect x="560" y="586" width="52" height="14" rx="7" fill="${c.chili}"/>`,
+            `<rect x="742" y="572" width="96" height="28" rx="6" fill="${c.oxblood}"/>`,
+        ].join(""),
+    );
+}
+
 mkdirSync(OUT, { recursive: true });
-const covers = { casa, swaad, nourish, pgx, neuragility, eye, penguin, dialysis };
+const covers = { casa, swaad, nourish, pgx, neuragility, eye, penguin, dialysis, research, policy, talks, teaching };
 for (const [name, draw] of Object.entries(covers)) {
     writeFileSync(join(OUT, `${name}.svg`), draw());
 }
