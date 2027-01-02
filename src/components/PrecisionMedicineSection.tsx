@@ -19,7 +19,7 @@ const topics = [
     title: "Precision nutrition",
     to: "/project/nourish-meal-explorer",
     link: "See the project",
-    text: "Sides that balance a meal people already know, for NOURISH.",
+    text: "An app that helps you balance a meal you already know. It's live on Stanford Medicine's site.",
   },
   {
     title: "Pharmacogenomics",

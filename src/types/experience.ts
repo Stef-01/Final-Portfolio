@@ -65,7 +65,7 @@ export const skills: Skill[] = [
         description:
             "Stefan Thottunkal's product work, task by task: leading the team on an AI prescribing assistant, coding a meal app for Stanford, and planning home dialysis in Nigeria.",
         line: "I find out what patients and clinicians need, and design health products around it.",
-        level: "I've led student, hackathon, and community teams up to a prototype, interned in product management, and designed and coded one working app myself.",
+        level: "I've led student, hackathon, and community teams up to a prototype, interned in product management, and designed and coded an app that's now live at Stanford Medicine.",
         tasks: [
             {
                 text: "Led a team of five on an AI prescribing assistant that came 7th of 3,500 teams.",
@@ -106,11 +106,11 @@ export const skills: Skill[] = [
                 ...project("neuragility-xr-prehab", "See NeurAgility"),
             },
             {
-                text: "Designed and coded a meal-pairing app for Stanford's nutrition program, then handed it over.",
-                detail: "The idea, the pairing logic, the screens, the accessibility work, and the code are all mine. It's built in Next.js, React, and TypeScript. I started from how people eat, built the smallest version that made sense, and then used it to find where people need more help.",
+                text: "Designed and coded a meal app that Stanford Medicine has launched.",
+                detail: "The idea, the pairing logic, the screens, the accessibility work, and the code are all mine. It's built in Next.js, React, and TypeScript. I started from how people eat, built the smallest version that made sense, and then used it to find where people need more help. I handed it over, and it's now on the NOURISH site as the Nourish Meal Explorer.",
                 part: "own",
                 ...at("meal-pairer"),
-                stage: "A working app",
+                stage: "Live on Stanford's site",
                 ...project("nourish-meal-explorer", "See Meal Pairer"),
             },
             {

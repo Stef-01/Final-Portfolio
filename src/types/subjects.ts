@@ -23,7 +23,7 @@ export const subjects: Subject[] = [
     },
     {
         name: "Precision nutrition",
-        record: "I'm the lead research coordinator for NOURISH at the Stanford Prevention Research Center, and I'm writing its teaching-kitchen paper as lead author. I also lead the work on a curriculum that teaches family medicine residents to talk to patients about food, mentor master's students whose theses build on its continuous glucose monitoring study, and coded its Meal Pairer. I also founded Casa, a cooking app, and led SWAAD, a meal planner for Indian vegetarian families managing diabetes.",
+        record: "I'm the lead research coordinator for NOURISH at the Stanford Prevention Research Center, and I'm writing its teaching-kitchen paper as lead author. I also lead the work on a curriculum that teaches family medicine residents to talk to patients about food, mentor master's students whose theses build on its continuous glucose monitoring study, and designed and coded its meal app, which is now live. I also founded Casa, a cooking app, and led SWAAD, a meal planner for Indian vegetarian families managing diabetes.",
     },
     {
         name: "Indigenous health and implementation science",

@@ -297,29 +297,30 @@ export const projects: Project[] = [
     {
         id: "nourish-meal-explorer",
         title: "NOURISH Meal Pairer",
-        subtitle: "A working app that suggests sides to balance the meal you're having.",
+        subtitle: "An app that suggests sides to balance the meal you're having. It's live at Stanford Medicine.",
         brief: {
             role: "Creator and developer",
             did: "I came up with it, designed it, and wrote all of the code.",
-            when: "In development",
+            when: "Live now",
             with: "NOURISH, Stanford Medicine",
-            result: "A working app, now being embedded in the Stanford Medicine NOURISH site.",
-            status: "For now the recipes are placeholders, because the team's reviewed library isn't ready yet.",
+            result: "You can use it on the NOURISH website, where it's called the Nourish Meal Explorer.",
+            status: "Stanford's version uses recipes a dietitian has approved. The screens below are from my original, which has placeholder recipes.",
             points: [
                 { title: "You don't have to give up your dish", text: "The app leaves the main alone and works on what goes next to it." },
                 { title: "One choice at a time", text: "You see photos and short labels, and you can swap any side you don't like." },
                 { title: "It looks at the whole plate", text: "It won't judge a plate until the vegetables, protein, and carbs are all on it." },
             ],
         },
-        description: "I built this from start to finish, including the idea, the pairing, the interaction design, the accessibility work, and the code. For now it runs on placeholder recipes while the NOURISH team gets a reviewed library ready for launch.",
+        description: "I built this from start to finish, including the idea, the pairing, the interaction design, the accessibility work, and the code. Stanford Medicine has since launched it as the Nourish Meal Explorer, with recipes a dietitian has approved. My original is still online too, with placeholder recipes.",
         cover: nourishCover,
         tags: ["Meal Pairing", "Nutrition Education", "Product Engineering"],
         role: "Creator, UX/UI designer, and lead developer",
         client: "NOURISH · Stanford Medicine",
         tools: ["Human-centered design", "Nutrition research synthesis", "Low-health-literacy design", "Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Fuse.js", "Accessible interaction design"],
-        outcome: "I handed over the working version, and a technical specialist is embedding it in the Stanford Medicine NOURISH site now.",
+        outcome: "I handed over the working version, and it's now live on Stanford Medicine's NOURISH site as the Nourish Meal Explorer.",
         links: [
-            { label: "Try it live", url: "https://nourish-meal-explorer.vercel.app/", follows: "Try Meal Pairer" },
+            { label: "Use it at Stanford", url: "https://med.stanford.edu/nourish-project/education/nourish-meal-explorer.html" },
+            { label: "Try my original", url: "https://nourish-meal-explorer.vercel.app/", follows: "Try Meal Pairer" },
             { label: "Source code", url: "https://github.com/Stef-01/nourish-meal-explorer" },
         ],
         sections: [
@@ -352,9 +353,15 @@ export const projects: Project[] = [
                 ],
             },
             {
+                title: "What Stanford launched",
+                story: [
+                    "On Stanford's site you pick a grain, a vegetable, and a protein, and it finds you recipes from a library their dietitian has reviewed. If nothing matches all three it shows you the closest ones, and tells you which ingredients they share.",
+                ],
+            },
+            {
                 title: "What we don't know yet",
                 story: [
-                    "There's no evidence on health outcomes yet, and we don't know how many people will use it.",
+                    "There's no evidence on health outcomes yet.",
                 ],
             },
         ],

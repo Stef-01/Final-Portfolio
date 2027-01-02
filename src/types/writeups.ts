@@ -128,7 +128,8 @@ export const writeups: Record<string, WriteupSection[]> = {
         {
             title: "Where it stands",
             body: [
-                "I've handed the app over, and a technical specialist is embedding it in the Stanford Medicine NOURISH website. For now the recipes are placeholders. They were enough to test the design with, and the NOURISH team will replace them with recipes they've reviewed before it's released. It hasn't been studied for effects on what people eat or on their health.",
+                "I've handed the app over, and you can use it on Stanford Medicine's NOURISH website, where it's called the Nourish Meal Explorer. Theirs asks you for a grain, a vegetable, and a protein, and gives you recipes their dietitian has reviewed. For brown rice, eggplant, and tofu it's eggplant tofu adobo.",
+                "My own version is still online, with placeholder recipes, which were enough to test the design with. It hasn't been studied for effects on what people eat or on their health.",
             ],
         },
     ],
